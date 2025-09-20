@@ -1,0 +1,12 @@
+grafana:
+  grafana.ini:
+    server:
+      domain: grafana.ovh.atu.nieruchomosci.pl
+
+vmsingle:
+  spec:
+    retentionPeriod: 1w
+    storage:
+      resources:
+        requests:
+          storage: 10Gi

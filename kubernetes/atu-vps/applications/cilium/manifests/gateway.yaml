@@ -24,8 +24,6 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: atu-website-tls
-
-    # www-atu-website
     - name: www-atu-website-http
       port: 80
       protocol: HTTP
@@ -56,3 +54,19 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: argocd-tls
+
+    # victoria-metrics-grafana
+    - name: victoria-metrics-grafana-http
+      port: 80
+      protocol: HTTP
+      hostname: "grafana.ovh.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: victoria-metrics-grafana-https
+      port: 443
+      protocol: HTTPS
+      hostname: "grafana.ovh.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: victoria-metrics-grafana-tls
