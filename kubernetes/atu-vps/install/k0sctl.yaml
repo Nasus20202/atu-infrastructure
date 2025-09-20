@@ -51,20 +51,10 @@ spec:
     wait:
       enabled: true
     drain:
-      enabled: true
-      gracePeriod: 2m0s
-      timeout: 5m0s
-      force: true
-      ignoreDaemonSets: true
-      deleteEmptyDirData: true
-      podSelector: ""
-      skipWaitForDeleteTimeout: 0s
+      enabled: false
     concurrency:
       limit: 30
       workerDisruptionPercent: 10
       uploads: 5
     evictTaint:
       enabled: false
-      taint: k0sctl.k0sproject.io/evict=true
-      effect: NoExecute
-      controllerWorkers: false

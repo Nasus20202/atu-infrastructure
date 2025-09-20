@@ -1,0 +1,62 @@
+global:
+  domain: argocd.ovh.atu.nieruchomosci.pl
+
+server:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      memory: 100Mi
+
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 500Mi
+    limits:
+      memory: 500Mi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 200Mi
+    limits:
+      memory: 200Mi
+
+applicationSet:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+    limits:
+      memory: 50Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 30Mi
+    limits:
+      memory: 30Mi
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
+
+configs:
+  cm:
+    accounts.nasus: login
+  rbac:
+    policy.default: role:user
+    policy.csv: |
+      p, role:user, applications, get, *, allow
+      p, role:user, applications, sync, *, allow
+      p, role:user, applicationsets, get, *, allow
+      p, role:user, clusters, get, *, allow
+      p, role:user, repositories, get, *, allow
+      p, role:user, logs, get, *, allow
+      g, admin, role:admin
