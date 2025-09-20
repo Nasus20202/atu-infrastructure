@@ -13,7 +13,7 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: argocd-server
+        - name: vm-grafana
           port: 80
 ---
 apiVersion: gateway.networking.k8s.io/v1
