@@ -18,6 +18,9 @@ spec:
     - repoURL: https://github.com/Nasus20202/atu-infrastructure
       targetRevision: main
       ref: values
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/argocd/manifests
   destination:
     name: in-cluster
     namespace: argocd
