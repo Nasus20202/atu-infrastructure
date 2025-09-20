@@ -1,0 +1,42 @@
+- name: Setup Firewall
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Ensure UFW is installed
+      ansible.builtin.apt:
+        name: ufw
+        state: present
+
+    - name: Allow SSH connections
+      community.general.ufw:
+        rule: allow
+        name: OpenSSH
+
+    - name: Allow HTTP connections
+      community.general.ufw:
+        rule: allow
+        port: 80
+        proto: tcp
+
+    - name: Allow HTTPS connections
+      community.general.ufw:
+        rule: allow
+        port: 443
+        proto: tcp
+
+    - name: Allow Kubernetes API connections
+      community.general.ufw:
+        rule: allow
+        port: 6443
+        proto: tcp
+
+    - name: Enable all from local network
+      community.general.ufw:
+        rule: allow
+        src: 10.0.0.0/8
+
+    - name: Enable UFW
+      community.general.ufw:
+        state: enabled
+        policy: deny
