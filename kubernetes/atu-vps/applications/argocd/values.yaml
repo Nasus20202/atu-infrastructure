@@ -48,6 +48,8 @@ notifications:
   enabled: false
 
 configs:
+  params:
+    server.insecure: true
   cm:
     accounts.nasus: login
   rbac:

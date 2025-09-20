@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://charts.jetstack.io
+      chart: cert-manager
+      targetRevision: "v1.18.2"
+      helm:
+        valueFiles:
+          - $values/kubernetes/atu-vps/applications/cert-manager/values.yaml
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      ref: values
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/cert-manager/manifests
+  destination:
+    name: in-cluster
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
