@@ -7,20 +7,35 @@ metadata:
 spec:
   gatewayClassName: cilium
   listeners:
+    # atu-website
+    - name: atu-website-http
+      port: 80
+      protocol: HTTP
+      hostname: "ovh.atu.nieruchomosci.pl"
+      allowedRoutes: &allowedRoutesAllNamespaces
+        namespaces:
+          from: All
+    - name: atu-website-https
+      port: 443
+      protocol: HTTPS
+      hostname: "ovh.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls
+
+    # argocd
     - name: argocd-http
       port: 80
       protocol: HTTP
       hostname: "argocd.ovh.atu.nieruchomosci.pl"
-      allowedRoutes:
-        namespaces:
-          from: All
+      allowedRoutes: *allowedRoutesAllNamespaces
     - name: argocd-https
       port: 443
       protocol: HTTPS
       hostname: "argocd.ovh.atu.nieruchomosci.pl"
-      allowedRoutes:
-        namespaces:
-          from: All
+      allowedRoutes: *allowedRoutesAllNamespaces
       tls:
         mode: Terminate
         certificateRefs:

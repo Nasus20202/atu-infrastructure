@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atu-website
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: atu-website
+  template:
+    metadata:
+      labels:
+        app: atu-website
+    spec:
+      containers:
+        - name: atu-website
+          image: ghcr.io/nasus20202/atu-website:1.3.0
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 30m
+              memory: 30Mi
+            limits:
+              memory: 30Mi
+      imagePullSecrets:
+        - name: atu-website-registry-auth
