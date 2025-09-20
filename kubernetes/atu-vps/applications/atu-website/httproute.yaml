@@ -7,6 +7,9 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: atu-website-https
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: www-atu-website-https
   rules:
     - matches:
         - path:
@@ -25,6 +28,9 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: atu-website-http
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: www-atu-website-http
   rules:
     - filters:
         - type: RequestRedirect

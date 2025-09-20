@@ -25,6 +25,22 @@ spec:
         certificateRefs:
           - name: atu-website-tls
 
+    # www-atu-website
+    - name: www-atu-website-http
+      port: 80
+      protocol: HTTP
+      hostname: "www.ovh.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: www-atu-website-https
+      port: 443
+      protocol: HTTPS
+      hostname: "www.ovh.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: www-atu-website-tls
+
     # argocd
     - name: argocd-http
       port: 80
