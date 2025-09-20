@@ -1,0 +1,26 @@
+apiVersion: autopilot.k0sproject.io/v1beta2
+kind: UpdateConfig
+metadata:
+  name: auto-update
+spec:
+  channel: stable
+  updateServer: https://updates.k0sproject.io/
+  upgradeStrategy:
+    type: periodic
+    periodic:
+      startTime: "03:00"
+      length: 1h
+  planSpec:
+    commands:
+      - k0supdate:
+          targets:
+            controllers:
+              discovery:
+                static:
+                  nodes:
+                    - atu-vps
+            workers:
+              discovery:
+                static:
+                  nodes:
+                    - atu-vps
