@@ -11,44 +11,72 @@ spec:
     - name: atu-website-http
       port: 80
       protocol: HTTP
-      hostname: "ovh.atu.nieruchomosci.pl"
+      hostname: "atu.nieruchomosci.pl"
       allowedRoutes: &allowedRoutesAllNamespaces
         namespaces:
           from: All
     - name: atu-website-https
       port: 443
       protocol: HTTPS
-      hostname: "ovh.atu.nieruchomosci.pl"
+      hostname: "atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
       tls:
         mode: Terminate
         certificateRefs:
           - name: atu-website-tls
-    - name: www-atu-website-http
+    - name: atu-website-http-www
       port: 80
       protocol: HTTP
-      hostname: "www.ovh.atu.nieruchomosci.pl"
+      hostname: "www.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
-    - name: www-atu-website-https
+    - name: atu-website-https-www
       port: 443
       protocol: HTTPS
-      hostname: "www.ovh.atu.nieruchomosci.pl"
+      hostname: "www.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
       tls:
         mode: Terminate
         certificateRefs:
-          - name: www-atu-website-tls
+          - name: atu-website-tls-wwww
+    - name: atu-website-http-alt
+      port: 80
+      protocol: HTTP
+      hostname: "zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: atu-website-https-alt
+      port: 443
+      protocol: HTTPS
+      hostname: "zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls-alt
+    - name: atu-website-http-alt-www
+      port: 80
+      protocol: HTTP
+      hostname: "www.zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: atu-website-https-alt-www
+      port: 443
+      protocol: HTTPS
+      hostname: "www.zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls-www-alt
 
     # argocd
     - name: argocd-http
       port: 80
       protocol: HTTP
-      hostname: "argocd.ovh.atu.nieruchomosci.pl"
+      hostname: "argocd.mgmt.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
     - name: argocd-https
       port: 443
       protocol: HTTPS
-      hostname: "argocd.ovh.atu.nieruchomosci.pl"
+      hostname: "argocd.mgmt.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
       tls:
         mode: Terminate
@@ -59,12 +87,12 @@ spec:
     - name: victoria-metrics-grafana-http
       port: 80
       protocol: HTTP
-      hostname: "grafana.ovh.atu.nieruchomosci.pl"
+      hostname: "grafana.mgmt.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
     - name: victoria-metrics-grafana-https
       port: 443
       protocol: HTTPS
-      hostname: "grafana.ovh.atu.nieruchomosci.pl"
+      hostname: "grafana.mgmt.atu.nieruchomosci.pl"
       allowedRoutes: *allowedRoutesAllNamespaces
       tls:
         mode: Terminate

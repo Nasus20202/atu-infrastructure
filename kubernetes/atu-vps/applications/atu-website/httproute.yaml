@@ -9,7 +9,13 @@ spec:
       sectionName: atu-website-https
     - name: http-gateway
       namespace: kube-system
-      sectionName: www-atu-website-https
+      sectionName: atu-website-https-www
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: atu-website-https-alt
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: atu-website-https-alt-www
   rules:
     - backendRefs:
         - name: atu-website
@@ -26,7 +32,13 @@ spec:
       sectionName: atu-website-http
     - name: http-gateway
       namespace: kube-system
-      sectionName: www-atu-website-http
+      sectionName: atu-website-http-www
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: atu-website-http-alt
+    - name: http-gateway
+      namespace: kube-system
+      sectionName: atu-website-http-alt-www
   rules:
     - filters:
         - type: RequestRedirect

@@ -1,5 +1,5 @@
 global:
-  domain: argocd.ovh.atu.nieruchomosci.pl
+  domain: argocd.mgmt.atu.nieruchomosci.pl
 
 server:
   resources:
