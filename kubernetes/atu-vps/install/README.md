@@ -22,6 +22,10 @@ The `k0sctl.yaml` file was initialized with the following command:
 k0sctl init --k0s > k0sctl.yaml
 ```
 
+> [!Warning]
+> ETCD peer address must be set to the external IP of the VPS. During the upgrade, it might be set to Cilium CNI IP, which will break the cluster.
+> Make sure to set the `storage.etcd.peerAddress` field in the `/etc/k0s/k0s.yaml` file to the external IP of the VPS.
+
 ## Configure CNI and ArgoCD
 
 1. Install Cilium CNI:
@@ -36,6 +40,10 @@ helm install cilium cilium/cilium -f ../applications/cilium/values.yaml --namesp
 ```bash
 helm repo add argo https://argoproj.github.io/argo-helm
 helm install argocd argo/argo-cd -f ../applications/argocd/values.yaml --create-namespace --namespace argocd
+```
 
+3. Apply the ArgoCD Application manifest:
+
+```bash
 kubectl apply -f ../applications/argocd-apps/root-app.yaml
 ```

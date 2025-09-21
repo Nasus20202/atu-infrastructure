@@ -3,6 +3,6 @@
   value:
     requests:
       cpu: 20m
-      memory: 50Mi
+      memory: 75Mi
     limits:
-      memory: 50Mi
+      memory: 75Mi

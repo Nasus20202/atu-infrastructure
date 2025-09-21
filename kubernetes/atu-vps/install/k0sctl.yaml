@@ -25,6 +25,9 @@ spec:
         api:
           k0sApiPort: 9443
           port: 6443
+          sans:
+            - vps-349ad6df.vps.ovh.net
+            - 57.128.198.3
         installConfig:
           users:
             etcdUser: etcd
@@ -46,7 +49,7 @@ spec:
         storage:
           type: etcd
         telemetry:
-          enabled: true
+          enabled: false
   options:
     wait:
       enabled: true
