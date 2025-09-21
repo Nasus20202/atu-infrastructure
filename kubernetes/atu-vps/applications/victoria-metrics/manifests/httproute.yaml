@@ -8,11 +8,7 @@ spec:
       namespace: kube-system
       sectionName: victoria-metrics-grafana-https
   rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
+    - backendRefs:
         - name: vm-grafana
           port: 80
 ---
