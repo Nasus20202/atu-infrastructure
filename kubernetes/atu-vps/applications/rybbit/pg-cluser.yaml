@@ -1,0 +1,21 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: rybbit-postgres
+spec:
+  instances: 1
+  primaryUpdateStrategy: unsupervised
+  storage:
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 30m
+      memory: 200Mi
+    limits:
+      memory: 200Mi
+  bootstrap:
+    initdb:
+      database: rybbit
+      owner: rybbit
+      secret:
+        name: pg-rybbit
