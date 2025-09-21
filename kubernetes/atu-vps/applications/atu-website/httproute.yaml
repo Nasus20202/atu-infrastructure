@@ -7,6 +7,17 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: atu-website-https
+  rules:
+    - backendRefs:
+        - name: atu-website
+          port: 8080
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: atu-website-redirect-domain
+spec:
+  parentRefs:
     - name: http-gateway
       namespace: kube-system
       sectionName: atu-website-https-www
@@ -17,14 +28,15 @@ spec:
       namespace: kube-system
       sectionName: atu-website-https-alt-www
   rules:
-    - backendRefs:
-        - name: atu-website
-          port: 8080
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            hostname: "atu.nieruchomosci.pl"
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: atu-website-redirect
+  name: atu-website-redirect-https
 spec:
   parentRefs:
     - name: http-gateway

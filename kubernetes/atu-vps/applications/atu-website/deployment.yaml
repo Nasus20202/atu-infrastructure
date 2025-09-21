@@ -28,5 +28,13 @@ spec:
               memory: 30Mi
             limits:
               memory: 30Mi
+          volumeMounts:
+            - name: nginx-snippet
+              mountPath: /etc/nginx/conf.d/rybbit-snippet.conf
+              subPath: rybbit-snippet.conf
+      volumes:
+        - name: nginx-snippet
+          configMap:
+            name: nginx-snippet
       imagePullSecrets:
         - name: atu-website-registry-auth
