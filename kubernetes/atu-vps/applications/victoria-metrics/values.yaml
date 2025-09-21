@@ -1,7 +1,19 @@
 grafana:
+  persistence:
+    enabled: true
+    accessModes: ["ReadWriteOnce"]
+    size: 500Mi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 350Mi
+    limits:
+      memory: 350Mi
   grafana.ini:
     server:
       domain: grafana.ovh.atu.nieruchomosci.pl
+  initChownData:
+    enabled: false
 
 vmsingle:
   spec:
@@ -10,3 +22,27 @@ vmsingle:
       resources:
         requests:
           storage: 10Gi
+
+victoria-metrics-operator:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 200Mi
+    limits:
+      memory: 200Mi
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 100Mi
+    limits:
+      memory: 100Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 100Mi
+    limits:
+      memory: 100Mi
