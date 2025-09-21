@@ -11,11 +11,7 @@ spec:
       namespace: kube-system
       sectionName: www-atu-website-https
   rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
+    - backendRefs:
         - name: atu-website
           port: 8080
 ---
