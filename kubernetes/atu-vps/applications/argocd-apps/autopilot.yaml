@@ -13,7 +13,7 @@ spec:
     path: kubernetes/atu-vps/applications/autopilot
   destination:
     name: in-cluster
-    namespace: kube-system
+    namespace: k0s-autopilot
   syncPolicy:
     automated:
       prune: true
