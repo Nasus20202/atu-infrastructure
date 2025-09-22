@@ -1,19 +1,27 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: gateway-api-crd
+  name: envoy-gateway-crds
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: https://github.com/kubernetes-sigs/gateway-api
-    targetRevision: v1.3.0
-    path: config/crd/standard
+    repoURL: oci://docker.io/envoyproxy
+    chart: gateway-crds-helm
+    targetRevision: v1.4.4
+    helm:
+      values: |
+        crds:
+          envoyGateway:
+            enabled: true
+          gatewayAPI:
+            enabled: true
+            channel: stable
   destination:
     name: in-cluster
-    namespace: kube-system
+    namespace: envoy-gateway
   syncPolicy:
     automated:
       prune: false
