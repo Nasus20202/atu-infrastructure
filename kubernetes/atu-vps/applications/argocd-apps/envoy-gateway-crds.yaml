@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: oci://docker.io/envoyproxy
     chart: gateway-crds-helm
-    targetRevision: v1.4.4
+    targetRevision: 1.5.1
     helm:
       values: |
         crds:
