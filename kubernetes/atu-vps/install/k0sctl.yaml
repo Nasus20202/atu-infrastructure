@@ -14,6 +14,7 @@ spec:
       installFlags:
         - --enable-cloud-provider=true
         - --enable-k0s-cloud-provider=true
+        - --profile=prune-unused-images
         - --kubelet-extra-args="--cloud-provider=external --node-ip=57.128.198.3"
   k0s:
     config:
@@ -50,6 +51,10 @@ spec:
           type: etcd
         telemetry:
           enabled: false
+        workerProfiles:
+          - name: prune-unused-images
+            values:
+              imageMaximumGCAge: 24h
   options:
     wait:
       enabled: true
