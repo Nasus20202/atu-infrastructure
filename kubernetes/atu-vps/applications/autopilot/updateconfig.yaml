@@ -3,7 +3,7 @@ kind: UpdateConfig
 metadata:
   name: auto-update
 spec:
-  channel: stable
+  channel: edge_release
   updateServer: https://updates.k0sproject.io/
   upgradeStrategy:
     type: periodic
