@@ -36,5 +36,17 @@
     "managerFilePatterns": [
       "/kubernetes/atu-vps/applications/.+values\\.ya?ml$/"
     ]
-  }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "fileMatch": ["k0sctl\\.yaml$"],
+      "matchStrings": [
+        "version:\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+\\+k0s\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "k0sproject/k0s",
+      "versioningTemplate": "semver"
+    }
+  ]
 }
