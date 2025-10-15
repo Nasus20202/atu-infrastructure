@@ -30,17 +30,17 @@ operator:
   resources:
     requests:
       cpu: 50m
-      memory: 150Mi
+      memory: 100Mi
     limits:
-      memory: 150Mi
+      memory: 100Mi
 
 envoy:
   resources:
     requests:
       cpu: 50m
-      memory: 100Mi
+      memory: 200Mi
     limits:
-      memory: 100Mi
+      memory: 200Mi
   securityContext:
     privileged: true
     capabilities:
