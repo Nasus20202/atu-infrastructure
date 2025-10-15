@@ -1,6 +1,11 @@
-name: "Apply k0s configuration to atu-vps"
+name: Apply k0s configuration to atu-vps
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - kubernetes/atu-vps/install/k0sctl.yaml
 
 jobs:
   apply-k0sctl-config:
