@@ -114,3 +114,19 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: rybbit-tls
+
+    # velero-ui
+    - name: velero-ui-http
+      port: 80
+      protocol: HTTP
+      hostname: "velero.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: velero-ui-https
+      port: 443
+      protocol: HTTPS
+      hostname: "velero.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: velero-ui-tls
