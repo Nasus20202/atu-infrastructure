@@ -12,5 +12,5 @@ metadata:
     openebs.io/cas-type: local
 parameters: {}
 provisioner: openebs.io/local
-reclaimPolicy: Retain
+reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
