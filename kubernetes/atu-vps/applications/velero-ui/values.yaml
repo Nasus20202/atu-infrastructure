@@ -6,3 +6,10 @@ configuration:
 envFrom:
   - secretRef:
       name: velero-ui-credentials
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 200Mi
+  limits:
+    memory: 200Mi

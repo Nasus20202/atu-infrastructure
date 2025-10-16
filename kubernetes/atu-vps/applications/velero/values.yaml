@@ -24,10 +24,23 @@ initContainers:
       - mountPath: /target
         name: plugins
 
+resources:
+  requests:
+    cpu: 50m
+    memory: 500Mi
+  limits:
+    memory: 500Mi
+
 deployNodeAgent: true
 nodeAgent:
   podVolumePath: /var/lib/k0s/kubelet/pods
   pluginVolumePath: /var/lib/k0s/kubelet/plugins
+  resources:
+    requests:
+      memory: 50Mi
+    limits:
+      cpu: 10m
+      memory: 50Mi
 
 schedules:
   daily:
