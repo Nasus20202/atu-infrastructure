@@ -1,0 +1,47 @@
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: atu-vps-velero-backup
+      config:
+        region: eu-central-1
+        s3ForcePathStyle: true
+        s3Url: https://s3.eu-central-1.amazonaws.com
+  volumeSnapshotLocation:
+    - name: default
+      provider: aws
+      bucket: atu-vps-velero-backup
+      config:
+        region: eu-central-1
+        s3ForcePathStyle: true
+        s3Url: https://s3.eu-central-1.amazonaws.com
+  defaultVolumesToFsBackup: true
+
+credentials:
+  existingSecret: aws-credentials
+
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.12.0
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+
+deployNodeAgent: true
+nodeAgent:
+  podVolumePath: /var/lib/k0s/kubelet/pods
+  pluginVolumePath: /var/lib/k0s/kubelet/plugins
+
+schedules:
+  daily:
+    schedule: "0 4 * * *"
+    template:
+      ttl: 168h
+      excludedNamespaces:
+        - victoria-metrics
+
+# TODO: Remove after bitnami migration
+kubectl:
+  image:
+    repository: bitnamilegacy/kubectl
+    tag: 1.33.4

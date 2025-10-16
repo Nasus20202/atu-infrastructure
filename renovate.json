@@ -51,6 +51,13 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "k0sproject/k0s",
       "versioningTemplate": "semver"
+    },
+    {
+      "fileMatch": ["(^|/)values\\.ya?ml$"],
+      "matchStrings": [
+        "image:\\s*(?<depName>[^\\s:]+):(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker"
     }
   ]
 }
