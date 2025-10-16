@@ -13,9 +13,6 @@ configuration:
       bucket: atu-vps-velero-backup
       config:
         region: eu-central-1
-        s3ForcePathStyle: true
-        s3Url: https://s3.eu-central-1.amazonaws.com
-  defaultVolumesToFsBackup: true
 
 credentials:
   existingSecret: aws-credentials
@@ -37,8 +34,6 @@ schedules:
     schedule: "0 4 * * *"
     template:
       ttl: 168h
-      excludedNamespaces:
-        - victoria-metrics
 
 # TODO: Remove after bitnami migration
 kubectl:

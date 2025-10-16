@@ -4,3 +4,7 @@ resources:
     memory: 80Mi
   limits:
     memory: 80Mi
+
+additionalEnv:
+  - name: INHERITED_ANNOTATIONS
+    value: backup.velero.io/backup-volumes

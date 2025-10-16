@@ -1,0 +1,15 @@
+engines:
+  replicated:
+    mayastor:
+      enabled: false
+  local:
+    lvm:
+      enabled: false
+    zfs:
+      enabled: false
+
+loki:
+  enabled: false
+
+alloy:
+  enabled: false

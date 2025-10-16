@@ -1,8 +1,0 @@
-- op: replace
-  path: /spec/template/spec/containers/0/resources
-  value:
-    requests:
-      cpu: 20m
-      memory: 75Mi
-    limits:
-      memory: 75Mi

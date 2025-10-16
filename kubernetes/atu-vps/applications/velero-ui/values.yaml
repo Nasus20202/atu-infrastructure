@@ -1,0 +1,8 @@
+configuration:
+  general:
+    secretPassPhrase:
+      existingSecret: velero-ui-passphrase
+
+envFrom:
+  - secretRef:
+      name: velero-ui-credentials
