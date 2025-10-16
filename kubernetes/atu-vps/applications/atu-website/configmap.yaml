@@ -4,6 +4,6 @@ metadata:
   name: nginx-snippet
 data:
   rybbit-snippet.conf: |
-    sub_filter '</head>' '<script src="https://rybbit.mgmt.atu.nieruchomosci.pl/api/script.js" data-site-id="1" data-track-errors="true" data-session-replay="true" defer></script></head>';
+    sub_filter '</head>' '<script src="https://rybbit.mgmt.atu.nieruchomosci.pl/api/script.js" data-site-id="1" defer></script></head>';
     sub_filter_once on;
     sub_filter_types text/html;
