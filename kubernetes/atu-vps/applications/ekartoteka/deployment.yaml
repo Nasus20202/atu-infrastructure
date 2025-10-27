@@ -51,7 +51,7 @@ spec:
     spec:
       containers:
         - name: php-apache
-          image: php:8.3-apache
+          image: php:8.4-apache
           ports:
             - containerPort: 80
           resources:
