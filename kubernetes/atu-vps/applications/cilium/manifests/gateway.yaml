@@ -130,3 +130,19 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: velero-ui-tls
+
+    # ekartoteka
+    - name: ekartoteka-http
+      port: 80
+      protocol: HTTP
+      hostname: "ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: ekartoteka-https
+      port: 443
+      protocol: HTTPS
+      hostname: "ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: ekartoteka-tls
