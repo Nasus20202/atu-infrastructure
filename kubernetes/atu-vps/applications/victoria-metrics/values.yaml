@@ -32,6 +32,8 @@ victoria-metrics-operator:
       memory: 200Mi
     limits:
       memory: 200Mi
+  admissionWebhooks:
+    enabled: false
 
 prometheus-node-exporter:
   resources:
