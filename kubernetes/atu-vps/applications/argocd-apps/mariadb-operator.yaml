@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mariadb-operator
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://helm.mariadb.com/mariadb-operator
+      chart: mariadb-operator
+      targetRevision: "25.10.2"
+      helm:
+        valueFiles:
+          - $values/kubernetes/atu-vps/applications/mariadb-operator/values.yaml
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
+      targetRevision: main
+      ref: values
+  destination:
+    name: in-cluster
+    namespace: mariadb-operator
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
