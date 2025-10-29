@@ -10,23 +10,23 @@ config:
 
 resources:
   requests:
-    cpu: 50m
-    memory: 100Mi
+    cpu: 10m
+    memory: 50Mi
   limits:
     memory: 100Mi
 
 cainjector:
   resources:
     requests:
-      cpu: 50m
-      memory: 100Mi
+      cpu: 10m
+      memory: 50Mi
     limits:
       memory: 100Mi
 
 webhook:
   resources:
     requests:
-      cpu: 50m
-      memory: 50Mi
+      cpu: 10m
+      memory: 25Mi
     limits:
       memory: 50Mi

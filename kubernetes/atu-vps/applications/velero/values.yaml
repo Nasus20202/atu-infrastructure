@@ -27,7 +27,7 @@ initContainers:
 resources:
   requests:
     cpu: 50m
-    memory: 500Mi
+    memory: 250Mi
   limits:
     memory: 500Mi
 
@@ -37,7 +37,7 @@ nodeAgent:
   pluginVolumePath: /var/lib/k0s/kubelet/plugins
   resources:
     requests:
-      memory: 50Mi
+      memory: 25Mi
     limits:
       cpu: 10m
       memory: 50Mi

@@ -2,7 +2,7 @@ localpv-provisioner:
   localpv:
     resources:
       requests:
-        memory: 50Mi
+        memory: 25Mi
         cpu: 10m
       limits:
         memory: 50Mi

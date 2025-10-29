@@ -6,7 +6,7 @@ grafana:
   resources:
     requests:
       cpu: 50m
-      memory: 350Mi
+      memory: 200Mi
     limits:
       memory: 350Mi
   grafana.ini:
@@ -29,7 +29,7 @@ victoria-metrics-operator:
   resources:
     requests:
       cpu: 20m
-      memory: 200Mi
+      memory: 100Mi
     limits:
       memory: 200Mi
   admissionWebhooks:
@@ -39,7 +39,7 @@ prometheus-node-exporter:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 50Mi
     limits:
       memory: 100Mi
 
@@ -47,6 +47,6 @@ kube-state-metrics:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 50Mi
     limits:
       memory: 100Mi

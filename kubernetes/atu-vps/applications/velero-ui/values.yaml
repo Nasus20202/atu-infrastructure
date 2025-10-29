@@ -10,6 +10,6 @@ envFrom:
 resources:
   requests:
     cpu: 10m
-    memory: 200Mi
+    memory: 100Mi
   limits:
     memory: 200Mi

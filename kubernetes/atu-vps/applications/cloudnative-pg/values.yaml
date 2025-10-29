@@ -1,7 +1,7 @@
 resources:
   requests:
     cpu: 10m
-    memory: 80Mi
+    memory: 40Mi
   limits:
     memory: 80Mi
 
