@@ -52,6 +52,20 @@ configs:
     server.insecure: true
   cm:
     accounts.nasus: login
+    resource.customizations.health.gateway.networking.k8s.io_Gateway: |
+      hs = {}
+      if obj.status and obj.status.conditions then
+        for i, condition in ipairs(obj.status.conditions) do
+          if condition.type == 'Programmed' and condition.status == 'False' then
+            hs.status = 'Healthy'
+            hs.message = 'Gateway is programmed, but not ready. Skipping this state as it\'s usually caused by "Address not ready yet" condition.'
+            return hs
+          end
+        end
+      end
+      hs.status = 'Progressing'
+      hs.message = 'Gateway waiting to be programmed'
+      return hs
   rbac:
     policy.default: role:user
     policy.csv: |
