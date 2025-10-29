@@ -11,6 +11,8 @@ spec:
     repoURL: https://github.com/Nasus20202/atu-infrastructure.git
     targetRevision: main
     path: kubernetes/atu-vps/applications/ekartoteka
+    directory:
+      recurse: true
   destination:
     name: in-cluster
     namespace: ekartoteka

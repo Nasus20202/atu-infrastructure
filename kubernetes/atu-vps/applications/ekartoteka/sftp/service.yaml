@@ -11,15 +11,3 @@ spec:
       port: 22
       nodePort: 30022
       protocol: TCP
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ekartoteka-web
-spec:
-  type: ClusterIP
-  selector:
-    app: ekartoteka-web
-  ports:
-    - name: http
-      port: 80
