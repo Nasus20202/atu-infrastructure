@@ -1,2 +1,25 @@
 crds:
   enabled: true
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 40Mi
+  limits:
+    memory: 80Mi
+
+certController:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 15Mi
+    limits:
+      memory: 30Mi
+
+webhook:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 15Mi
+    limits:
+      memory: 30Mi
