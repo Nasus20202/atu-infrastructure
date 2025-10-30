@@ -23,10 +23,10 @@ spec:
             - containerPort: 22
           resources:
             requests:
-              memory: 50Mi
+              memory: 15Mi
               cpu: 10m
             limits:
-              memory: 50Mi
+              memory: 15Mi
           volumeMounts:
             - mountPath: /home/ekartoteka
               name: ekartoteka-pvc
