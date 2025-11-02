@@ -14,8 +14,6 @@ grafana:
       domain: grafana.mgmt.atu.nieruchomosci.pl
   initChownData:
     enabled: false
-  podAnnotations:
-    backup.velero.io/backup-volumes: storage
 
 vmsingle:
   spec:

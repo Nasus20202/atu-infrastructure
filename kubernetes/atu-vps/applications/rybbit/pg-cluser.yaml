@@ -2,8 +2,6 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: rybbit-postgres
-  annotations:
-    backup.velero.io/backup-volumes: pgdata
 spec:
   instances: 1
   primaryUpdateStrategy: unsupervised
