@@ -1,8 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
   "timezone": "Europe/Warsaw",
-  "labels": ["version-update"],
+  "labels": [
+    "version-update"
+  ],
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "commitMessagePrefix": "chore:",
@@ -12,23 +16,34 @@
   "automergeStrategy": "rebase",
   "platformAutomerge": false,
   "rebaseWhen": "conflicted",
-  "automergeSchedule": ["* 0-7 * * *"],
+  "automergeSchedule": [
+    "* 0-7 * * *"
+  ],
   "packageRules": [
     {
-      "matchUpdateTypes": ["patch", "minor"],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
       "automerge": true
     },
     {
-      "matchDatasources": ["docker"],
+      "matchDatasources": [
+        "docker"
+      ],
       "versioning": "docker"
     },
     {
-      "matchDepNames": ["k0sproject/k0s"],
+      "matchDepNames": [
+        "k0sproject/k0s"
+      ],
       "automerge": false
     }
   ],
   "kubernetes": {
-    "managerFilePatterns": ["/kubernetes/atu-vps/applications/.+\\.ya?ml$/"]
+    "managerFilePatterns": [
+      "/kubernetes/atu-vps/applications/.+\\.ya?ml$/"
+    ]
   },
   "argocd": {
     "managerFilePatterns": [
@@ -43,7 +58,9 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": ["k0sctl\\.yaml$"],
+      "managerFilePatterns": [
+        "/k0sctl\\.yaml$/"
+      ],
       "matchStrings": [
         "version:\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+\\+k0s\\.\\d+)"
       ],
@@ -52,7 +69,10 @@
       "versioningTemplate": "semver"
     },
     {
-      "fileMatch": ["(^|/)values\\.ya?ml$"],
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)values\\.ya?ml$/"
+      ],
       "matchStrings": [
         "image:\\s*(?<depName>[^\\s:]+):(?<currentValue>[\\w.-]+)"
       ],
