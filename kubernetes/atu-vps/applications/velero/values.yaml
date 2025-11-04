@@ -3,6 +3,7 @@ configuration:
     - name: default
       provider: aws
       bucket: atu-vps-velero-backup
+      credentials: ""
       config:
         region: eu-central-1
         s3ForcePathStyle: true
@@ -11,6 +12,7 @@ configuration:
     - name: default
       provider: aws
       bucket: atu-vps-velero-backup
+      credentials: ""
       config:
         region: eu-central-1
 

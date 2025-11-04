@@ -13,7 +13,6 @@
   "platformAutomerge": false,
   "rebaseWhen": "conflicted",
   "automergeSchedule": ["* 0-7 * * *"],
-  "ignoreTests": true,
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
