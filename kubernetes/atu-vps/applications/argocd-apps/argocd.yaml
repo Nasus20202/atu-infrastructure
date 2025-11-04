@@ -15,6 +15,7 @@ spec:
         releaseName: argocd
         valueFiles:
           - $values/kubernetes/atu-vps/applications/argocd/values.yaml
+          - $values/kubernetes/atu-vps/applications/argocd/notifications-values.yaml
     - repoURL: https://github.com/Nasus20202/atu-infrastructure
       targetRevision: main
       ref: values

@@ -17,6 +17,11 @@ spec:
           image: php:8.4-apache
           ports:
             - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
           resources:
             requests:
               memory: 50Mi

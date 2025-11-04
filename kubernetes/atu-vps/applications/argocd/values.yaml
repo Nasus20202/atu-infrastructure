@@ -45,7 +45,14 @@ dex:
   enabled: false
 
 notifications:
-  enabled: false
+  secret:
+    create: false
+  resources:
+    requests:
+      cpu: 10m
+      memory: 30Mi
+    limits:
+      memory: 60Mi
 
 configs:
   params:
