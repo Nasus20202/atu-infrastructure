@@ -31,3 +31,14 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: vm-grafana
+      jsonPointers:
+        - /data
+    - group: apps
+      kind: Deployment
+      name: vm-grafana
+      jqPathExpressions:
+        - .spec.template.metadata.annotations."checksum/secret"
