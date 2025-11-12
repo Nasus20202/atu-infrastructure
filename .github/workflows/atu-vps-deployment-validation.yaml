@@ -1,6 +1,6 @@
-name: atu-vps - deployment validation
+name: atu-vps - Deployment validation
 run-name: |
-  atu-vps - validate `${{ github.event.pull_request.title }}`
+  atu-vps - Validate `${{ github.event.pull_request.title }}`
 
 on:
   pull_request:

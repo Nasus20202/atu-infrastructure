@@ -1,4 +1,4 @@
-name: Apply k0s configuration to atu-vps
+name: atu-vps - Apply k0s configuration
 on:
   workflow_dispatch:
   push:
