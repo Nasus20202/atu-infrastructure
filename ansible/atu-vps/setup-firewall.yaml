@@ -31,6 +31,12 @@
         port: 6443
         proto: tcp
 
+    - name: Allow Kubernetes NodePort range
+      community.general.ufw:
+        rule: allow
+        port: 30000:32767
+        proto: tcp
+
     - name: Enable all from local network
       community.general.ufw:
         rule: allow

@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ekartoteka-ftp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ekartoteka-ftp
+  template:
+    metadata:
+      labels:
+        app: ekartoteka-ftp
+    spec:
+      containers:
+        - name: sftp
+          image: fauria/vsftpd
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SSL_CERT
+              value: /etc/ssl/vsftpd/tls.crt
+            - name: SSL_KEY
+              value: /etc/ssl/vsftpd/tls.key
+            - name: PASV_MIN_PORT
+              value: "31100"
+            - name: PASV_MAX_PORT
+              value: "31110"
+            - name: PASV_ADDRESS
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: ENABLE_WRITE
+              value: "YES"
+            - name: FTP_EXPLICIT_TLS
+              value: "YES"
+          envFrom:
+            - secretRef:
+                name: ekartoteka-ftp-credentials
+          ports:
+            - containerPort: 21
+            - containerPort: 31100
+            - containerPort: 31101
+            - containerPort: 31102
+            - containerPort: 31103
+            - containerPort: 31104
+            - containerPort: 31105
+            - containerPort: 31106
+            - containerPort: 31107
+            - containerPort: 31108
+            - containerPort: 31109
+            - containerPort: 31110
+          resources:
+            requests:
+              memory: 15Mi
+              cpu: 10m
+            limits:
+              memory: 15Mi
+          volumeMounts:
+            - mountPath: /home/vsftpd
+              name: ekartoteka-pvc
+            - mountPath: /etc/ssl/vsftpd
+              name: ekartoteka-ftp-tls
+              readOnly: true
+      volumes:
+        - name: ekartoteka-pvc
+          persistentVolumeClaim:
+            claimName: ekartoteka-pvc
+        - name: ekartoteka-ftp-tls
+          secret:
+            secretName: ekartoteka-ftp-tls
