@@ -26,9 +26,9 @@ spec:
             - name: PASV_MAX_PORT
               value: "31110"
             - name: PASV_ADDRESS
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
+              value: "ekartoteka.atu.nieruchomosci.pl"
+            - name: PASV_ADDR_RESOLVE
+              value: "YES"
             - name: ENABLE_WRITE
               value: "YES"
             - name: FTP_EXPLICIT_TLS
