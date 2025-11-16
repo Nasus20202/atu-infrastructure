@@ -11,6 +11,8 @@ spec:
     metadata:
       labels:
         app: ekartoteka-ftp
+      annotations:
+        backup.velero.io/backup-volumes: "ekartoteka-pvc"
     spec:
       containers:
         - name: ftp

@@ -32,6 +32,7 @@ spec:
             - name: ekartoteka-pvc
               mountPath: /var/www/html
               subPath: ekartoteka
+              readOnly: true
       volumes:
         - name: ekartoteka-pvc
           persistentVolumeClaim:
