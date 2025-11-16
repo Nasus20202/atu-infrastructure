@@ -58,6 +58,9 @@ spec:
               cpu: 10m
             limits:
               memory: 15Mi
+          readinessProbe:
+            tcpSocket:
+              port: 21
           volumeMounts:
             - mountPath: /home/vsftpd
               name: ekartoteka-pvc
