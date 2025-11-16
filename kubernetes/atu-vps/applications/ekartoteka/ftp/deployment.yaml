@@ -13,14 +13,9 @@ spec:
         app: ekartoteka-ftp
     spec:
       containers:
-        - name: sftp
-          image: fauria/vsftpd
-          imagePullPolicy: IfNotPresent
+        - name: ftp
+          image: markhobson/vsftpd:3.0.3
           env:
-            - name: SSL_CERT
-              value: /etc/ssl/vsftpd/tls.crt
-            - name: SSL_KEY
-              value: /etc/ssl/vsftpd/tls.key
             - name: PASV_MIN_PORT
               value: "31100"
             - name: PASV_MAX_PORT
@@ -29,9 +24,15 @@ spec:
               value: "ekartoteka.atu.nieruchomosci.pl"
             - name: PASV_ADDR_RESOLVE
               value: "YES"
+            - name: LOG_STDOUT
+              value: "YES"
             - name: ENABLE_WRITE
               value: "YES"
-            - name: FTP_EXPLICIT_TLS
+            - name: TLS_CERT
+              value: tls.crt
+            - name: TLS_KEY
+              value: tls.key
+            - name: SSL_ENABLE
               value: "YES"
           envFrom:
             - secretRef:
@@ -58,7 +59,7 @@ spec:
           volumeMounts:
             - mountPath: /home/vsftpd
               name: ekartoteka-pvc
-            - mountPath: /etc/ssl/vsftpd
+            - mountPath: /etc/vsftpd/cert/
               name: ekartoteka-ftp-tls
               readOnly: true
       volumes:
