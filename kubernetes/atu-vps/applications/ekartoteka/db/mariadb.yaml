@@ -3,9 +3,9 @@ kind: MariaDB
 metadata:
   name: ekartoteka-db
 spec:
-  replicas: 3
-  replication:
-    enabled: true
+  replicas: 1
+  # replication:
+  #   enabled: true
   storage:
     size: 5Gi
   podMetadata:
