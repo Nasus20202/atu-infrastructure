@@ -9,8 +9,8 @@ spec:
   storage:
     size: 5Gi
   podMetadata:
-    annotations:
-      backup.velero.io/backup-volumes: "storage"
+    # annotations:
+    #   backup.velero.io/backup-volumes: "storage"
   resources:
     requests:
       cpu: 20m
