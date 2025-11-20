@@ -3,7 +3,7 @@ kind: Cluster
 metadata:
   name: ekartoteka-postgres
 spec:
-  instances: 1
+  instances: 3
   primaryUpdateStrategy: unsupervised
   storage:
     size: 5Gi
