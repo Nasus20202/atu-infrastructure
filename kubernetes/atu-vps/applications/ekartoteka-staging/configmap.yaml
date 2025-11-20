@@ -4,6 +4,6 @@ metadata:
   name: ekartoteka-config
 data:
   NEXTAUTH_URL: "https://staging.ekartoteka.atu.nieruchomosci.pl"
-  AUTH_TRUST_HOST: "true"
+  AUTH_TRUST_HOST: "false"
   NODE_ENV: "production"
   RUN_MIGRATIONS_ON_STARTUP: "false"
