@@ -5,14 +5,15 @@ metadata:
 spec:
   instances: 1
   primaryUpdateStrategy: unsupervised
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.1
   storage:
     size: 1Gi
   resources:
     requests:
       cpu: 30m
-      memory: 200Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
   bootstrap:
     initdb:
       database: rybbit
