@@ -146,3 +146,19 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: ekartoteka-tls
+
+    # ekartoteka-staging
+    - name: ekartoteka-staging-http
+      port: 80
+      protocol: HTTP
+      hostname: "staging.ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: ekartoteka-staging-https
+      port: 443
+      protocol: HTTPS
+      hostname: "staging.ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: ekartoteka-staging-tls
