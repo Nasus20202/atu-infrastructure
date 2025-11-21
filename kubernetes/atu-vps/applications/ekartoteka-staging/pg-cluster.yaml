@@ -6,6 +6,7 @@ spec:
   instances: 3
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover
+  # renovate-promote: ekartoteka-postgres
   imageName: ghcr.io/cloudnative-pg/postgresql:18.1
   storage:
     size: 5Gi

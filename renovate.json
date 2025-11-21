@@ -27,12 +27,31 @@
       "automerge": false
     },
     {
-      "matchPaths": ["/kubernetes/atu-vps/applications/ekartoteka/.*$"],
-      "automerge": false
+      "description": "Auto-update ekartoteka staging versions",
+      "matchDepNames": ["ekartoteka-app", "ekartoteka-postgres"],
+      "matchPaths": [
+        "kubernetes/atu-vps/applications/ekartoteka-staging/deployment.yaml",
+        "kubernetes/atu-vps/applications/ekartoteka-staging/pg-cluster.yaml"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Manual promotion for ekartoteka production versions",
+      "matchDepNames": ["ekartoteka-app", "ekartoteka-postgres"],
+      "matchPaths": [
+        "kubernetes/atu-vps/applications/ekartoteka/deployment.yaml",
+        "kubernetes/atu-vps/applications/ekartoteka/pg-cluster.yaml"
+      ],
+      "automerge": false,
+      "labels": ["version-promotion", "production"]
     }
   ],
   "kubernetes": {
-    "managerFilePatterns": ["/kubernetes/atu-vps/applications/.+\\.ya?ml$/"]
+    "managerFilePatterns": ["/kubernetes/atu-vps/applications/.+\\.ya?ml$/"],
+    "ignorePaths": [
+      "kubernetes/atu-vps/applications/ekartoteka/deployment.yaml",
+      "kubernetes/atu-vps/applications/ekartoteka/pg-cluster.yaml"
+    ]
   },
   "argocd": {
     "managerFilePatterns": [
@@ -46,6 +65,7 @@
   },
   "customManagers": [
     {
+      "description": "Update k0sctl",
       "customType": "regex",
       "managerFilePatterns": ["/k0sctl\\.yaml$/"],
       "matchStrings": [
@@ -56,12 +76,39 @@
       "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k0s\\.(?<build>\\d+)$"
     },
     {
+      "description": "Update Helm values",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)values\\.ya?ml$/"],
       "matchStrings": [
         "image:\\s*(?<depName>[^\\s:]+):(?<currentValue>[\\w.-]+)"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "description": "Promote ekartoteka app version from staging to production",
+      "customType": "regex",
+      "fileMatch": [
+        "^kubernetes/atu-vps/applications/ekartoteka(-staging)?/deployment\\.yaml$"
+      ],
+      "matchStrings": [
+        "# renovate-promote: (?<depName>ekartoteka-app)\\s+- name: \\w+\\s+image:\\s*ghcr\\.io/nasus20202/atu-ekartoteka:(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ekartoteka-app",
+      "packageNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka"
+    },
+    {
+      "description": "Promote postgres version from staging to production",
+      "customType": "regex",
+      "fileMatch": [
+        "^kubernetes/atu-vps/applications/ekartoteka(-staging)?/pg-cluster\\.yaml$"
+      ],
+      "matchStrings": [
+        "# renovate-promote: (?<depName>ekartoteka-postgres)\\s+imageName:\\s*ghcr\\.io/cloudnative-pg/postgresql:(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ekartoteka-postgres",
+      "packageNameTemplate": "ghcr.io/cloudnative-pg/postgresql"
     }
   ]
 }
