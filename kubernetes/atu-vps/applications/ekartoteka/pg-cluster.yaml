@@ -33,3 +33,5 @@ spec:
         secretAccessKey:
           name: ekartoteka-aws-backup-credentials
           key: ACCESS_SECRET_KEY
+      wal:
+        compression: gzip

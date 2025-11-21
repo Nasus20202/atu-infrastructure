@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: ekartoteka-postgres-backup
+spec:
+  schedule: "0 0 0 * * *"
+  backupOwnerReference: self
+  suspend: true
+  cluster:
+    name: ekartoteka-postgres
