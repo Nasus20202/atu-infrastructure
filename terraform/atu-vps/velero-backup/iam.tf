@@ -1,4 +1,3 @@
-
 resource "aws_iam_user" "velero" {
   name = "${aws_s3_bucket.velero.bucket}-user"
   tags = local.tags
