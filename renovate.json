@@ -29,6 +29,23 @@
     {
       "matchPaths": ["/kubernetes/atu-vps/applications/ekartoteka/.*$"],
       "automerge": false
+    },
+    {
+      "description": "Treat ekartoteka-staging Docker image as a separate dependency so PRs are created per environment.",
+      "matchFileNames": [
+        "kubernetes/atu-vps/applications/ekartoteka-staging/**"
+      ],
+      "matchManagers": ["kubernetes", "helm-values", "custom.regex"],
+      "matchDatasources": ["docker"],
+      "overrideDepName": "{{depName}}-staging",
+      "automerge": false
+    },
+    {
+      "description": "Optional: Treat ekartoteka (prod) Docker image as a separate dependency to avoid grouping with staging.",
+      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
+      "matchManagers": ["kubernetes", "helm-values", "custom.regex"],
+      "matchDatasources": ["docker"],
+      "overrideDepName": "{{depName}}-prod"
     }
   ],
   "kubernetes": {
