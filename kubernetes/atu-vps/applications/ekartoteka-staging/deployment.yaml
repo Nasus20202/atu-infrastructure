@@ -50,6 +50,8 @@ spec:
                 name: ekartoteka-secrets
             - secretRef:
                 name: ekartoteka-email-secrets
+            - secretRef:
+                name: ekartoteka-cf-turnstile-secret
           readinessProbe:
             httpGet:
               path: /api/health/readiness
