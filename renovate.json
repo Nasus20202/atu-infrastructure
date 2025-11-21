@@ -25,6 +25,10 @@
     {
       "matchDepNames": ["k0sproject/k0s"],
       "automerge": false
+    },
+    {
+      "matchPaths": ["/kubernetes/atu-vps/applications/ekartoteka/.*$"],
+      "automerge": false
     }
   ],
   "kubernetes": {

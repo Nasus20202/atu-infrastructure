@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ekartoteka-config
+data:
+  NEXTAUTH_URL: "https://ekartoteka.atu.nieruchomosci.pl"
+  NEXT_PUBLIC_APP_URL: "https://ekartoteka.atu.nieruchomosci.pl"
+  AUTH_TRUST_HOST: "true"
+  NODE_ENV: "production"
+  RUN_MIGRATIONS_ON_STARTUP: "false"
+  EMAIL_FROM: "ekartoteka@powiadomienia.atu.nieruchomosci.pl"
+  EMAIL_FROM_NAME: "ATU Ekartoteka"
+  SMTP_HOST: "email-smtp.eu-central-1.amazonaws.com"
+  SMTP_PORT: "465"
+  SMTP_SECURE: "true"

@@ -1,0 +1,35 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ekartoteka-postgres
+  # annotations:
+  #   backup.velero.io/backup-volumes: pgdata
+spec:
+  instances: 3
+  primaryUpdateStrategy: unsupervised
+  primaryUpdateMethod: switchover
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.1
+  storage:
+    size: 10Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  bootstrap:
+    initdb:
+      database: ekartoteka
+      owner: ekartoteka
+      secret:
+        name: pg-ekartoteka
+  backup:
+    barmanObjectStore:
+      destinationPath: "s3://atu-vps-cloudnative-pg-backup/ekartoteka"
+      s3Credentials:
+        accessKeyId:
+          name: ekartoteka-aws-backup-credentials
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: ekartoteka-aws-backup-credentials
+          key: ACCESS_SECRET_KEY
