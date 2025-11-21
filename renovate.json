@@ -24,10 +24,21 @@
     },
     {
       "matchDepNames": ["k0sproject/k0s"],
-      "automerge": false
+      "automerge": false,
+      "commitMessageExtra": " - paused"
     },
     {
-      "matchPaths": ["/kubernetes/atu-vps/applications/ekartoteka/.*$"],
+      "description": "Ekartoteka staging - auto-merge",
+      "matchPaths": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
+      "additionalBranchPrefix": "ekartoteka-staging-",
+      "commitMessageExtra": " (ekartoteka-staging)",
+      "automerge": true
+    },
+    {
+      "description": "Ekartoteka production - manual approval",
+      "matchPaths": ["kubernetes/atu-vps/applications/ekartoteka/**"],
+      "additionalBranchPrefix": "ekartoteka-",
+      "commitMessageExtra": " (ekartoteka) - paused",
       "automerge": false
     }
   ],
@@ -46,6 +57,7 @@
   },
   "customManagers": [
     {
+      "description": "Update k0sctl",
       "customType": "regex",
       "managerFilePatterns": ["/k0sctl\\.yaml$/"],
       "matchStrings": [
@@ -56,6 +68,7 @@
       "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k0s\\.(?<build>\\d+)$"
     },
     {
+      "description": "Update Helm values",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)values\\.ya?ml$/"],
       "matchStrings": [
