@@ -14,7 +14,7 @@ spec:
     spec:
       initContainers:
         - name: migrations
-          image: &image ghcr.io/nasus20202/atu-ekartoteka:0.2.0
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.3.0
           command: ["pnpm", "db:deploy"]
           env: &env
             - name: POSTGRES_USER
@@ -33,7 +33,7 @@ spec:
               value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
       containers:
         - name: ekartoteka
-          image: *image
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.3.0
           ports:
             - name: http
               containerPort: 3000
@@ -43,6 +43,8 @@ spec:
                 name: ekartoteka-config
             - secretRef:
                 name: ekartoteka-secrets
+            - secretRef:
+                name: ekartoteka-email-secrets
           readinessProbe:
             httpGet:
               path: /api/health/readiness
