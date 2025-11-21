@@ -35,3 +35,4 @@ spec:
           key: ACCESS_SECRET_KEY
       wal:
         compression: gzip
+      retentionPolicy: 7d
