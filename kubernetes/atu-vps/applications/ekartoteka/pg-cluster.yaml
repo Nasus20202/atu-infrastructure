@@ -2,8 +2,8 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: ekartoteka-postgres
-  # annotations:
-  #   backup.velero.io/backup-volumes: pgdata
+  annotations:
+    backup.velero.io/backup-volumes: pgdata
 spec:
   instances: 3
   primaryUpdateStrategy: unsupervised

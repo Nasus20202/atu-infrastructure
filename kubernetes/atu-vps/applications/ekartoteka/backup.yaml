@@ -3,8 +3,8 @@ kind: ScheduledBackup
 metadata:
   name: ekartoteka-postgres-backup
 spec:
-  schedule: "0 0 0 * * *"
+  schedule: "0 30 4 * * *"
   backupOwnerReference: self
-  suspend: true
+  suspend: false
   cluster:
     name: ekartoteka-postgres
