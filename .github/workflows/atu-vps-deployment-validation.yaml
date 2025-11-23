@@ -23,4 +23,4 @@ jobs:
         with:
           apps-dir: "kubernetes/atu-vps/applications/argocd-apps"
           base-path: "kubernetes/atu-vps/applications"
-          skip-resources: "CustomResourceDefinition"
+          skip-resources: "CustomResourceDefinition,Alloy"
