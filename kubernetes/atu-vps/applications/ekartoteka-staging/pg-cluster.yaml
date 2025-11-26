@@ -2,6 +2,9 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: ekartoteka-postgres
+  annotations:
+    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/metrics.portName: metrics
 spec:
   instances: 3
   primaryUpdateStrategy: unsupervised

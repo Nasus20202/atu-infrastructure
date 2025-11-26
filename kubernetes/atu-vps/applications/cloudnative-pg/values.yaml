@@ -7,4 +7,4 @@ resources:
 
 additionalEnv:
   - name: INHERITED_ANNOTATIONS
-    value: backup.velero.io/backup-volumes
+    value: backup.velero.io/*, k8s.grafana.com/*

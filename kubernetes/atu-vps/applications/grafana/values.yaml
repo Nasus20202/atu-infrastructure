@@ -38,6 +38,8 @@ podLogs:
   enabled: true
 autoInstrumentation:
   enabled: false
+annotationAutodiscovery:
+  enabled: true
 
 alloy-metrics:
   enabled: true
@@ -80,7 +82,7 @@ alloy-singleton:
         valueFrom:
           secretKeyRef:
             name: grafana-cloud-credentials
-            key: fleet_password
+            key: prom_password
       - name: CLUSTER_NAME
         value: atu-vps
       - name: NAMESPACE

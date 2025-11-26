@@ -4,6 +4,8 @@ metadata:
   name: ekartoteka-postgres
   annotations:
     backup.velero.io/backup-volumes: pgdata
+    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/metrics.portName: metrics
 spec:
   instances: 3
   primaryUpdateStrategy: unsupervised
