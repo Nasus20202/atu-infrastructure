@@ -26,6 +26,24 @@ destinations:
       name: grafana-cloud-credentials
       namespace: grafana
 
+  - name: grafana-cloud-traces
+    type: otlp
+    url: https://tempo-prod-10-prod-eu-west-2.grafana.net:443
+    metrics:
+      enabled: false
+    logs:
+      enabled: false
+    traces:
+      enabled: true
+    auth:
+      type: basic
+      usernameKey: "tempo_username"
+      passwordKey: "tempo_password"
+    secret:
+      create: false
+      name: grafana-cloud-credentials
+      namespace: grafana
+
 clusterMetrics:
   enabled: true
 prometheusOperatorObjects:
@@ -37,9 +55,19 @@ nodeLogs:
 podLogs:
   enabled: true
 autoInstrumentation:
-  enabled: false
+  enabled: true
 annotationAutodiscovery:
   enabled: true
+applicationObservability:
+  enabled: true
+  receivers:
+    otlp:
+      grpc:
+        enabled: true
+        port: 4317
+      http:
+        enabled: true
+        port: 4318
 
 alloy-metrics:
   enabled: true
@@ -131,7 +159,44 @@ alloy-logs:
           fieldRef:
             fieldPath: spec.nodeName
       - name: GCLOUD_FM_COLLECTOR_ID
-        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-alloy-logs-$(NODE_NAME)
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
+  remoteConfig:
+    enabled: true
+    url: https://fleet-management-prod-011.grafana.net
+    auth:
+      type: basic
+      usernameKey: "fleet_username"
+      passwordKey: "fleet_password"
+    secret:
+      create: false
+      name: grafana-cloud-credentials
+      namespace: grafana
+
+alloy-receiver:
+  enabled: true
+  alloy:
+    extraEnv:
+      - name: GCLOUD_RW_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: grafana-cloud-credentials
+            key: tempo_password
+      - name: CLUSTER_NAME
+        value: atu-vps
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.name
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: spec.nodeName
+      - name: GCLOUD_FM_COLLECTOR_ID
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
   remoteConfig:
     enabled: true
     url: https://fleet-management-prod-011.grafana.net
