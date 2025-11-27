@@ -56,8 +56,28 @@ podLogs:
   enabled: true
 autoInstrumentation:
   enabled: true
+  beyla:
+    config:
+      data:
+        discovery:
+          instrument:
+            - k8s_namespace: "ekartoteka"
+            - k8s_namespace: "ekartoteka-staging"
+          exclude_instrument:
+            - exe_path: "*controller/manager*" # CloudNativePG manager
+        routes:
+          ignored_patterns:
+            - /api/health/*
+          unmatched: heuristic
+        prometheus_export:
+          features:
+            - application
+            - network
 annotationAutodiscovery:
   enabled: true
+  metricsTuning:
+    excludeMetrics:
+      - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
 applicationObservability:
   enabled: true
   receivers:
