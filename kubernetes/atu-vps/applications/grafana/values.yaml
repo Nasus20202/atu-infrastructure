@@ -58,6 +58,13 @@ autoInstrumentation:
   enabled: true
 annotationAutodiscovery:
   enabled: true
+  beyla:
+    config:
+      data:
+        discovery:
+          instrument:
+            - k8s_namespace: "ekartoteka"
+            - k8s_namespace: "ekartoteka-staging"
 applicationObservability:
   enabled: true
   receivers:
