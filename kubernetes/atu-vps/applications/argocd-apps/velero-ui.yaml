@@ -4,7 +4,7 @@ metadata:
   name: velero-ui
   namespace: argocd
 spec:
-  project: default
+  project: infra
   sources:
     - repoURL: https://helm.otwld.com/
       chart: velero-ui

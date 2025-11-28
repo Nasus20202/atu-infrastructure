@@ -4,7 +4,7 @@ metadata:
   name: velero
   namespace: argocd
 spec:
-  project: default
+  project: infra
   sources:
     - repoURL: https://vmware-tanzu.github.io/helm-charts
       chart: velero
