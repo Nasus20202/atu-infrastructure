@@ -63,6 +63,10 @@ annotationAutodiscovery:
       - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
 applicationObservability:
   enabled: true
+  processors:
+    k8sattributes:
+      enabled: true
+      passthrough: true
   receivers:
     otlp:
       grpc:
