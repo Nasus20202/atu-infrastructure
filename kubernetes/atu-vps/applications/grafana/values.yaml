@@ -55,24 +55,7 @@ nodeLogs:
 podLogs:
   enabled: true
 autoInstrumentation:
-  enabled: true
-  beyla:
-    config:
-      data:
-        discovery:
-          instrument:
-            - k8s_namespace: "ekartoteka"
-            - k8s_namespace: "ekartoteka-staging"
-          exclude_instrument:
-            - exe_path: "*controller/manager*" # CloudNativePG manager
-        routes:
-          ignored_patterns:
-            - /api/health/*
-          unmatched: heuristic
-        prometheus_export:
-          features:
-            - application
-            - network
+  enabled: false
 annotationAutodiscovery:
   enabled: true
   metricsTuning:
