@@ -65,8 +65,14 @@ applicationObservability:
   enabled: true
   processors:
     k8sattributes:
-      enabled: true
       passthrough: true
+  metrics:
+    enabled: true
+    transforms:
+      resource:
+        - 'set(attributes["service"], "ekartoteka")'
+        - 'set(attributes["namespace"], "test")'
+        - 'set(attributes["pod"], "test")'
   receivers:
     otlp:
       grpc:
