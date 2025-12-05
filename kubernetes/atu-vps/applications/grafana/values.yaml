@@ -13,6 +13,15 @@ destinations:
       create: false
       name: grafana-cloud-credentials
       namespace: grafana
+    metricProcessingRules: |-
+      write_relabel_config {
+        source_labels = ["job"]
+        target_label = "service_name"
+      }
+      write_relabel_config {
+        source_labels = ["namespace"]
+        target_label = "k8s_namespace_name"
+      }
 
   - name: grafana-cloud-logs
     type: loki
@@ -65,7 +74,6 @@ applicationObservability:
   enabled: true
   processors:
     k8sattributes:
-      enabled: true
       passthrough: true
   receivers:
     otlp:
