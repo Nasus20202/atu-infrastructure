@@ -13,11 +13,6 @@ destinations:
       create: false
       name: grafana-cloud-credentials
       namespace: grafana
-    # metricProcessingRules: |-
-    #   write_relabel_config {
-    #     source_labels = ["job"]
-    #     target_label = "service_name"
-    #   }
 
   - name: grafana-cloud-logs
     type: loki
@@ -76,7 +71,12 @@ applicationObservability:
       http:
         enabled: true
         port: 4318
-
+  metrics:
+    transforms:
+      datapoint:
+        - set(attributes["service_name"], resource.attributes["service.name"])
+        - set(attributes["k8s_namespace_name"], resource.attributes["k8s.namespace.name"])
+        - set(attributes["k8s_pod_name"], resource.attributes["k8s.pod.name"])
 alloy-metrics:
   enabled: true
   alloy:
