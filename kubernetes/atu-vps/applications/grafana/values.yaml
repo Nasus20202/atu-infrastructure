@@ -13,15 +13,11 @@ destinations:
       create: false
       name: grafana-cloud-credentials
       namespace: grafana
-    metricProcessingRules: |-
-      write_relabel_config {
-        source_labels = ["job"]
-        target_label = "service_name"
-      }
-      write_relabel_config {
-        source_labels = ["namespace"]
-        target_label = "k8s_namespace_name"
-      }
+    # metricProcessingRules: |-
+    #   write_relabel_config {
+    #     source_labels = ["job"]
+    #     target_label = "service_name"
+    #   }
 
   - name: grafana-cloud-logs
     type: loki
@@ -72,9 +68,6 @@ annotationAutodiscovery:
       - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
 applicationObservability:
   enabled: true
-  processors:
-    k8sattributes:
-      passthrough: true
   receivers:
     otlp:
       grpc:
