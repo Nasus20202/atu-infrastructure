@@ -3,7 +3,7 @@ kind: Cluster
 metadata:
   name: rybbit-postgres
   annotations:
-    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/scrape: "false"
     k8s.grafana.com/metrics.portName: metrics
 spec:
   instances: 1
