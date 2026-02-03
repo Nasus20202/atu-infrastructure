@@ -4,13 +4,22 @@ metadata:
   name: argocd-route
 spec:
   parentRefs:
-    - name: http-gateway
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: http-gateway
       namespace: kube-system
       sectionName: argocd-https
   rules:
     - backendRefs:
-        - name: argocd-server
+        - group: ""
+          kind: Service
+          name: argocd-server
           port: 443
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -18,7 +27,9 @@ metadata:
   name: argocd-redirect
 spec:
   parentRefs:
-    - name: http-gateway
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: http-gateway
       namespace: kube-system
       sectionName: argocd-http
   rules:
@@ -26,3 +37,8 @@ spec:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
+            statusCode: 302
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
