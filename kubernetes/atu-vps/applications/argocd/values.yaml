@@ -59,6 +59,7 @@ configs:
     server.insecure: true
   cm:
     accounts.nasus: login
+    # Ignore Gateways without ready addresses as for that we would need a load balancer
     resource.customizations.health.gateway.networking.k8s.io_Gateway: |
       hs = {}
       if obj.status and obj.status.conditions then
@@ -73,6 +74,12 @@ configs:
       hs.status = 'Progressing'
       hs.message = 'Gateway waiting to be programmed'
       return hs
+    # Ignore temporary finalizers to prevent unnecessary syncs
+    resource.customizations: |
+      argoproj.io/Application:
+        ignoreDifferences: |
+          jsonPointers:
+          - /metadata/finalizers
   rbac:
     policy.default: role:user
     policy.csv: |
