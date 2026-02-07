@@ -7,6 +7,7 @@ on:
     branches:
       - main
     paths:
+      - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
 
 jobs:
@@ -21,6 +22,6 @@ jobs:
       - name: Build and validate ArgoCD Manifests
         uses: nasus20202/argocd-validate-action@main
         with:
-          apps-dir: "kubernetes/atu-vps/applications/argocd-apps"
+          apps-dir: "kubernetes/atu-vps/argocd-apps"
           base-path: "kubernetes/atu-vps/applications"
           skip-resources: "CustomResourceDefinition,Alloy"
