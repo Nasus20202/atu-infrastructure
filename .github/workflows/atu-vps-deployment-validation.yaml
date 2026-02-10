@@ -1,6 +1,6 @@
 name: atu-vps - Deployment validation
 run-name: |
-  atu-vps - Validate `${{ github.event.pull_request.title }}`
+  kubernetes/oci/compute/cluster - Validate `${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}`
 
 on:
   pull_request:
@@ -9,10 +9,20 @@ on:
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
+  push:
+    branches:
+      - main
+    paths:
+      - kubernetes/atu-vps/argocd-apps/**
+      - kubernetes/atu-vps/applications/**
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   validate-manifests:
-    name: Validate ${{ github.event.pull_request.title }}
+    name: "Validate ${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}"
 
     runs-on: ubuntu-latest
     steps:
@@ -20,8 +30,12 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Build and validate ArgoCD Manifests
-        uses: nasus20202/argocd-validate-action@main
+        uses: nasus20202/argocd-validate-action@v2
         with:
           apps-dir: "kubernetes/atu-vps/argocd-apps"
           base-path: "kubernetes/atu-vps/applications"
           skip-resources: "CustomResourceDefinition,Alloy"
+          state-dir: ".argocd-state"
+          comment-on-pr: "true"
+          commit-state: ${{ github.event_name == 'push' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
