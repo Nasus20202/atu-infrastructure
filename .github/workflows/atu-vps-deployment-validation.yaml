@@ -5,13 +5,13 @@ run-name: |
 on:
   pull_request:
     branches:
-      - main
+      - master
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
   push:
     branches:
-      - main
+      - master
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
