@@ -35,7 +35,7 @@ jobs:
           apps-dir: "kubernetes/atu-vps/argocd-apps"
           base-path: "kubernetes/atu-vps/applications"
           skip-resources: "CustomResourceDefinition,Alloy"
-          state-dir: ".argocd-state"
+          state-dir: "kubernetes/atu-vps/.argocd-state"
           comment-on-pr: "true"
           commit-state: ${{ github.event_name == 'push' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
