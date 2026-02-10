@@ -1,0 +1,36 @@
+---
+# Source: velero-ui/templates/rolesbinding.yml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: velero-ui-permissions
+  namespace: velero
+  labels:
+    helm.sh/chart: velero-ui-0.14.0
+    app.kubernetes.io/name: velero-ui
+    app.kubernetes.io/instance: velero-ui
+    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/managed-by: Helm
+subjects:
+  - kind: ServiceAccount
+    namespace: velero
+    name: velero-ui
+roleRef:
+  kind: Role
+  name: velero-ui-permissions
+  apiGroup: rbac.authorization.k8s.io
+---
+# Source: velero-ui/templates/rolesbinding.yml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: velero-ui-velero-permissions
+  namespace: velero
+subjects:
+  - kind: ServiceAccount
+    namespace: velero
+    name: velero-ui
+roleRef:
+  kind: Role
+  name: velero-ui-velero-permissions
+  apiGroup: rbac.authorization.k8s.io

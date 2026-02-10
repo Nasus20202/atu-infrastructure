@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ekartoteka
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ekartoteka
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: ekartoteka
+    spec:
+      initContainers:
+        - name: migrations
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.5.20
+          command: ["pnpm", "db:deploy"]
+          env: &env
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: pg-ekartoteka
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-ekartoteka
+                  key: password
+            - name: POSTGRES_DB
+              value: ekartoteka
+            - name: DATABASE_URL
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
+            - name: DATABASE_REPLICA_URLS
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)?schema=public
+      containers:
+        - name: ekartoteka
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.5.20
+          ports:
+            - name: http
+              containerPort: 3000
+          env: *env
+          envFrom:
+            - configMapRef:
+                name: ekartoteka-config
+            - secretRef:
+                name: ekartoteka-secrets
+            - secretRef:
+                name: ekartoteka-email-secrets
+            - secretRef:
+                name: ekartoteka-cf-turnstile-secret
+            - secretRef:
+                name: ekartoteka-google-oauth-secret
+          readinessProbe:
+            httpGet:
+              path: /api/health/readiness
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health/liveness
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

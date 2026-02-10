@@ -1,0 +1,21 @@
+---
+# Source: velero-ui/templates/tests/test-connection.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "velero-ui-test-connection"
+  labels:
+    helm.sh/chart: velero-ui-0.14.0
+    app.kubernetes.io/name: velero-ui
+    app.kubernetes.io/instance: velero-ui
+    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['velero-ui:3000']
+  restartPolicy: Never

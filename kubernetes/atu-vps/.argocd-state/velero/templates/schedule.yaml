@@ -1,0 +1,16 @@
+---
+# Source: velero/templates/schedule.yaml
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: velero-daily
+  namespace: velero
+  labels:
+    app.kubernetes.io/name: velero
+    app.kubernetes.io/instance: velero
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: velero-11.3.2
+spec:
+  schedule: "0 4 * * *"
+  template:
+    ttl: 168h

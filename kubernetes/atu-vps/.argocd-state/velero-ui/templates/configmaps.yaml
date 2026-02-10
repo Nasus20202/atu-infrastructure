@@ -1,0 +1,18 @@
+---
+# Source: velero-ui/templates/configmaps.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: velero-ui
+  namespace: velero
+  labels:
+    helm.sh/chart: velero-ui-0.14.0
+    app.kubernetes.io/name: velero-ui
+    app.kubernetes.io/instance: velero-ui
+    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/managed-by: Helm
+data:
+  policies.csv: |
+    # Please refer to https://velero-ui.docs.otwld.com/ to configure policies
+    # g,*,manage,all
+    # u,*,manage,all

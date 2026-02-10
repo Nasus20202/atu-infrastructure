@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atu-website
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: atu-website
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: atu-website
+    spec:
+      containers:
+        - name: atu-website
+          image: ghcr.io/nasus20202/atu-website:1.8.0
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 30m
+              memory: 30Mi
+            limits:
+              memory: 30Mi
+          volumeMounts:
+            - name: nginx-snippet
+              mountPath: /etc/nginx/conf.d/rybbit-snippet.conf
+              subPath: rybbit-snippet.conf
+      volumes:
+        - name: nginx-snippet
+          configMap:
+            name: nginx-snippet
+      imagePullSecrets:
+        - name: atu-website-registry-auth

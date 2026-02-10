@@ -1,0 +1,52 @@
+---
+# Source: velero-ui/templates/roles.yml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: velero-ui-permissions
+  namespace: velero
+  labels:
+    helm.sh/chart: velero-ui-0.14.0
+    app.kubernetes.io/name: velero-ui
+    app.kubernetes.io/instance: velero-ui
+    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/managed-by: Helm
+rules:
+  - apiGroups: [ "" ]
+    resources:
+      - pods/log
+      - pods/status
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+---
+# Source: velero-ui/templates/roles.yml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: velero-ui-velero-permissions
+  namespace: velero
+  labels:
+    helm.sh/chart: velero-ui-0.14.0
+    app.kubernetes.io/name: velero-ui
+    app.kubernetes.io/instance: velero-ui
+    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/managed-by: Helm
+rules:
+  - apiGroups: [ "" ]
+    resources:
+      - pods/log
+      - pods/status
+      - pods
+      - secrets
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups: [ "velero.io" ]
+    resources: [ "*" ]
+    verbs:
+      - "*"

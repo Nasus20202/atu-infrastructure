@@ -1,0 +1,21 @@
+---
+# Source: velero/templates/backupstoragelocation.yaml
+apiVersion: velero.io/v1
+kind: BackupStorageLocation
+metadata:
+  name: default
+  namespace: velero
+  labels:
+    app.kubernetes.io/name: velero
+    app.kubernetes.io/instance: velero
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: velero-11.3.2
+spec:
+  provider: aws
+  accessMode: ReadWrite
+  objectStorage:
+    bucket: "atu-vps-velero-backup"
+  config:
+    region: "eu-central-1"
+    s3ForcePathStyle: "true"
+    s3Url: "https://s3.eu-central-1.amazonaws.com"
