@@ -36,4 +36,4 @@ Infrastructure for ATU Nieruchomości
     - eKartoteka - `ekartoteka` production deployment
     - eKartoteka Staging - `ekartoteka-staging` staging environment
     - ATU Website - `atu-website` company website
-    - Rybbit - `rybbit` application
+    - Rybbit - `rybbit` real user analytics
