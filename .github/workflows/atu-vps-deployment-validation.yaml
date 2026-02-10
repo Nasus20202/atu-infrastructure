@@ -1,4 +1,6 @@
 name: atu-vps - Deployment validation
+run-name: |
+  kubernetes/oci/compute/cluster - Validate `${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}`
 
 on:
   pull_request:
