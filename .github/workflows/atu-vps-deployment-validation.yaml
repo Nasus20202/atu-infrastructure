@@ -59,6 +59,7 @@ jobs:
           git commit -m "chore: update ArgoCD manifest state [skip ci]"
           
           # Attempt to push with retry logic and exponential backoff
+          # Will make up to 3 attempts with delays of 2s, 4s between retries
           max_retries=3
           retry_count=0
           while [ $retry_count -lt $max_retries ]; do
@@ -69,7 +70,7 @@ jobs:
               retry_count=$((retry_count + 1))
               if [ $retry_count -lt $max_retries ]; then
                 sleep_time=$((2 ** retry_count))
-                echo "Push failed, retrying in ${sleep_time}s ($retry_count/$max_retries)..."
+                echo "Push failed, retrying in ${sleep_time}s (attempt $((retry_count + 1))/$max_retries)..."
                 sleep $sleep_time
                 
                 # Pull with rebase to handle concurrent changes
