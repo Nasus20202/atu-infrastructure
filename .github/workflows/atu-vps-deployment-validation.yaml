@@ -58,7 +58,7 @@ jobs:
           
           git commit -m "chore: update ArgoCD manifest state [skip ci]"
           
-          # Attempt to push with retry logic
+          # Attempt to push with retry logic and exponential backoff
           max_retries=3
           retry_count=0
           while [ $retry_count -lt $max_retries ]; do
@@ -68,9 +68,16 @@ jobs:
             else
               retry_count=$((retry_count + 1))
               if [ $retry_count -lt $max_retries ]; then
-                echo "Push failed, retrying ($retry_count/$max_retries)..."
-                sleep 2
-                git pull --rebase
+                sleep_time=$((2 ** retry_count))
+                echo "Push failed, retrying in ${sleep_time}s ($retry_count/$max_retries)..."
+                sleep $sleep_time
+                
+                # Pull with rebase to handle concurrent changes
+                if ! git pull --rebase --autostash; then
+                  echo "Error: Failed to rebase changes. There may be conflicts."
+                  git rebase --abort 2>/dev/null || true
+                  exit 1
+                fi
               else
                 echo "Error: Failed to push state after $max_retries attempts"
                 exit 1
