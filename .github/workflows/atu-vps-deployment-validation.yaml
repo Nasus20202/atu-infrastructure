@@ -42,12 +42,38 @@ jobs:
       - name: Commit and push state
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
+          if [ ! -d ".argocd-state" ]; then
+            echo "State directory does not exist, skipping commit"
+            exit 0
+          fi
+          
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add .argocd-state
+          
           if git diff --staged --quiet; then
             echo "No changes to commit"
-          else
-            git commit -m "chore: update ArgoCD manifest state [skip ci]"
-            git push
+            exit 0
           fi
+          
+          git commit -m "chore: update ArgoCD manifest state [skip ci]"
+          
+          # Attempt to push with retry logic
+          max_retries=3
+          retry_count=0
+          while [ $retry_count -lt $max_retries ]; do
+            if git push; then
+              echo "Successfully pushed state update"
+              exit 0
+            else
+              retry_count=$((retry_count + 1))
+              if [ $retry_count -lt $max_retries ]; then
+                echo "Push failed, retrying ($retry_count/$max_retries)..."
+                sleep 2
+                git pull --rebase
+              else
+                echo "Error: Failed to push state after $max_retries attempts"
+                exit 1
+              fi
+            fi
+          done
