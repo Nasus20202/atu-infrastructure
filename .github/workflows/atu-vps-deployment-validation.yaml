@@ -1,17 +1,17 @@
 name: atu-vps - Deployment validation
 run-name: |
-  atu-vps - Validate ${{ github.event.head_commit.message }}
+  atu-vps - Validate ${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}
 
 on:
   pull_request:
     branches:
-      - master
+      - main
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
   push:
     branches:
-      - master
+      - main
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
