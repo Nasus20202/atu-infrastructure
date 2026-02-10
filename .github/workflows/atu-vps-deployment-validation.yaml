@@ -1,5 +1,4 @@
 name: atu-vps - Deployment validation
-run-name: "atu-vps - Validate ${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}"
 
 on:
   pull_request:
@@ -21,7 +20,7 @@ permissions:
 
 jobs:
   validate-manifests:
-    name: Validate manifests
+    name: "Validate ${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}"
 
     runs-on: ubuntu-latest
     steps:
