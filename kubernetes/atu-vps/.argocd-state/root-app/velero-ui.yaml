@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: velero-ui
+  namespace: argocd
+spec:
+  project: infra
+  sources:
+    - repoURL: https://helm.otwld.com/
+      chart: velero-ui
+      targetRevision: 0.14.0
+      helm:
+        valueFiles:
+          - $values/kubernetes/atu-vps/applications/velero-ui/values.yaml
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      ref: values
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/velero-ui/manifests
+  destination:
+    name: in-cluster
+    namespace: velero
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

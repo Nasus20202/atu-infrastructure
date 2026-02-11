@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: infra
+  sources:
+    - repoURL: https://grafana.github.io/helm-charts
+      chart: k8s-monitoring
+      targetRevision: "3.8.0"
+      helm:
+        valueFiles:
+          - $values/kubernetes/atu-vps/applications/grafana/values.yaml
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
+      targetRevision: main
+      ref: values
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/grafana/manifests
+  destination:
+    name: in-cluster
+    namespace: grafana
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

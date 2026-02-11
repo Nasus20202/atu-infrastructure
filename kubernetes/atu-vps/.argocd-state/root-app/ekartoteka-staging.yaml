@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ekartoteka-staging
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: atu
+  source:
+    repoURL: https://github.com/Nasus20202/atu-infrastructure.git
+    targetRevision: main
+    path: kubernetes/atu-vps/applications/ekartoteka-staging
+    directory:
+      recurse: true
+  destination:
+    name: in-cluster
+    namespace: ekartoteka-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
