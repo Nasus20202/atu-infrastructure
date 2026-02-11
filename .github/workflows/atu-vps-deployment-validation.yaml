@@ -30,12 +30,11 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Build and validate ArgoCD Manifests
-        uses: nasus20202/argocd-validate-action@v2
+        uses: nasus20202/argocd-validate-action@v3
         with:
           apps-dir: "kubernetes/atu-vps/argocd-apps"
-          base-path: "kubernetes/atu-vps/applications"
-          skip-resources: "CustomResourceDefinition,Alloy"
           state-dir: "kubernetes/atu-vps/.argocd-state"
+          skip-resources: "CustomResourceDefinition,Alloy"
           comment-on-pr: "true"
           commit-state: ${{ github.event_name == 'push' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
