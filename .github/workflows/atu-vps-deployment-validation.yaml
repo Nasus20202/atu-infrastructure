@@ -9,12 +9,14 @@ on:
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
+      - .github/workflows/atu-vps-deployment-validation.yaml
   push:
     branches:
       - main
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
+      - .github/workflows/atu-vps-deployment-validation.yaml
 
 permissions:
   contents: write
