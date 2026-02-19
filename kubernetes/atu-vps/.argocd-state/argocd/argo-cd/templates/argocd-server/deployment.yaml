@@ -6,13 +6,13 @@ metadata:
   name: argocd-server
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-9.4.2
+    helm.sh/chart: argo-cd-9.4.3
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: server
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: "v3.3.0"
+    app.kubernetes.io/version: "v3.3.1"
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -23,23 +23,23 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 67f0ef950128c7ab9da8b34ca78b33ef24b45d75df4c10e8c2787401e7a7554d
-        checksum/cm: 98d73d2d8d82ac89c398a2e177e21c2013a0fb61952718329aceb007c57f1214
+        checksum/cmd-params: c09e695848ce0f91c339ee9cb82817b17db5f5364887b64bf86c3e0ac6266e1b
+        checksum/cm: 176de84729d0b3bb2a644d615f1ae7e535451129c7537d0dfd4a9bee8f403a5d
       labels:
-        helm.sh/chart: argo-cd-9.4.2
+        helm.sh/chart: argo-cd-9.4.3
         app.kubernetes.io/name: argocd-server
         app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: server
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: "v3.3.0"
+        app.kubernetes.io/version: "v3.3.1"
     spec:
       terminationGracePeriodSeconds: 30
       serviceAccountName: argocd-server
       automountServiceAccountToken: true
       containers:
       - name: server
-        image: quay.io/argoproj/argocd:v3.3.0
+        image: quay.io/argoproj/argocd:v3.3.1
         imagePullPolicy: IfNotPresent
         args:
         - /usr/local/bin/argocd-server
