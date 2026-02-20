@@ -40,7 +40,8 @@
       "matchManagers": ["custom.regex"],
       "groupName": "CNPG PostgreSQL images",
       "automerge": false,
-      "matchDepNames": ["/ghcr.io/cloudnative-pg/postgresql/"]
+      "matchDepNames": ["/ghcr.io/cloudnative-pg/postgresql/"],
+      "additionalBranchPrefix": "{{packageFileDir}}"
     }
   ],
   "kubernetes": {
