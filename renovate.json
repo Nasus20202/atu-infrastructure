@@ -16,6 +16,8 @@
   "automergeSchedule": ["* 0-7 * * *"],
   "separateMultipleMinor": true,
   "separateMultipleMajor": true,
+  "additionalBranchPrefix": "{{packageFile}}/",
+  "commitMessageSuffix": "in {{packageFile}}",
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
@@ -30,26 +32,12 @@
       "automerge": false
     },
     {
-      "description": "Ekartoteka staging - auto-merge",
-      "matchFileNames": [
-        "kubernetes/atu-vps/applications/ekartoteka-staging/**"
-      ],
-      "additionalBranchPrefix": "ekartoteka-staging-",
-      "commitMessageExtra": "to v{{newValue}} (ekartoteka-staging)",
-      "automerge": true
-    },
-    {
-      "description": "Ekartoteka production - manual approval",
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
-      "additionalBranchPrefix": "ekartoteka-",
-      "commitMessageExtra": "to v{{newValue}} (ekartoteka)",
       "automerge": false
     },
     {
-      "matchManagers": ["custom.regex"],
-      "groupName": "CNPG PostgreSQL images",
-      "automerge": false,
-      "matchDepNames": ["/ghcr.io/cloudnative-pg/postgresql/"]
+      "matchManagers": ["terraform"],
+      "ignoreTests": true
     }
   ],
   "kubernetes": {
