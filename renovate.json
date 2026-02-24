@@ -1,32 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "timezone": "Europe/Warsaw",
-  "labels": ["version-update"],
-  "dependencyDashboardTitle": "Version Updates Dashboard",
-  "prConcurrentLimit": 0,
-  "prHourlyLimit": 0,
-  "commitMessagePrefix": "chore:",
-  "semanticCommits": "enabled",
-  "dependencyDashboard": true,
-  "automergeType": "pr",
-  "automergeStrategy": "rebase",
-  "platformAutomerge": false,
-  "rebaseWhen": "conflicted",
+  "extends": ["github>Nasus20202/argocd-renovate"],
   "automergeSchedule": ["* 0-7 * * *"],
-  "separateMultipleMinor": true,
-  "separateMultipleMajor": true,
-  "additionalBranchPrefix": "{{packageFile}}/",
-  "commitMessageSuffix": "in {{packageFile}}",
   "packageRules": [
-    {
-      "matchUpdateTypes": ["patch", "minor"],
-      "automerge": true
-    },
-    {
-      "matchDatasources": ["docker"],
-      "versioning": "docker"
-    },
     {
       "matchDepNames": ["k0sproject/k0s"],
       "automerge": false
@@ -40,17 +16,6 @@
       "ignoreTests": true
     }
   ],
-  "kubernetes": {
-    "managerFilePatterns": ["/kubernetes/atu-vps/applications/.+\\.ya?ml$/"]
-  },
-  "argocd": {
-    "managerFilePatterns": ["/kubernetes/atu-vps/argocd-apps/.+\\.ya?ml$/"]
-  },
-  "helm-values": {
-    "managerFilePatterns": [
-      "/kubernetes/atu-vps/applications/.+values\\.ya?ml$/"
-    ]
-  },
   "customManagers": [
     {
       "description": "Update k0sctl",
@@ -62,24 +27,6 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "k0sproject/k0s",
       "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k0s\\.(?<build>\\d+)$"
-    },
-    {
-      "description": "Update Helm values",
-      "customType": "regex",
-      "managerFilePatterns": ["/(^|/)values\\.ya?ml$/"],
-      "matchStrings": [
-        "image:\\s*(?<depName>[^\\s:]+):(?<currentValue>[\\w.-]+)"
-      ],
-      "datasourceTemplate": "docker"
-    },
-    {
-      "description": "Upgrade cloudnative-pg PostgreSQL cluster images",
-      "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/applications/.+\\.ya?ml$/"],
-      "matchStrings": [
-        "imageName:\\s*(?<depName>[^\\s:]+):(?<currentValue>[\\w.-]+)"
-      ],
-      "datasourceTemplate": "docker"
     }
   ]
 }
