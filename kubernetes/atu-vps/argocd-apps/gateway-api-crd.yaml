@@ -9,7 +9,7 @@ spec:
   project: infra
   source:
     repoURL: https://github.com/kubernetes-sigs/gateway-api
-    targetRevision: v1.4.1
+    targetRevision: v1.5.0
     path: config/crd/experimental
   destination:
     name: in-cluster
