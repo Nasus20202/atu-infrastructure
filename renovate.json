@@ -8,6 +8,10 @@
       "automerge": false
     },
     {
+      "matchDepNames": ["*kubernetes-sigs/gateway-api"],
+      "automerge": false
+    },
+    {
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "automerge": false
     },
