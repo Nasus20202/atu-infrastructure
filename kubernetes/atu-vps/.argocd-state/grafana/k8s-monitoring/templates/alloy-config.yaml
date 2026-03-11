@@ -870,7 +870,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "3.8.1",
+        "sourceVersion" = "3.8.2",
         "workloadName" = "alloy-metrics",
         "workloadType" = "statefulset",
       }
@@ -1105,7 +1105,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "3.8.1",
+        "sourceVersion" = "3.8.2",
         "workloadName" = "alloy-singleton",
         "workloadType" = "deployment",
       }
@@ -1211,7 +1211,7 @@ data:
   self-reporting-metric.prom: |
     # HELP grafana_kubernetes_monitoring_build_info A metric to report the version of the Kubernetes Monitoring Helm chart
     # TYPE grafana_kubernetes_monitoring_build_info gauge
-    grafana_kubernetes_monitoring_build_info{version="3.8.1", namespace="grafana"} 1
+    grafana_kubernetes_monitoring_build_info{version="3.8.2", namespace="grafana"} 1
     # HELP grafana_kubernetes_monitoring_feature_info A metric to report the enabled features of the Kubernetes Monitoring Helm chart
     # TYPE grafana_kubernetes_monitoring_feature_info gauge
     grafana_kubernetes_monitoring_feature_info{feature="annotationAutodiscovery", version="1.0.0"} 1
@@ -1524,6 +1524,17 @@ data:
           replacement = "/var/log/pods/*$1/*.log"
           target_label = "__path__"
         }
+    
+        // If kubernetes.io/config.mirror is set, this is a static pod, created by the kubelet.
+        // It's logs live on a different path.
+        rule {
+          source_labels = ["__meta_kubernetes_pod_annotation_kubernetes_io_config_mirror", "__meta_kubernetes_pod_container_name"]
+          separator = "/"
+          regex = "(.+/.+)"
+          action = "replace"
+          replacement = "/var/log/pods/*$1/*.log"
+          target_label = "__path__"
+        }
       }
     
       local.file_match "pod_logs" {
@@ -1622,7 +1633,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "3.8.1",
+        "sourceVersion" = "3.8.2",
         "workloadName" = "alloy-logs",
         "workloadType" = "daemonset",
       }
@@ -1850,7 +1861,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "3.8.1",
+        "sourceVersion" = "3.8.2",
         "workloadName" = "alloy-receiver",
         "workloadType" = "daemonset",
       }
