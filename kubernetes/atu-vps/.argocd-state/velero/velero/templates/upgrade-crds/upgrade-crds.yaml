@@ -13,7 +13,7 @@ metadata:
     app.kubernetes.io/name: velero
     app.kubernetes.io/instance: velero
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: velero-11.4.0
+    helm.sh/chart: velero-12.0.0
 spec:
   backoffLimit: 3
   template:
@@ -22,31 +22,14 @@ spec:
     spec:
       serviceAccountName: velero-server-upgrade-crds
       automountServiceAccountToken: true
-      initContainers:
-        - name: kubectl
-          image: "bitnamilegacy/kubectl:1.33.4"
-          imagePullPolicy: IfNotPresent
-          command:
-            - /bin/sh
-          args:
-            - -c
-            - cp `which sh` /tmp && cp `which kubectl` /tmp
-          volumeMounts:
-            - mountPath: /tmp
-              name: crds
       containers:
         - name: velero
-          image: "docker.io/velero/velero:v1.17.1"
+          image: "docker.io/velero/velero:v1.18.0"
           imagePullPolicy: IfNotPresent
           command:
-            - /tmp/sh
+            - /velero
           args:
-            - -c
-            - /velero install --crds-only --dry-run -o yaml | /tmp/kubectl apply -f -
-          volumeMounts:
-            - mountPath: /tmp
-              name: crds
-      volumes:
-        - name: crds
-          emptyDir: {}
+            - install
+            - --crds-only
+            - --apply
       restartPolicy: OnFailure
