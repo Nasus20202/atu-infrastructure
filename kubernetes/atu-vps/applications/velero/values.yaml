@@ -51,9 +51,3 @@ schedules:
     schedule: "0 4 * * *"
     template:
       ttl: 168h
-
-# TODO: Remove after bitnami migration
-kubectl:
-  image:
-    repository: bitnamilegacy/kubectl
-    tag: 1.33.4
