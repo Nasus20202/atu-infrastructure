@@ -2,7 +2,7 @@ cluster:
   name: atu-vps
 
 destinations:
-  - name: grafana-cloud-metrics
+  grafana-cloud-metrics:
     type: prometheus
     url: https://prometheus-prod-65-prod-eu-west-2.grafana.net/api/prom/push
     auth:
@@ -14,7 +14,7 @@ destinations:
       name: grafana-cloud-credentials
       namespace: grafana
 
-  - name: grafana-cloud-logs
+  grafana-cloud-logs:
     type: loki
     url: https://logs-prod-012.grafana.net/loki/api/v1/push
     auth:
@@ -26,7 +26,7 @@ destinations:
       name: grafana-cloud-credentials
       namespace: grafana
 
-  - name: grafana-cloud-traces
+  grafana-cloud-traces:
     type: otlp
     url: https://tempo-prod-10-prod-eu-west-2.grafana.net:443
     metrics:
@@ -46,23 +46,29 @@ destinations:
 
 clusterMetrics:
   enabled: true
+  collector: metrics
 prometheusOperatorObjects:
   enabled: false
 clusterEvents:
   enabled: true
+  collector: singleton
 nodeLogs:
   enabled: true
-podLogs:
+  collector: logs
+podLogsViaLoki:
   enabled: true
+  collector: logs
 autoInstrumentation:
   enabled: false
 annotationAutodiscovery:
   enabled: true
+  collector: metrics
   metricsTuning:
     excludeMetrics:
       - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
 applicationObservability:
   enabled: true
+  collector: receiver
   receivers:
     otlp:
       grpc:
@@ -78,142 +84,150 @@ applicationObservability:
         - set(attributes["service_version"], resource.attributes["service.version"])
         - set(attributes["k8s_namespace_name"], resource.attributes["k8s.namespace.name"])
         - set(attributes["k8s_pod_name"], resource.attributes["k8s.pod.name"])
-alloy-metrics:
-  enabled: true
-  alloy:
-    extraEnv:
-      - name: GCLOUD_RW_API_KEY
-        valueFrom:
-          secretKeyRef:
-            name: grafana-cloud-credentials
-            key: prom_password
-      - name: CLUSTER_NAME
-        value: atu-vps
-      - name: NAMESPACE
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.namespace
-      - name: POD_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.name
-      - name: GCLOUD_FM_COLLECTOR_ID
-        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
-  remoteConfig:
-    enabled: true
-    url: https://fleet-management-prod-011.grafana.net
-    auth:
-      type: basic
-      usernameKey: "fleet_username"
-      passwordKey: "fleet_password"
-    secret:
-      create: false
-      name: grafana-cloud-credentials
-      namespace: grafana
 
-alloy-singleton:
-  enabled: true
-  alloy:
-    extraEnv:
-      - name: GCLOUD_RW_API_KEY
-        valueFrom:
-          secretKeyRef:
-            name: grafana-cloud-credentials
-            key: prom_password
-      - name: CLUSTER_NAME
-        value: atu-vps
-      - name: NAMESPACE
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.namespace
-      - name: POD_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.name
-      - name: GCLOUD_FM_COLLECTOR_ID
-        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
-  remoteConfig:
-    enabled: true
-    url: https://fleet-management-prod-011.grafana.net
-    auth:
-      type: basic
-      usernameKey: "fleet_username"
-      passwordKey: "fleet_password"
-    secret:
-      create: false
-      name: grafana-cloud-credentials
-      namespace: grafana
+collectors:
+  metrics:
+    presets: [clustered]
+    alloy:
+      extraEnv:
+        - name: GCLOUD_RW_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: grafana-cloud-credentials
+              key: prom_password
+        - name: CLUSTER_NAME
+          value: atu-vps
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: GCLOUD_FM_COLLECTOR_ID
+          value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
+    remoteConfig:
+      enabled: true
+      url: https://fleet-management-prod-011.grafana.net
+      auth:
+        type: basic
+        usernameKey: "fleet_username"
+        passwordKey: "fleet_password"
+      secret:
+        create: false
+        name: grafana-cloud-credentials
+        namespace: grafana
 
-alloy-logs:
-  enabled: true
-  alloy:
-    extraEnv:
-      - name: GCLOUD_RW_API_KEY
-        valueFrom:
-          secretKeyRef:
-            name: grafana-cloud-credentials
-            key: loki_password
-      - name: CLUSTER_NAME
-        value: atu-vps
-      - name: NAMESPACE
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.namespace
-      - name: POD_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.name
-      - name: NODE_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
-      - name: GCLOUD_FM_COLLECTOR_ID
-        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
-  remoteConfig:
-    enabled: true
-    url: https://fleet-management-prod-011.grafana.net
-    auth:
-      type: basic
-      usernameKey: "fleet_username"
-      passwordKey: "fleet_password"
-    secret:
-      create: false
-      name: grafana-cloud-credentials
-      namespace: grafana
+  singleton:
+    presets: [singleton]
+    alloy:
+      extraEnv:
+        - name: GCLOUD_RW_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: grafana-cloud-credentials
+              key: prom_password
+        - name: CLUSTER_NAME
+          value: atu-vps
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: GCLOUD_FM_COLLECTOR_ID
+          value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
+    remoteConfig:
+      enabled: true
+      url: https://fleet-management-prod-011.grafana.net
+      auth:
+        type: basic
+        usernameKey: "fleet_username"
+        passwordKey: "fleet_password"
+      secret:
+        create: false
+        name: grafana-cloud-credentials
+        namespace: grafana
 
-alloy-receiver:
-  enabled: true
-  alloy:
-    extraEnv:
-      - name: GCLOUD_RW_API_KEY
-        valueFrom:
-          secretKeyRef:
-            name: grafana-cloud-credentials
-            key: tempo_password
-      - name: CLUSTER_NAME
-        value: atu-vps
-      - name: NAMESPACE
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.namespace
-      - name: POD_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: metadata.name
-      - name: NODE_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
-      - name: GCLOUD_FM_COLLECTOR_ID
-        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
-  remoteConfig:
-    enabled: true
-    url: https://fleet-management-prod-011.grafana.net
-    auth:
-      type: basic
-      usernameKey: "fleet_username"
-      passwordKey: "fleet_password"
-    secret:
-      create: false
-      name: grafana-cloud-credentials
-      namespace: grafana
+  logs:
+    presets: [daemonset, filesystem-log-reader]
+    alloy:
+      extraEnv:
+        - name: GCLOUD_RW_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: grafana-cloud-credentials
+              key: loki_password
+        - name: CLUSTER_NAME
+          value: atu-vps
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: GCLOUD_FM_COLLECTOR_ID
+          value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
+    remoteConfig:
+      enabled: true
+      url: https://fleet-management-prod-011.grafana.net
+      auth:
+        type: basic
+        usernameKey: "fleet_username"
+        passwordKey: "fleet_password"
+      secret:
+        create: false
+        name: grafana-cloud-credentials
+        namespace: grafana
+
+  receiver:
+    presets: [daemonset]
+    alloy:
+      extraEnv:
+        - name: GCLOUD_RW_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: grafana-cloud-credentials
+              key: tempo_password
+        - name: CLUSTER_NAME
+          value: atu-vps
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: GCLOUD_FM_COLLECTOR_ID
+          value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(NODE_NAME)
+    remoteConfig:
+      enabled: true
+      url: https://fleet-management-prod-011.grafana.net
+      auth:
+        type: basic
+        usernameKey: "fleet_username"
+        passwordKey: "fleet_password"
+      secret:
+        create: false
+        name: grafana-cloud-credentials
+        namespace: grafana
+
+telemetryServices:
+  kube-state-metrics:
+    deploy: true
+  node-exporter:
+    deploy: true
