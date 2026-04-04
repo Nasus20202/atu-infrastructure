@@ -54,7 +54,7 @@ jobs:
           git add kubernetes/atu-vps/.argocd-state
           if git diff --cached --quiet; then
             echo "No changes to commit in state directory"
-            exit 0
+          else
+            git commit -m "chore: update ArgoCD manifest state"
+            git push
           fi
-          git commit -m "chore: update ArgoCD manifest state"
-          git push
