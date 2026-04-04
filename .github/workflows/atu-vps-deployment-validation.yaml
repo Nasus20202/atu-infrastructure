@@ -36,25 +36,7 @@ jobs:
         with:
           apps-dir: "kubernetes/atu-vps/argocd-apps"
           state-dir: "kubernetes/atu-vps/.argocd-state"
-          skip-resources: "CustomResourceDefinition"
+          skip-resources: "CustomResourceDefinition,Secret"
           comment-on-pr: "true"
-          commit-state: "false"
+          commit-state: ${{ github.event_name == 'push' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Remove generated Cilium secret manifests from state
-        run: |
-          rm -f kubernetes/atu-vps/.argocd-state/cilium/cilium/templates/cilium-ca-secret.yaml
-          rm -f kubernetes/atu-vps/.argocd-state/cilium/cilium/templates/hubble/tls-helm/server-secret.yaml
-
-      - name: Commit ArgoCD state
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kubernetes/atu-vps/.argocd-state
-          if git diff --cached --quiet; then
-            echo "No changes to commit in state directory"
-          else
-            git commit -m "chore: update ArgoCD manifest state"
-            git push || { echo "Failed to push ArgoCD state changes (check token permissions, branch protections, or concurrent updates)"; exit 1; }
-          fi
