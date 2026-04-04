@@ -36,7 +36,8 @@ jobs:
         with:
           apps-dir: "kubernetes/atu-vps/argocd-apps"
           state-dir: "kubernetes/atu-vps/.argocd-state"
-          skip-resources: "CustomResourceDefinition,Secret"
+          skip-resources: "CustomResourceDefinition"
+          skip-files: "cilium/cilium/templates/cilium-ca-secret.yaml,cilium/cilium/templates/hubble/tls-helm/server-secret.yaml"
           comment-on-pr: "true"
           commit-state: ${{ github.event_name == 'push' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
