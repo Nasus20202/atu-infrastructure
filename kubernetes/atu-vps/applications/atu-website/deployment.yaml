@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: atu-website
-          image: ghcr.io/nasus20202/atu-website:1.17.0
+          image: ghcr.io/nasus20202/atu-website:2.24.0
           ports:
             - name: http
               containerPort: 8080
@@ -41,5 +41,3 @@ spec:
         - name: nginx-snippet
           configMap:
             name: nginx-snippet
-      imagePullSecrets:
-        - name: atu-website-registry-auth
