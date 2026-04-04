@@ -56,5 +56,5 @@ jobs:
             echo "No changes to commit in state directory"
           else
             git commit -m "chore: update ArgoCD manifest state"
-            git push || { echo "Failed to push ArgoCD state changes"; exit 1; }
+            git push || { echo "Failed to push ArgoCD state changes (check token permissions, branch protections, or concurrent updates)"; exit 1; }
           fi
