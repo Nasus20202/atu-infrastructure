@@ -19,7 +19,7 @@ spec:
     spec:
       initContainers:
         - name: migrations
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.5.23
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.6.1
           command: ["pnpm", "db:deploy"]
           env: &env
             - name: POSTGRES_USER
@@ -40,7 +40,7 @@ spec:
               value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)?schema=public
       containers:
         - name: ekartoteka
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.5.23
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.6.1
           ports:
             - name: http
               containerPort: 3000
