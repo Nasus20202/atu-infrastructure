@@ -15,4 +15,4 @@ data:
   SMTP_SECURE: "true"
   TRACKING_SCRIPT: "var script=document.createElement('script');script.defer=true;script.dataset.siteId='810f70780781';script.src='https://rybbit.mgmt.atu.nieruchomosci.pl/api/script.js';document.head.appendChild(script);"
   TRACKING_ORIGINS: "https://rybbit.mgmt.atu.nieruchomosci.pl"
-  OTEL_EXPORTER_ENDPOINT: http://grafana-alloy-receiver.grafana:4318
+  OTEL_EXPORTER_ENDPOINT: http://grafana-receiver.grafana:4318
