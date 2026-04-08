@@ -6,13 +6,13 @@ metadata:
   name: grafana-node-exporter
   namespace: grafana
   labels:
-    helm.sh/chart: node-exporter-4.52.1
+    helm.sh/chart: node-exporter-4.53.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: node-exporter
     app.kubernetes.io/name: node-exporter
     app.kubernetes.io/instance: grafana
-    app.kubernetes.io/version: "1.10.2"
+    app.kubernetes.io/version: "1.11.0"
     release: grafana
 spec:
   selector:
@@ -30,13 +30,13 @@ spec:
         cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
         k8s.grafana.com/logs.job: integrations/node_exporter
       labels:
-        helm.sh/chart: node-exporter-4.52.1
+        helm.sh/chart: node-exporter-4.53.0
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/component: metrics
         app.kubernetes.io/part-of: node-exporter
         app.kubernetes.io/name: node-exporter
         app.kubernetes.io/instance: grafana
-        app.kubernetes.io/version: "1.10.2"
+        app.kubernetes.io/version: "1.11.0"
         release: grafana
     spec:
       automountServiceAccountToken: false
@@ -48,7 +48,7 @@ spec:
       serviceAccountName: grafana-node-exporter
       containers:
         - name: node-exporter
-          image: quay.io/prometheus/node-exporter:v1.10.2
+          image: quay.io/prometheus/node-exporter:v1.11.0
           imagePullPolicy: IfNotPresent
           args:
             - --path.procfs=/host/proc
