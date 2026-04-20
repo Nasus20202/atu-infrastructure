@@ -370,7 +370,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.2",
+        "sourceVersion" = "4.0.3",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1073,7 +1073,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.2",
+        "sourceVersion" = "4.0.3",
         "workloadName" = "metrics",
       }
     }
@@ -1328,7 +1328,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.2",
+        "sourceVersion" = "4.0.3",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1680,7 +1680,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.2",
+        "sourceVersion" = "4.0.3",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
