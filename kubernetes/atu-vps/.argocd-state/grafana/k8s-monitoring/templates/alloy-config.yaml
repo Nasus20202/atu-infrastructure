@@ -370,7 +370,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.3",
+        "sourceVersion" = "4.0.4",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1073,7 +1073,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.3",
+        "sourceVersion" = "4.0.4",
         "workloadName" = "metrics",
       }
     }
@@ -1114,25 +1114,16 @@ data:
           retry_on_http_429 = true
           sample_age_limit = "0s"
         }
-    
-        write_relabel_config {
-          source_labels = ["cluster"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "cluster"
-        }
-        write_relabel_config {
-          source_labels = ["k8s_cluster_name"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "k8s_cluster_name"
-        }
       }
     
       wal {
         truncate_frequency = "2h"
         min_keepalive_time = "5m"
         max_keepalive_time = "8h"
+      }
+      external_labels = {
+        "cluster" = "atu-vps",
+        "k8s_cluster_name" = "atu-vps",
       }
     }
     
@@ -1328,7 +1319,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.3",
+        "sourceVersion" = "4.0.4",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1406,25 +1397,16 @@ data:
           retry_on_http_429 = true
           sample_age_limit = "0s"
         }
-    
-        write_relabel_config {
-          source_labels = ["cluster"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "cluster"
-        }
-        write_relabel_config {
-          source_labels = ["k8s_cluster_name"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "k8s_cluster_name"
-        }
       }
     
       wal {
         truncate_frequency = "2h"
         min_keepalive_time = "5m"
         max_keepalive_time = "8h"
+      }
+      external_labels = {
+        "cluster" = "atu-vps",
+        "k8s_cluster_name" = "atu-vps",
       }
     }
     
@@ -1680,7 +1662,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.0.3",
+        "sourceVersion" = "4.0.4",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
@@ -1758,25 +1740,16 @@ data:
           retry_on_http_429 = true
           sample_age_limit = "0s"
         }
-    
-        write_relabel_config {
-          source_labels = ["cluster"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "cluster"
-        }
-        write_relabel_config {
-          source_labels = ["k8s_cluster_name"]
-          regex = ""
-          replacement = "atu-vps"
-          target_label = "k8s_cluster_name"
-        }
       }
     
       wal {
         truncate_frequency = "2h"
         min_keepalive_time = "5m"
         max_keepalive_time = "8h"
+      }
+      external_labels = {
+        "cluster" = "atu-vps",
+        "k8s_cluster_name" = "atu-vps",
       }
     }
     
