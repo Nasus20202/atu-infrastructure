@@ -6,7 +6,7 @@ metadata:
   name: argocd-application-controller
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-9.5.7
+    helm.sh/chart: argo-cd-9.5.9
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: application-controller
@@ -24,10 +24,10 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: f6cc3d4e8f41c8db1cf0b072f63a2b8fe0d10f5d0b6fa43bcc60186aabddda8d
-        checksum/cm: a55eb6477cfe2ca961e8c3797417167585ab892acbf56495c8f0b485fb42f524
+        checksum/cmd-params: 6418bd29e33e731fd6b100a53b6226146f4035fc16aa152ef37e4d5f197bf354
+        checksum/cm: 2963f270912ea789f4c9423623891dda276857755d3fe8b0da679c71075f9baf
       labels:
-        helm.sh/chart: argo-cd-9.5.7
+        helm.sh/chart: argo-cd-9.5.9
         app.kubernetes.io/name: argocd-application-controller
         app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: application-controller
