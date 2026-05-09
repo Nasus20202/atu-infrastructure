@@ -6,7 +6,7 @@ metadata:
   name: argocd-notifications-controller
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-9.5.12
+    helm.sh/chart: argo-cd-9.5.13
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: notifications-controller
@@ -25,9 +25,9 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 9181880bd2ed18f2e148cf5707c3d91008f8e688b83300aabebb2a58bb722856
+        checksum/cmd-params: 10d35156b3a4be99a2f8e358afce930bb1b6cd3b118648aaba6f7590adc5183e
       labels:
-        helm.sh/chart: argo-cd-9.5.12
+        helm.sh/chart: argo-cd-9.5.13
         app.kubernetes.io/name: argocd-notifications-controller
         app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: notifications-controller
