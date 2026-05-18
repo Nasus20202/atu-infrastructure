@@ -9,7 +9,7 @@ spec:
   instances: 3
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.4
   storage:
     size: 5Gi
   resources:
