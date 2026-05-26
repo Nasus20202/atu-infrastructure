@@ -20,7 +20,7 @@ spec:
       initContainers:
         - name: migrations
           image: ghcr.io/nasus20202/atu-ekartoteka:0.7.3
-          command: ["pnpm", "db:deploy"]
+          command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
           env: &env
             - name: POSTGRES_USER
               valueFrom:
