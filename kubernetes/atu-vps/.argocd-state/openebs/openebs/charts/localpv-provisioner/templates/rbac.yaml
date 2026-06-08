@@ -4,8 +4,9 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: openebs-localpv-provisioner
+  namespace: openebs
   labels:
-    chart: localpv-provisioner-4.4.0
+    chart: localpv-provisioner-4.5.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -18,7 +19,7 @@ kind: ClusterRole
 metadata:
   name: openebs-localpv-provisioner
   labels:
-    chart: localpv-provisioner-4.4.0
+    chart: localpv-provisioner-4.5.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -46,6 +47,11 @@ rules:
 - apiGroups: ["coordination.k8s.io"]
   resources: ["leases"]
   verbs: ["get", "create", "update"]
+  # Analytics state ConfigMap: the provisioner creates and updates this
+  # ConfigMap itself to persist install/ping/heartbeat timestamps.
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get", "create", "update", "patch"]
 - nonResourceURLs: ["/metrics"]
   verbs: ["get"]
 ---
@@ -55,7 +61,7 @@ kind: ClusterRoleBinding
 metadata:
   name: openebs-localpv-provisioner
   labels:
-    chart: localpv-provisioner-4.4.0
+    chart: localpv-provisioner-4.5.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs

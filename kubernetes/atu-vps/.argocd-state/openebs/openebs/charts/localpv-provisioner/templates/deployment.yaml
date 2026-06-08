@@ -4,8 +4,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: openebs-localpv-provisioner
+  namespace: openebs
   labels:
-    chart: localpv-provisioner-4.4.0
+    chart: localpv-provisioner-4.5.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -24,7 +25,7 @@ spec:
   template:
     metadata:
       labels:
-        chart: localpv-provisioner-4.4.0
+        chart: localpv-provisioner-4.5.0
         heritage: Helm
         app: localpv-provisioner
         release: openebs
@@ -39,7 +40,7 @@ spec:
         {}
       containers:
       - name: openebs-localpv-provisioner
-        image: "docker.io/openebs/provisioner-localpv:4.4.0"
+        image: docker.io/openebs/provisioner-localpv:4.5.0
         imagePullPolicy: IfNotPresent
         resources:
           limits:
@@ -76,18 +77,31 @@ spec:
         # default base path on the node where host-path PVs will be provisioned.
         - name: OPENEBS_IO_ENABLE_ANALYTICS
           value: "true"
+          # OPENEBS_IO_ANALYTICS_STATE_CM names the ConfigMap consulted to
+          # decide whether to emit the install event for this Helm release
+          # and to persist ping/heartbeat timestamps across pod restarts.
+          # The provisioner creates and updates this ConfigMap itself; it
+          # is not managed by Helm. helm uninstall does not remove it, so
+          # reinstalls into the same namespace will not re-fire the install
+          # event unless the ConfigMap is deleted manually.
+        - name: OPENEBS_IO_ANALYTICS_STATE_CM
+          value: "openebs-localpv-provisioner-analytics-state"
         - name: OPENEBS_IO_BASE_PATH
           value: "/var/openebs/local"
+        - name: OPENEBS_IO_WORKER_THREADS
+          value: "4"
         - name: OPENEBS_IO_HELPER_IMAGE
-          value: "docker.io/openebs/linux-utils:4.3.0"
+          value: docker.io/openebs/linux-utils:4.5.0
         - name: OPENEBS_IO_HELPER_POD_HOST_NETWORK
           value: "false"
         - name: OPENEBS_IO_INSTALLER_TYPE
-          value: "localpv-charts-helm"
+          value: "localpv-charts-helm-helperpod"
+        - name: OPENEBS_IO_HELPER_POD_TIMEOUT_SECS
+          value: "120"
         # LEADER_ELECTION_ENABLED is used to enable/disable leader election. By default
         # leader election is enabled.
         - name: LEADER_ELECTION_ENABLED
-          value: "true"
+          value: "true"        
         # Process name used for matching is limited to the 15 characters
         # present in the pgrep output.
         # So fullname can't be used here with pgrep (>15 chars).A regular expression
