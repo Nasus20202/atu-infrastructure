@@ -33,3 +33,4 @@ spec:
             - --crds-only
             - --apply
       restartPolicy: OnFailure
+

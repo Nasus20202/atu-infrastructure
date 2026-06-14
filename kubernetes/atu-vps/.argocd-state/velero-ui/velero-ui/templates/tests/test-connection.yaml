@@ -19,3 +19,4 @@ spec:
       command: ['wget']
       args: ['velero-ui:3000']
   restartPolicy: Never
+

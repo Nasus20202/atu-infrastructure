@@ -34,3 +34,4 @@ roleRef:
   kind: Role
   name: velero-ui-velero-permissions
   apiGroup: rbac.authorization.k8s.io
+

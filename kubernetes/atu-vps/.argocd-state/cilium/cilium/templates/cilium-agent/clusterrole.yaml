@@ -110,3 +110,4 @@ rules:
   - ciliumbgpnodeconfigs/status
   verbs:
   - patch
+

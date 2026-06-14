@@ -14,3 +14,4 @@ spec:
   provider: aws
   config:
     region: "eu-central-1"
+

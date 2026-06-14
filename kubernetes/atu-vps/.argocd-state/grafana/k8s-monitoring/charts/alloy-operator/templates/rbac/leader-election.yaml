@@ -64,3 +64,4 @@ subjects:
   - kind: ServiceAccount
     name: grafana-alloy-operator
     namespace: grafana
+

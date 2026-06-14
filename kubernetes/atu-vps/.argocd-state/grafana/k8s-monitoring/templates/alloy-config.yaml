@@ -1764,3 +1764,4 @@ data:
       name      = "grafana-cloud-credentials"
       namespace = "grafana"
     } // remote.kubernetes.secret "grafana_cloud_metrics"
+

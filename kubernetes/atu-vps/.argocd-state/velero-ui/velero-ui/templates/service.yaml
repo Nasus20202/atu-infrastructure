@@ -20,3 +20,4 @@ spec:
   selector:
     app.kubernetes.io/name: velero-ui
     app.kubernetes.io/instance: velero-ui
+

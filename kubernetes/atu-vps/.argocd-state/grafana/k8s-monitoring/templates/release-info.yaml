@@ -26,3 +26,6 @@ data:
     grafana_kubernetes_monitoring_collector_info{kind="daemonset", name="receiver", presets="daemonset", type="alloy"} 1
     grafana_kubernetes_monitoring_collector_info{kind="deployment", name="singleton", presets="singleton", replicas="1", type="alloy"} 1
     # EOF
+    
+
+

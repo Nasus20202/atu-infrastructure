@@ -19,3 +19,4 @@ spec:
     region: "eu-central-1"
     s3ForcePathStyle: "true"
     s3Url: "https://s3.eu-central-1.amazonaws.com"
+

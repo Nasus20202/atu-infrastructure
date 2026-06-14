@@ -49,3 +49,4 @@ subjects:
 - kind: ServiceAccount
   name: "cilium"
   namespace: kube-system
+

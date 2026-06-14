@@ -102,3 +102,4 @@ spec:
               memory: 25Mi
       nodeSelector:
         kubernetes.io/os: "linux"
+

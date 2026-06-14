@@ -95,3 +95,4 @@ spec:
               memory: 50Mi
             requests:
               memory: 25Mi
+
