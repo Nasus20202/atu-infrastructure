@@ -6,7 +6,7 @@ metadata:
   name: openebs-localpv-provisioner
   namespace: openebs
   labels:
-    chart: localpv-provisioner-4.5.0
+    chart: localpv-provisioner-4.5.1
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -25,7 +25,7 @@ spec:
   template:
     metadata:
       labels:
-        chart: localpv-provisioner-4.5.0
+        chart: localpv-provisioner-4.5.1
         heritage: Helm
         app: localpv-provisioner
         release: openebs
@@ -40,7 +40,7 @@ spec:
         {}
       containers:
       - name: openebs-localpv-provisioner
-        image: docker.io/openebs/provisioner-localpv:4.5.0
+        image: "docker.io/openebs/provisioner-localpv:4.5.1"
         imagePullPolicy: IfNotPresent
         resources:
           limits:
@@ -91,7 +91,7 @@ spec:
         - name: OPENEBS_IO_WORKER_THREADS
           value: "4"
         - name: OPENEBS_IO_HELPER_IMAGE
-          value: docker.io/openebs/linux-utils:4.5.0
+          value: "docker.io/openebs/linux-utils:4.5.0"
         - name: OPENEBS_IO_HELPER_POD_HOST_NETWORK
           value: "false"
         - name: OPENEBS_IO_INSTALLER_TYPE
