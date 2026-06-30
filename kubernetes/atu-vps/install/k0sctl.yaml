@@ -18,7 +18,7 @@ spec:
         - --profile=prune-unused-images
         - --kubelet-extra-args="--cloud-provider=external --node-ip=57.128.198.3"
   k0s:
-    version: v1.36.1+k0s.0
+    version: v1.36.2+k0s.0
     config:
       apiVersion: k0s.k0sproject.io/v1beta1
       kind: Cluster
