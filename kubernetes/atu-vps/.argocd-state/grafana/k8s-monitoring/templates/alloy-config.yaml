@@ -360,14 +360,14 @@ data:
         cert_pem = convert.nonsensitive(remote.kubernetes.secret.logs_remote_cfg.data["cert"])
         key_pem = remote.kubernetes.secret.logs_remote_cfg.data["key"]
       }
-      poll_frequency = "5m"
+      poll_frequency = "30s"
       attributes = {
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.0",
+        "sourceVersion" = "4.2.1",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1070,14 +1070,14 @@ data:
         cert_pem = convert.nonsensitive(remote.kubernetes.secret.metrics_remote_cfg.data["cert"])
         key_pem = remote.kubernetes.secret.metrics_remote_cfg.data["key"]
       }
-      poll_frequency = "5m"
+      poll_frequency = "30s"
       attributes = {
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.0",
+        "sourceVersion" = "4.2.1",
         "workloadName" = "metrics",
       }
     }
@@ -1318,14 +1318,14 @@ data:
         cert_pem = convert.nonsensitive(remote.kubernetes.secret.receiver_remote_cfg.data["cert"])
         key_pem = remote.kubernetes.secret.receiver_remote_cfg.data["key"]
       }
-      poll_frequency = "5m"
+      poll_frequency = "30s"
       attributes = {
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.0",
+        "sourceVersion" = "4.2.1",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1663,14 +1663,14 @@ data:
         cert_pem = convert.nonsensitive(remote.kubernetes.secret.singleton_remote_cfg.data["cert"])
         key_pem = remote.kubernetes.secret.singleton_remote_cfg.data["key"]
       }
-      poll_frequency = "5m"
+      poll_frequency = "30s"
       attributes = {
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.0",
+        "sourceVersion" = "4.2.1",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
