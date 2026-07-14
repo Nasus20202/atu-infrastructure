@@ -22,6 +22,13 @@ data:
           target_label = "unit"
         }
     
+        rule {
+          action = "replace"
+          source_labels = ["__journal_priority_keyword"]
+          replacement = "$1"
+          target_label = "priority_keyword"
+        }
+    
         // the service_name label will be set automatically in loki if not set, and the unit label
         // will not allow service_name to be set automatically.
         rule {
@@ -122,6 +129,47 @@ data:
           stage.labels {
             values = {
               level = "",
+            }
+          }
+        }
+    
+        // Use journald priority metadata as the log level.
+        stage.match {
+          selector = "{level=\"UNKNOWN\", priority_keyword!=\"\"}"
+    
+          stage.replace {
+            source = "priority_keyword"
+            expression = "(?i)^(debug)$"
+            replace = "DEBUG"
+          }
+    
+          stage.replace {
+            source = "priority_keyword"
+            expression = "(?i)^(info|notice)$"
+            replace = "INFO"
+          }
+    
+          stage.replace {
+            source = "priority_keyword"
+            expression = "(?i)^(warning|warn)$"
+            replace = "WARN"
+          }
+    
+          stage.replace {
+            source = "priority_keyword"
+            expression = "(?i)^(error|err)$"
+            replace = "ERROR"
+          }
+    
+          stage.replace {
+            source = "priority_keyword"
+            expression = "(?i)^(alert|critical|crit|emerg|emergency|fatal)$"
+            replace = "CRIT"
+          }
+    
+          stage.labels {
+            values = {
+              level = "priority_keyword",
             }
           }
         }
@@ -367,7 +415,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.1",
+        "sourceVersion" = "4.2.2",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -925,14 +973,14 @@ data:
         rule {
           source_labels = ["__name__","container"]
           separator = "@"
-          regex = "(container_cpu_.*|container_fs_.*|container_memory_.*)@"
+          regex = "(container_cpu_.*|container_fs_.*|container_memory_.*|container_pressure_.*)@"
           action = "drop"
         }
         // Drop empty image labels, addressing https://github.com/google/cadvisor/issues/2688
         rule {
           source_labels = ["__name__","image"]
           separator = "@"
-          regex = "(container_cpu_.*|container_fs_.*|container_memory_.*|container_network_.*)@"
+          regex = "(container_cpu_.*|container_fs_.*|container_memory_.*|container_network_.*|container_pressure_.*)@"
           action = "drop"
         }
         // Normalizing unimportant labels (not deleting to continue satisfying <label>!="" checks)
@@ -1077,7 +1125,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.1",
+        "sourceVersion" = "4.2.2",
         "workloadName" = "metrics",
       }
     }
@@ -1325,7 +1373,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.1",
+        "sourceVersion" = "4.2.2",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1670,7 +1718,7 @@ data:
         "platform" = "kubernetes",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.1",
+        "sourceVersion" = "4.2.2",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
