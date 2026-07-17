@@ -175,9 +175,20 @@ data:
         }
     
         // Standardize on upper-case
-        stage.template {
-          source   = "level"
-          template = "{{ ToUpper .Value }}"
+        stage.match {
+          selector = "{level!=\"UNKNOWN\"}"
+    
+          stage.template {
+            source   = "level"
+            template = "{{ .Value | ToUpper }}"
+          }
+    
+          // Set the level after 'ToUpper' as the label
+          stage.labels {
+            values = {
+              level = "",
+            }
+          }
         }
     
         forward_to = argument.logs_destinations.value
@@ -236,7 +247,6 @@ data:
           replacement = "$1"
           target_label = "tmp_container_runtime"
         }
-    
         // explicitly set service_name. if not set, loki will automatically try to populate a default.
         // see https://grafana.com/docs/loki/latest/get-started/labels/#default-labels-for-all-users
         //
@@ -413,9 +423,10 @@ data:
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
+        "presets" = "daemonset,filesystem-log-reader",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.2",
+        "sourceVersion" = "4.3.0",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1123,9 +1134,10 @@ data:
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
+        "presets" = "clustered",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.2",
+        "sourceVersion" = "4.3.0",
         "workloadName" = "metrics",
       }
     }
@@ -1371,9 +1383,10 @@ data:
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
+        "presets" = "daemonset",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.2",
+        "sourceVersion" = "4.3.0",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1716,9 +1729,10 @@ data:
         "cluster" = "atu-vps",
         "namespace" = "grafana",
         "platform" = "kubernetes",
+        "presets" = "singleton",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.2.2",
+        "sourceVersion" = "4.3.0",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
