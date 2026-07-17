@@ -161,6 +161,8 @@ data:
 
 
 
+  enable-host-firewall: "false"
+
   kube-proxy-replacement: "true"
   kube-proxy-replacement-healthz-bind-address: ""
   enable-no-service-endpoints-routable: "true"
