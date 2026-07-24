@@ -5,10 +5,10 @@ kind: ClusterRoleBinding
 metadata:
   name: velero-ui
   labels:
-    helm.sh/chart: velero-ui-0.14.0
+    helm.sh/chart: velero-ui-0.15.0
     app.kubernetes.io/name: velero-ui
     app.kubernetes.io/instance: velero-ui
-    app.kubernetes.io/version: "0.10.0"
+    app.kubernetes.io/version: "0.10.2"
     app.kubernetes.io/managed-by: Helm
 subjects:
   - kind: ServiceAccount
