@@ -6,13 +6,13 @@ metadata:
   name: argocd-repo-server
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-10.2.1
+    helm.sh/chart: argo-cd-10.2.2
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: repo-server
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: "v3.4.5"
+    app.kubernetes.io/version: "v3.4.6"
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -23,23 +23,23 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 5f274599af46e5e54993ef550933997184ab078df362215e1c028a6c13c5d20d
-        checksum/cm: 766254f62903df2744d56075ce3904d9b70bdd70d839765fc0eedccd741f7da5
+        checksum/cmd-params: fee88d0da04f3fd2f316647c715f28d3f95ce222d28fbc57733647dee822a4c7
+        checksum/cm: 637f5db09bd71efdfcbb0d7877d60fa7dac240420305b82c06bba8e2f32d822b
       labels:
-        helm.sh/chart: argo-cd-10.2.1
+        helm.sh/chart: argo-cd-10.2.2
         app.kubernetes.io/name: argocd-repo-server
         app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: "v3.4.5"
+        app.kubernetes.io/version: "v3.4.6"
     spec:
       terminationGracePeriodSeconds: 30
       serviceAccountName: argocd-repo-server
       automountServiceAccountToken: true
       containers:
       - name: repo-server
-        image: quay.io/argoproj/argocd:v3.4.5
+        image: quay.io/argoproj/argocd:v3.4.6
         imagePullPolicy: IfNotPresent
         args:
         - /usr/local/bin/argocd-repo-server
@@ -369,7 +369,7 @@ spec:
         - '-c'
         args:
         - /bin/cp --update=none /usr/local/bin/argocd /var/run/argocd/argocd && /bin/ln -sf /var/run/argocd/argocd /var/run/argocd/argocd-cmp-server
-        image: quay.io/argoproj/argocd:v3.4.5
+        image: quay.io/argoproj/argocd:v3.4.6
         imagePullPolicy: IfNotPresent
         name: copyutil
         resources:
