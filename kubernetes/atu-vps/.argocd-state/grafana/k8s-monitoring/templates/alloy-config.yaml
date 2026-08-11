@@ -426,7 +426,7 @@ data:
         "presets" = "daemonset,filesystem-log-reader",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.3.3",
+        "sourceVersion" = "4.4.0",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1137,7 +1137,7 @@ data:
         "presets" = "clustered",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.3.3",
+        "sourceVersion" = "4.4.0",
         "workloadName" = "metrics",
       }
     }
@@ -1386,7 +1386,7 @@ data:
         "presets" = "daemonset",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.3.3",
+        "sourceVersion" = "4.4.0",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1732,7 +1732,7 @@ data:
         "presets" = "singleton",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.3.3",
+        "sourceVersion" = "4.4.0",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
