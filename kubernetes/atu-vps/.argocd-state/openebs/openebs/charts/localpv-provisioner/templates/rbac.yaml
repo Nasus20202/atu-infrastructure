@@ -6,7 +6,7 @@ metadata:
   name: openebs-localpv-provisioner
   namespace: openebs
   labels:
-    chart: localpv-provisioner-4.5.1
+    chart: localpv-provisioner-4.6.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -19,7 +19,7 @@ kind: ClusterRole
 metadata:
   name: openebs-localpv-provisioner
   labels:
-    chart: localpv-provisioner-4.5.1
+    chart: localpv-provisioner-4.6.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -61,7 +61,7 @@ kind: ClusterRoleBinding
 metadata:
   name: openebs-localpv-provisioner
   labels:
-    chart: localpv-provisioner-4.5.1
+    chart: localpv-provisioner-4.6.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs

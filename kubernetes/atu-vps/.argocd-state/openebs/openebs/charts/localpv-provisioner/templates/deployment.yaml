@@ -6,7 +6,7 @@ metadata:
   name: openebs-localpv-provisioner
   namespace: openebs
   labels:
-    chart: localpv-provisioner-4.5.1
+    chart: localpv-provisioner-4.6.0
     heritage: Helm
     app: localpv-provisioner
     release: openebs
@@ -25,7 +25,7 @@ spec:
   template:
     metadata:
       labels:
-        chart: localpv-provisioner-4.5.1
+        chart: localpv-provisioner-4.6.0
         heritage: Helm
         app: localpv-provisioner
         release: openebs
@@ -40,7 +40,7 @@ spec:
         {}
       containers:
       - name: openebs-localpv-provisioner
-        image: "docker.io/openebs/provisioner-localpv:4.5.1"
+        image: "docker.io/openebs/provisioner-localpv:4.6.0"
         imagePullPolicy: IfNotPresent
         resources:
           limits:
@@ -90,8 +90,10 @@ spec:
           value: "/var/openebs/local"
         - name: OPENEBS_IO_WORKER_THREADS
           value: "4"
+        - name: OPENEBS_IO_IMAGE_PULL_POLICY
+          value: "IfNotPresent"
         - name: OPENEBS_IO_HELPER_IMAGE
-          value: "docker.io/openebs/linux-utils:4.5.0"
+          value: "docker.io/openebs/linux-utils:4.6.0"
         - name: OPENEBS_IO_HELPER_POD_HOST_NETWORK
           value: "false"
         - name: OPENEBS_IO_INSTALLER_TYPE
@@ -101,21 +103,33 @@ spec:
         # LEADER_ELECTION_ENABLED is used to enable/disable leader election. By default
         # leader election is enabled.
         - name: LEADER_ELECTION_ENABLED
-          value: "true"        
-        # Process name used for matching is limited to the 15 characters
-        # present in the pgrep output.
-        # So fullname can't be used here with pgrep (>15 chars).A regular expression
-        # that matches the entire command name has to specified.
-        # Anchor `^` : matches any string that starts with `provisioner-loc`
-        # `.*`: matches any string that has `provisioner-loc` followed by zero or more char
+          value: "true"
+        # OPENEBS_IO_HEALTH_PROBE_BIND_ADDRESS is the address the health-probe
+        # HTTP server binds to. /healthz serves liveness, /readyz serves readiness.
+        - name: OPENEBS_IO_HEALTH_PROBE_BIND_ADDRESS
+          value: ":8081"        
+        
+        
+        ports:
+        - name: healthz
+          containerPort: 8081
+          protocol: TCP
         livenessProbe:
-          exec:
-            command:
-            - sh
-            - -c
-            - test `pgrep -c "^provisioner-loc.*"` = 1
-          initialDelaySeconds: 30
-          periodSeconds: 60
+          httpGet:
+            path: /healthz
+            port: healthz
+          initialDelaySeconds: 1
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: healthz
+          initialDelaySeconds: 1
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
       tolerations: 
         - effect: NoExecute
           key: node.kubernetes.io/unreachable
