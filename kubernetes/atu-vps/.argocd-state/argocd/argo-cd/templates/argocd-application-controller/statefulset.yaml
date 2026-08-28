@@ -6,13 +6,13 @@ metadata:
   name: argocd-application-controller
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-10.4.0
+    helm.sh/chart: argo-cd-10.4.1
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: application-controller
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: "v3.5.1"
+    app.kubernetes.io/version: "v3.5.2"
 spec:
   replicas: 1
   revisionHistoryLimit: 5
@@ -24,16 +24,16 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 9869a38a313f6566e667ee66648a10f9a5bcc3234a3920e92f25a2e06cde7c2a
-        checksum/cm: 969d8d0dd51b35ab2f7ecc282e84b4aa6ae0eba02c57bdeb73c6bd9fa703322e
+        checksum/cmd-params: e4b669a27fc2e54e279100cc93aab0ef86393a52ca96619e2f1b35e5e71702a0
+        checksum/cm: 362b41db424101d1b97f17a3b8467049242e33c380736a363b24dfa0bca6f9c4
       labels:
-        helm.sh/chart: argo-cd-10.4.0
+        helm.sh/chart: argo-cd-10.4.1
         app.kubernetes.io/name: argocd-application-controller
         app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: "v3.5.1"
+        app.kubernetes.io/version: "v3.5.2"
     spec:
       terminationGracePeriodSeconds: 30
       serviceAccountName: argocd-application-controller
@@ -42,7 +42,7 @@ spec:
       - args:
         - /usr/local/bin/argocd-application-controller
         - --metrics-port=8082
-        image: quay.io/argoproj/argocd:v3.5.1
+        image: quay.io/argoproj/argocd:v3.5.2
         imagePullPolicy: IfNotPresent
         name: application-controller
         env:
