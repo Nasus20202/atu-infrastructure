@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: https://openebs.github.io/openebs
       chart: openebs
-      targetRevision: "4.6.0"
+      targetRevision: "4.6.1"
       helm:
         valueFiles:
           - $values/kubernetes/atu-vps/applications/openebs/values.yaml
