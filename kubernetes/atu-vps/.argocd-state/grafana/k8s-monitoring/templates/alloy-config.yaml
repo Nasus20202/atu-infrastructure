@@ -469,6 +469,17 @@ data:
       name      = "grafana-cloud-credentials"
       namespace = "grafana"
     } // remote.kubernetes.secret "grafana_cloud_logs"
+
+
+
+
+      
+      
+
+
+
+
+
 ---
 # Source: k8s-monitoring/templates/alloy-config.yaml
 apiVersion: v1
@@ -1199,6 +1210,16 @@ data:
       name      = "grafana-cloud-credentials"
       namespace = "grafana"
     } // remote.kubernetes.secret "grafana_cloud_metrics"
+
+
+
+
+      
+
+
+
+
+
 ---
 # Source: k8s-monitoring/templates/alloy-config.yaml
 apiVersion: v1
@@ -1572,6 +1593,17 @@ data:
       name      = "grafana-cloud-credentials"
       namespace = "grafana"
     } // remote.kubernetes.secret "grafana_cloud_traces"
+
+
+
+
+      
+      
+
+
+
+
+
 ---
 # Source: k8s-monitoring/templates/alloy-config.yaml
 apiVersion: v1
