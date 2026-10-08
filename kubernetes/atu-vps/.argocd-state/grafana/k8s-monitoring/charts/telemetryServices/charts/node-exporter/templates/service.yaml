@@ -6,7 +6,7 @@ metadata:
   name: grafana-node-exporter
   namespace: grafana
   labels:
-    helm.sh/chart: node-exporter-4.56.3
+    helm.sh/chart: node-exporter-4.59.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: node-exporter
@@ -14,8 +14,6 @@ metadata:
     app.kubernetes.io/instance: grafana
     app.kubernetes.io/version: "1.12.1"
     release: grafana
-  annotations:
-    prometheus.io/scrape: "false"
 spec:
   type: ClusterIP
   ports:
