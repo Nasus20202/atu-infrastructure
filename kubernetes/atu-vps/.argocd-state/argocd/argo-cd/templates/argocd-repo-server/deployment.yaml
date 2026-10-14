@@ -24,7 +24,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
-        checksum/cm: 11e7228a379fd81f7e5d26afb59a955c89a4dd7bda34b92c16edbfd4907d5729
+        checksum/cm: fc633208149f46a66b1dae092c559f07dd1d369b908061265249493aaddad4f3
       labels:
         helm.sh/chart: argo-cd-10.10.3
         app.kubernetes.io/name: argocd-repo-server
