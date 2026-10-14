@@ -5,10 +5,10 @@ kind: Deployment
 metadata:
   name: velero-ui
   labels:
-    helm.sh/chart: velero-ui-0.16.0
+    helm.sh/chart: velero-ui-1.0.0
     app.kubernetes.io/name: velero-ui
     app.kubernetes.io/instance: velero-ui
-    app.kubernetes.io/version: "0.10.3"
+    app.kubernetes.io/version: "0.11.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -19,10 +19,10 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: velero-ui-0.16.0
+        helm.sh/chart: velero-ui-1.0.0
         app.kubernetes.io/name: velero-ui
         app.kubernetes.io/instance: velero-ui
-        app.kubernetes.io/version: "0.10.3"
+        app.kubernetes.io/version: "0.11.0"
         app.kubernetes.io/managed-by: Helm
     spec:
       serviceAccountName: velero-ui
@@ -32,15 +32,24 @@ spec:
         - name: velero-ui
           securityContext:
             {}
-          image: "otwld/velero-ui:0.10.3"
+          image: "otwld/velero-ui:0.11.0"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 3000
               protocol: TCP
+          startupProbe:
+            httpGet:
+              path: /health/startup
+              port: http
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 5
+            successThreshold: 1
+            failureThreshold: 30
           livenessProbe:
             httpGet:
-              path: /health
+              path: /health/live
               port: http
             initialDelaySeconds: 60
             periodSeconds: 10
@@ -49,7 +58,7 @@ spec:
             failureThreshold: 6
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: http
             initialDelaySeconds: 30
             periodSeconds: 5
@@ -58,8 +67,11 @@ spec:
             failureThreshold: 6
           args:
           env:
-            - name: POLICY_FILE_PATH
-              value: "/policies/policies.csv"
+            - name: AUTH_SECRET_PASSPHRASE
+              valueFrom:
+                secretKeyRef:
+                  name: velero-ui-passphrase
+                  key: pass_phrase
             - name: LOG_LEVEL
               value: "info"
             - name: VELERO_NAMESPACE
