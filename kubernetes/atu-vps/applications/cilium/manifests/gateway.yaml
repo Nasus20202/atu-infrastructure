@@ -37,7 +37,7 @@ spec:
       tls:
         mode: Terminate
         certificateRefs:
-          - name: atu-website-tls-wwww
+          - name: atu-website-tls-www
     - name: atu-website-http-alt
       port: 80
       protocol: HTTP
