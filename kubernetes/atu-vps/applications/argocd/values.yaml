@@ -59,12 +59,20 @@ configs:
     server.insecure: true
   cm:
     accounts.nasus: login
-    # Ignore Gateways without ready addresses as for that we would need a load balancer
+    # Gateway is Healthy once it reports the Programmed condition.
+    # Programmed=False is ignored as well, because it's usually caused by the
+    # "Address not ready yet" condition (no load balancer address available).
+    # Without a Programmed condition the Gateway is still being reconciled.
     resource.customizations.health.gateway.networking.k8s.io_Gateway: |
       hs = {}
-      if obj.status and obj.status.conditions then
-        for i, condition in ipairs(obj.status.conditions) do
-          if condition.type == 'Programmed' and condition.status == 'False' then
+      if obj.status ~= nil and obj.status.conditions ~= nil then
+        for _, condition in ipairs(obj.status.conditions) do
+          if condition.type == 'Programmed' then
+            if condition.status == 'True' then
+              hs.status = 'Healthy'
+              hs.message = condition.message
+              return hs
+            end
             hs.status = 'Healthy'
             hs.message = 'Gateway is programmed, but not ready. Skipping this state as it\'s usually caused by "Address not ready yet" condition.'
             return hs
