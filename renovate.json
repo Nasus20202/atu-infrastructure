@@ -9,10 +9,6 @@
     {
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "automerge": false
-    },
-    {
-      "matchManagers": ["terraform"],
-      "ignoreTests": true
     }
   ],
   "customManagers": [
