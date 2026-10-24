@@ -29,7 +29,7 @@ operator:
   replicas: 1
   resources:
     requests:
-      cpu: 100m
+      cpu: 50m
       memory: 200Mi
     limits:
       memory: 200Mi
