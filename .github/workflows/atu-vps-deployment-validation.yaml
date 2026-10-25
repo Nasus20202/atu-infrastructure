@@ -24,8 +24,21 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
+      # The state commit is pushed to a protected branch, so it needs a token
+      # that is allowed to bypass the "require pull request" rule.
+      - name: Generate GitHub App token
+        id: app-token
+        if: github.event_name == 'push'
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
 
       - name: Build and validate ArgoCD Manifests
         uses: nasus20202/argocd-validate-action@v3
@@ -36,4 +49,4 @@ jobs:
           skip-files: "cilium/cilium/templates/cilium-ca-secret.yaml,cilium/cilium/templates/hubble/tls-helm/server-secret.yaml"
           comment-on-pr: "true"
           commit-state: ${{ github.event_name == 'push' }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
