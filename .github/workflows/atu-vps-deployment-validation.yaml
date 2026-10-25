@@ -12,6 +12,7 @@ on:
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
+      - "!kubernetes/atu-vps/.argocd-state/**"
       - .github/workflows/atu-vps-deployment-validation.yaml
 
 permissions:
@@ -24,8 +25,23 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
+      # The app token pushes the state commit to the protected branch (the app is
+      # on the ruleset bypass list) and posts the PR comment. It is not available
+      # to Dependabot/fork PRs (no secrets), so fall back to GITHUB_TOKEN there.
+      - name: Generate GitHub App token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.ARGOCD_VALIDATE_ACTION_CLIENT_ID }}
+          private-key: ${{ secrets.ARGOCD_VALIDATE_ACTION_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
 
       - name: Build and validate ArgoCD Manifests
         uses: nasus20202/argocd-validate-action@v3
@@ -36,4 +52,4 @@ jobs:
           skip-files: "cilium/cilium/templates/cilium-ca-secret.yaml,cilium/cilium/templates/hubble/tls-helm/server-secret.yaml"
           comment-on-pr: "true"
           commit-state: ${{ github.event_name == 'push' }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
