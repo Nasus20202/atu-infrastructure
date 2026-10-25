@@ -12,6 +12,7 @@ on:
     paths:
       - kubernetes/atu-vps/argocd-apps/**
       - kubernetes/atu-vps/applications/**
+      - "!kubernetes/atu-vps/.argocd-state/**"
       - .github/workflows/atu-vps-deployment-validation.yaml
 
 permissions:
