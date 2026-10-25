@@ -428,7 +428,7 @@ data:
         "presets" = "daemonset,filesystem-log-reader",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.5.4",
+        "sourceVersion" = "4.5.5",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1150,7 +1150,7 @@ data:
         "presets" = "clustered",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.5.4",
+        "sourceVersion" = "4.5.5",
         "workloadName" = "metrics",
       }
     }
@@ -1409,7 +1409,7 @@ data:
         "presets" = "daemonset",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.5.4",
+        "sourceVersion" = "4.5.5",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1539,6 +1539,9 @@ data:
           `delete_key(attributes, "container.image.repo_digests")`,
           `delete_key(attributes, "os.description")`,
           `delete_key(attributes, "os.build_id")`,
+          // Injected SDK resource attributes arrive as strings. Normalize the span metrics flag before export.
+          `set(attributes["span.metrics.skip"], true) where attributes["span.metrics.skip"] == "true"`,
+          `set(attributes["span.metrics.skip"], false) where attributes["span.metrics.skip"] == "false"`,
         ]
       }
     
@@ -1766,7 +1769,7 @@ data:
         "presets" = "singleton",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.5.4",
+        "sourceVersion" = "4.5.5",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
