@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "kubernetes/atu-vps/.argocd-state/**"
   pull_request:
     branches:
       - main
