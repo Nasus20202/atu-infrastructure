@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>Nasus20202/argocd-renovate"],
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "1 day",
   "packageRules": [
     {
       "matchDepNames": ["k0sproject/k0s"],
