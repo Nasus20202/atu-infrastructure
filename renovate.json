@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>Nasus20202/argocd-renovate"],
+  "minimumReleaseAge": "1 day",
   "packageRules": [
     {
       "matchDepNames": ["k0sproject/k0s"],
@@ -9,6 +10,12 @@
     {
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "automerge": false
+    },
+    {
+      "description": "Own images are built by this owner's CI, so no release delay",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/nasus20202/**"],
+      "minimumReleaseAge": "0 days"
     }
   ],
   "customManagers": [
