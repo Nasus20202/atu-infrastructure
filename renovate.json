@@ -12,6 +12,14 @@
       "automerge": false
     },
     {
+      "description": "Open a separate PR for each eKartoteka version instead of grouping them",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
+      "groupName": null,
+      "separateMultipleMajor": true,
+      "separateMultipleMinor": true
+    },
+    {
       "description": "Own images are built by this owner's CI, so no release delay",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/nasus20202/**"],
