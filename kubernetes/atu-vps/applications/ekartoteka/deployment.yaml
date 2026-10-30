@@ -19,7 +19,7 @@ spec:
     spec:
       initContainers:
         - name: migrations
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.8.2@sha256:c8b9e23e21c810850e81d133d7aa33c21719388df341f200b658ca697f00cd78
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.8.3@sha256:f3fafb26ecdba493d6df981541d70af8f3682ff3751bd600da8f482dc3232b29
           command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
           env: &env
             - name: POSTGRES_USER
@@ -42,7 +42,7 @@ spec:
               value: "--max-old-space-size=384"
       containers:
         - name: ekartoteka
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.8.2@sha256:c8b9e23e21c810850e81d133d7aa33c21719388df341f200b658ca697f00cd78
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.8.3@sha256:f3fafb26ecdba493d6df981541d70af8f3682ff3751bd600da8f482dc3232b29
           ports:
             - name: http
               containerPort: 3000
