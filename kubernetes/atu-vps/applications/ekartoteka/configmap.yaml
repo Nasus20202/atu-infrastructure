@@ -3,7 +3,7 @@ kind: ConfigMap
 metadata:
   name: ekartoteka-config
 data:
-  NEXTAUTH_URL: "https://ekartoteka.atu.nieruchomosci.pl"
+  AUTH_URL: "https://ekartoteka.atu.nieruchomosci.pl"
   APP_URL: "https://ekartoteka.atu.nieruchomosci.pl"
   AUTH_TRUST_HOST: "true"
   NODE_ENV: "production"
