@@ -10,7 +10,7 @@ metadata:
     app.kubernetes.io/instance: velero
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/version: 1.18.2
-    helm.sh/chart: velero-12.2.2
+    helm.sh/chart: velero-12.2.3
     component: velero
 spec:
   replicas: 1
@@ -28,7 +28,7 @@ spec:
         app.kubernetes.io/instance: velero
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/version: 1.18.2
-        helm.sh/chart: velero-12.2.2
+        helm.sh/chart: velero-12.2.3
       annotations:
         prometheus.io/path: /metrics
         prometheus.io/port: "8085"
@@ -96,6 +96,11 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
             - name: LD_LIBRARY_PATH
               value: /plugins
             - name: AWS_SHARED_CREDENTIALS_FILE
