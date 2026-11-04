@@ -5,7 +5,12 @@
   "packageRules": [
     {
       "matchDepNames": ["k0sproject/k0s"],
-      "automerge": false
+      "automerge": false,
+      "groupName": null,
+      "separateMajorMinor": true,
+      "separateMultipleMajor": true,
+      "separateMultipleMinor": true,
+      "separateMinorPatch": true
     },
     {
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
