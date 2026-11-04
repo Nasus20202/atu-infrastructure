@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up `k0sctl`
+      - name: Set up k0sctl
         run: |
           curl -fL "https://github.com/k0sproject/k0sctl/releases/download/${K0SCTL_VERSION}/k0sctl-linux-amd64" -o k0sctl
           chmod +x k0sctl
@@ -29,7 +29,7 @@ jobs:
           echo "${{ secrets.ATU_VPS_SSH_KEY }}" > ~/.ssh/keys/atu.pem
           chmod 600 ~/.ssh/keys/atu.pem
 
-      - name: Apply `k0sctl` configuration
+      - name: Apply k0sctl configuration
         run: |
           ./k0sctl apply --config kubernetes/atu-vps/install/k0sctl.yaml
 
