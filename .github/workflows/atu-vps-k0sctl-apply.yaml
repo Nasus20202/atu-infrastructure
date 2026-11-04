@@ -7,6 +7,9 @@ on:
     paths:
       - kubernetes/atu-vps/install/k0sctl.yaml
 
+env:
+  K0SCTL_VERSION: v0.33.1
+
 jobs:
   apply-k0sctl-config:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
 
       - name: Set up `k0sctl`
         run: |
-          curl -L https://github.com/k0sproject/k0sctl/releases/latest/download/k0sctl-linux-amd64 -o k0sctl
+          curl -fL "https://github.com/k0sproject/k0sctl/releases/download/${K0SCTL_VERSION}/k0sctl-linux-amd64" -o k0sctl
           chmod +x k0sctl
 
       - name: Configure SSH
