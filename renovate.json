@@ -25,7 +25,7 @@
   ],
   "customManagers": [
     {
-      "description": "Update k0sctl",
+      "description": "Update k0s Kubernetes engine",
       "customType": "regex",
       "managerFilePatterns": ["/k0sctl\\.yaml$/"],
       "matchStrings": [
