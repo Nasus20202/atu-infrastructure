@@ -34,6 +34,16 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "k0sproject/k0s",
       "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k0s\\.(?<build>\\d+)$"
+    },
+    {
+      "description": "Update k0sctl binary pinned in the apply workflow",
+      "customType": "regex",
+      "managerFilePatterns": ["/atu-vps-k0sctl-apply\\.yaml$/"],
+      "matchStrings": [
+        "K0SCTL_VERSION:\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "k0sproject/k0sctl"
     }
   ]
 }
