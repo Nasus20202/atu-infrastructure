@@ -17,6 +17,12 @@
       "automerge": false
     },
     {
+      "description": "Keep staging ekartoteka migration Job and app image in one PR",
+      "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
+      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
+      "groupName": "ekartoteka-staging image"
+    },
+    {
       "description": "Own images are built by this owner's CI, so no release delay",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/nasus20202/**"],
