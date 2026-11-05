@@ -27,6 +27,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/nasus20202/**"],
       "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Keep prod ekartoteka migration Job and app image in one PR",
+      "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
+      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
+      "groupName": "ekartoteka image"
     }
   ],
   "customManagers": [
