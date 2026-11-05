@@ -34,5 +34,3 @@ spec:
               value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
             - name: DATABASE_REPLICA_URLS
               value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)?schema=public
-            - name: NODE_OPTIONS
-              value: "--max-old-space-size=384"
