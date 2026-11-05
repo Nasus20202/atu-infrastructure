@@ -17,10 +17,12 @@
       "automerge": false
     },
     {
-      "description": "Keep staging ekartoteka migration Job and app image in one PR",
+      "description": "Keep staging ekartoteka migration Job and app image in one PR per version. The shared preset's additionalBranchPrefix is per file, so the branch name is set explicitly to avoid splitting the group.",
       "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
-      "groupName": "ekartoteka-staging image"
+      "groupName": "ekartoteka-staging image",
+      "branchName": "{{{branchPrefix}}}ekartoteka-staging-image-{{{newVersion}}}",
+      "commitMessageSuffix": ""
     },
     {
       "description": "Own images are built by this owner's CI, so no release delay",
@@ -29,10 +31,12 @@
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "Keep prod ekartoteka migration Job and app image in one PR",
+      "description": "Keep prod ekartoteka migration Job and app image in one PR per version. The shared preset's additionalBranchPrefix is per file, so the branch name is set explicitly to avoid splitting the group.",
       "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
-      "groupName": "ekartoteka image"
+      "groupName": "ekartoteka image",
+      "branchName": "{{{branchPrefix}}}ekartoteka-image-{{{newVersion}}}",
+      "commitMessageSuffix": ""
     }
   ],
   "customManagers": [
