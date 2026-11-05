@@ -3,14 +3,18 @@
   become: true
 
   tasks:
+    # Use a sysctl.d drop-in: /etc/sysctl.conf (the module's default) does not
+    # exist on newer Ubuntu releases, so the setting can silently go missing.
     - name: Increase max user instance
       ansible.posix.sysctl:
         name: fs.inotify.max_user_instances
         value: 8192
+        sysctl_file: /etc/sysctl.d/99-inotify.conf
         sysctl_set: true
 
     - name: Increase max user watches
       ansible.posix.sysctl:
         name: fs.inotify.max_user_watches
         value: 524288
+        sysctl_file: /etc/sysctl.d/99-inotify.conf
         sysctl_set: true
