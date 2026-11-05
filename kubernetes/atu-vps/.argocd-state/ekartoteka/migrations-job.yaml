@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ekartoteka-migrations
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: ekartoteka-migrations
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrations
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.9.2@sha256:8b3fdd456265c19a76cb743835dd78f731e71890df0d231c8456d901c8e03ed6
+          command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: pg-ekartoteka
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-ekartoteka
+                  key: password
+            - name: POSTGRES_DB
+              value: ekartoteka
+            - name: DATABASE_URL
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
+            - name: DATABASE_REPLICA_URLS
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)?schema=public
