@@ -25,11 +25,6 @@
       "commitMessageSuffix": " (ekartoteka-staging)"
     },
     {
-      "description": "Tag staging ekartoteka PR titles",
-      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
-      "commitMessageSuffix": " (ekartoteka-staging)"
-    },
-    {
       "description": "Own images are built by this owner's CI, so no release delay",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/nasus20202/**"],
@@ -41,11 +36,6 @@
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "groupName": "ekartoteka image",
       "branchName": "{{{branchPrefix}}}ekartoteka-image-{{{newVersion}}}",
-      "commitMessageSuffix": " (ekartoteka)"
-    },
-    {
-      "description": "Tag prod ekartoteka PR titles",
-      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "commitMessageSuffix": " (ekartoteka)"
     }
   ],
