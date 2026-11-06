@@ -42,6 +42,11 @@
       "groupName": "ekartoteka image",
       "branchName": "{{{branchPrefix}}}ekartoteka-image-{{{newVersion}}}",
       "commitMessageSuffix": " (ekartoteka)"
+    },
+    {
+      "description": "Tag prod ekartoteka PR titles",
+      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
+      "commitMessageSuffix": " (ekartoteka)"
     }
   ],
   "customManagers": [
