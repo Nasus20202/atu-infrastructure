@@ -5,7 +5,7 @@ kind: Service
 metadata:
   name: velero-ui
   labels:
-    helm.sh/chart: velero-ui-1.1.0
+    helm.sh/chart: velero-ui-1.2.0
     app.kubernetes.io/name: velero-ui
     app.kubernetes.io/instance: velero-ui
     app.kubernetes.io/version: "0.12.0"
