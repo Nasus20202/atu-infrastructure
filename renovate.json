@@ -22,12 +22,12 @@
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
       "groupName": "ekartoteka-staging image",
       "branchName": "{{{branchPrefix}}}ekartoteka-staging-image-{{{newVersion}}}",
-      "commitMessageSuffix": " (staging)"
+      "commitMessageSuffix": " (ekartoteka-staging)"
     },
     {
-      "description": "Mark every staging ekartoteka PR title with 'staging' without grouping, so Postgres and other updates stay in their own PRs",
+      "description": "Tag staging ekartoteka PR titles",
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka-staging/**"],
-      "commitMessageSuffix": " (staging)"
+      "commitMessageSuffix": " (ekartoteka-staging)"
     },
     {
       "description": "Own images are built by this owner's CI, so no release delay",
@@ -41,7 +41,7 @@
       "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
       "groupName": "ekartoteka image",
       "branchName": "{{{branchPrefix}}}ekartoteka-image-{{{newVersion}}}",
-      "commitMessageSuffix": ""
+      "commitMessageSuffix": " (ekartoteka)"
     }
   ],
   "customManagers": [
