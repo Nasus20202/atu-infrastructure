@@ -41,9 +41,11 @@ nodeAgent:
   pluginVolumePath: /var/lib/k0s/kubelet/plugins
   resources:
     requests:
+      cpu: 10m
       memory: 25Mi
     limits:
-      cpu: 10m
+      # No CPU limit: a 10m limit CFS-throttled the node-agent (~59%) during
+      # file-system backups. The CPU request keeps scheduling footprint small.
       memory: 50Mi
 
 schedules:
