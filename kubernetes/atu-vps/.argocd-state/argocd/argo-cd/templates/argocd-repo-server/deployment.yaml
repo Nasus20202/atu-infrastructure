@@ -6,7 +6,7 @@ metadata:
   name: argocd-repo-server
   namespace: argocd
   labels:
-    helm.sh/chart: argo-cd-10.15.0
+    helm.sh/chart: argo-cd-10.17.0
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/instance: argocd
     app.kubernetes.io/component: repo-server
@@ -26,14 +26,16 @@ spec:
         checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
         checksum/cm: 9fdbbbe8ee1aa185181eef87486818693183eb0419692b0d69855f11cac77ec2
       labels:
-        helm.sh/chart: argo-cd-10.15.0
-        app.kubernetes.io/name: argocd-repo-server
-        app.kubernetes.io/instance: argocd
         app.kubernetes.io/component: repo-server
+        app.kubernetes.io/instance: argocd
         app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: argocd-repo-server
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: "v3.6.1"
+        app.kubernetes.io/version: v3.6.1
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 30
       serviceAccountName: argocd-repo-server
       automountServiceAccountToken: true
