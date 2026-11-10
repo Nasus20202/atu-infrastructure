@@ -15,7 +15,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrations
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.9.7@sha256:b7b8affe29d4290a58e79616a3af975ab66b1bc541879e003cd6252764010031
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.10.0@sha256:ccc5442eab2bf305e90119d8f36b3006f5c7cb4573e57fa1328925f4c8df04ca
           command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
           env:
             - name: POSTGRES_USER
