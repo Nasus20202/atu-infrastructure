@@ -428,7 +428,7 @@ data:
         "presets" = "daemonset,filesystem-log-reader",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.6.0",
+        "sourceVersion" = "4.6.1",
         "workloadName" = "logs",
         "workloadType" = "daemonset",
       }
@@ -1078,6 +1078,13 @@ data:
       discovery.relabel "kube_state_metrics" {
         targets = discovery.kubernetes.kube_state_metrics.targets
     
+        // only keep targets with a matching port name
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_port_name"]
+          regex = "http"
+          action = "keep"
+        }
+    
         rule {
           action = "replace"
           replacement = "kubernetes"
@@ -1150,7 +1157,7 @@ data:
         "presets" = "clustered",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.6.0",
+        "sourceVersion" = "4.6.1",
         "workloadName" = "metrics",
       }
     }
@@ -1409,7 +1416,7 @@ data:
         "presets" = "daemonset",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.6.0",
+        "sourceVersion" = "4.6.1",
         "workloadName" = "receiver",
         "workloadType" = "daemonset",
       }
@@ -1769,7 +1776,7 @@ data:
         "presets" = "singleton",
         "release" = "grafana",
         "source" = "k8s-monitoring",
-        "sourceVersion" = "4.6.0",
+        "sourceVersion" = "4.6.1",
         "workloadName" = "singleton",
         "workloadType" = "deployment",
       }
