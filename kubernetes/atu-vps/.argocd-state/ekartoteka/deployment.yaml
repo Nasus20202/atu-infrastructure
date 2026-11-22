@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: ekartoteka
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.10.2@sha256:6a537d1e3b51ee0763ff32bf4853fee5e01e784abb2d2040def823ea335dbb78
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.10.3@sha256:27040294d582af4ac39bf3eadf3c5cd9539f761ea1954ddc42c7e5dc5baa763e
           ports:
             - name: http
               containerPort: 3000
