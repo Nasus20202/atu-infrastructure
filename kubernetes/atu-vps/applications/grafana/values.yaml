@@ -79,7 +79,8 @@ annotationAutodiscovery:
   collector: metrics
   metricsTuning:
     excludeMetrics:
-      - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinalityapplicationObservability:
+      - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
+applicationObservability:
   enabled: true
   collector: receiver
   receivers:
