@@ -79,10 +79,7 @@ annotationAutodiscovery:
   collector: metrics
   metricsTuning:
     excludeMetrics:
-      - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
-      # Per-database pg_stat_database counters (30 series each), keep commit/rollback/numbackends only
-      - cnpg_pg_stat_database_(tup_.*|blks_.*|blk_.*|temp_.*|conflicts|deadlocks)
-applicationObservability:
+      - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinalityapplicationObservability:
   enabled: true
   collector: receiver
   receivers:
