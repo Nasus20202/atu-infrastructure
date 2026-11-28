@@ -51,14 +51,13 @@ clusterMetrics:
   kube-state-metrics:
     metricsTuning:
       excludeMetrics:
-        # One series per ReplicaSet (incl. old scaled-to-zero ones) x 9 metrics, ~1.9k series
-        - kube_replicaset_.*
-        # Per-object metadata/version metrics, only used for the Kubernetes Monitoring "release" views
+        # One series per ReplicaSet (incl. old scaled-to-zero ones) x 8 metrics, ~1.7k series.
+        # kube_replicaset_owner is kept: namespace_workload_pod:kube_pod_owner:relabel needs it to map pods to Deployments.
+        - kube_replicaset_(created|metadata_generation|spec_replicas|status_.*)
+        # Per-object metadata/version metrics, only used by Knowledge Graph release tracking
         - kube_secret_metadata_resource_version
         - kube_configmap_info
         - kube_configmap_metadata_resource_version
-        # Per-condition series for every deployment, rarely useful
-        - kube_deployment_status_condition
         # Init containers and one-off pod timings
         - kube_pod_init_.*
         - kube_pod_completion_time
