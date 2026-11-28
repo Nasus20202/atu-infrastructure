@@ -8,7 +8,7 @@ on:
       - kubernetes/atu-vps/install/k0sctl.yaml
 
 env:
-  K0SCTL_VERSION: v0.33.1
+  K0SCTL_VERSION: v0.34.0
 
 jobs:
   apply-k0sctl-config:
