@@ -7,9 +7,6 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: rybbit-https
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: rybbit-https
   rules:
     - matches:
         - path:
@@ -33,9 +30,6 @@ metadata:
 spec:
   parentRefs:
     - name: http-gateway
-      namespace: kube-system
-      sectionName: rybbit-http
-    - name: public-gateway
       namespace: kube-system
       sectionName: rybbit-http
   rules:

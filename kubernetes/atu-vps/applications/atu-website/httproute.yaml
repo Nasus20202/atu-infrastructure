@@ -7,9 +7,6 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: atu-website-https
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-https
   rules:
     - backendRefs:
         - name: atu-website
@@ -28,15 +25,6 @@ spec:
       namespace: kube-system
       sectionName: atu-website-https-alt
     - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-alt-www
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-www
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-alt
-    - name: public-gateway
       namespace: kube-system
       sectionName: atu-website-https-alt-www
   rules:
@@ -61,18 +49,6 @@ spec:
       namespace: kube-system
       sectionName: atu-website-http-alt
     - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-alt-www
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-http
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-www
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-alt
-    - name: public-gateway
       namespace: kube-system
       sectionName: atu-website-http-alt-www
   rules:
