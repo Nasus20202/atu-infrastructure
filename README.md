@@ -28,7 +28,7 @@ Infrastructure for ATU Nieruchomości
     - Cert Manager - `cert-manager` for automated TLS certificates
     - Sealed Secrets - `sealed-secrets` for encrypted secret management
     - Cilium - `cilium` eBPF-based CNI and network security
-    - Envoy Gateway - `envoy-gateway` Gateway API ingress with per-IP rate limiting
+    - Envoy Gateway - `envoy-gateway` Gateway API ingress
     - OpenEBS - `openebs` cloud-native storage
     - CloudNative PG - `cloudnative-pg` PostgreSQL operator
     - Velero - `velero` for backup and disaster recovery
