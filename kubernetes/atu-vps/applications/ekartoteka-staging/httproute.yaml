@@ -4,14 +4,21 @@ metadata:
   name: ekartoteka-route
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: ekartoteka-staging-https
-    # TEMPORARY: Envoy Gateway test listener, removed in the cutover PR.
-    - name: test-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: ekartoteka-staging-https
   rules:
+    # Envoy cuts requests after 15s by default. Admin imports (data,
+    # settlements, validation) can take longer, so they have no limit.
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/admin/import
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: ekartoteka
+          port: 3000
     - backendRefs:
         - name: ekartoteka
           port: 3000
@@ -22,7 +29,7 @@ metadata:
   name: ekartoteka-redirect
 spec:
   parentRefs:
-    - name: http-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: ekartoteka-staging-http
   rules:

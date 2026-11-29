@@ -4,7 +4,7 @@ metadata:
   name: velero-ui-route
 spec:
   parentRefs:
-    - name: http-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: velero-ui-https
   rules:
@@ -22,7 +22,7 @@ metadata:
   name: velero-ui-redirect
 spec:
   parentRefs:
-    - name: http-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: velero-ui-http
   rules:
