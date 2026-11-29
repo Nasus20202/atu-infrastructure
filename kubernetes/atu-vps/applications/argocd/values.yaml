@@ -21,9 +21,9 @@ repoServer:
   resources:
     requests:
       cpu: 50m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 200Mi
+      memory: 512Mi
 
 applicationSet:
   resources:
@@ -57,6 +57,9 @@ notifications:
 configs:
   params:
     server.insecure: true
+    # Render one manifest at a time. Parallel helm renders of large charts
+    # got the repo-server OOM-killed and starved the control plane.
+    reposerver.parallelism.limit: 1
   cm:
     accounts.nasus: login
     # Gateway is Healthy once it reports the Programmed condition.
