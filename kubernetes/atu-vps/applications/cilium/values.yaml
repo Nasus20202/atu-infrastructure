@@ -12,11 +12,6 @@ gatewayAPI:
 hostNetwork:
   enabled: true
 
-# Gives LoadBalancer Services with loadBalancerClass io.cilium/node the
-# node's own IP (used by the Envoy Gateway proxy Service).
-nodeIPAM:
-  enabled: true
-
 nodePort:
   enabled: true
 
@@ -32,8 +27,6 @@ resources:
 
 operator:
   replicas: 1
-  # Node IPAM runs in the operator, so restart it when cilium-config changes.
-  rollOutPods: true
   resources:
     requests:
       cpu: 50m

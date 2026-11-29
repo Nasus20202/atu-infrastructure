@@ -7,23 +7,7 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: ekartoteka-staging-https
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: ekartoteka-staging-https
   rules:
-    # Envoy cuts requests after 15s by default. Admin imports (data,
-    # settlements, validation) can take longer: a clean settlements import
-    # may hold its database transaction for up to 300s. 360s leaves room
-    # for upload and parsing on top of that.
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /api/admin/import
-      timeouts:
-        request: 360s
-      backendRefs:
-        - name: ekartoteka
-          port: 3000
     - backendRefs:
         - name: ekartoteka
           port: 3000
@@ -35,9 +19,6 @@ metadata:
 spec:
   parentRefs:
     - name: http-gateway
-      namespace: kube-system
-      sectionName: ekartoteka-staging-http
-    - name: public-gateway
       namespace: kube-system
       sectionName: ekartoteka-staging-http
   rules:

@@ -7,9 +7,6 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: velero-ui-https
-    - name: public-gateway
-      namespace: kube-system
-      sectionName: velero-ui-https
   rules:
     - matches:
         - path:
@@ -26,9 +23,6 @@ metadata:
 spec:
   parentRefs:
     - name: http-gateway
-      namespace: kube-system
-      sectionName: velero-ui-http
-    - name: public-gateway
       namespace: kube-system
       sectionName: velero-ui-http
   rules:
