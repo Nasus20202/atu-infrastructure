@@ -12,7 +12,7 @@ spec:
       - http01:
           gatewayHTTPRoute:
             parentRefs:
-              - name: http-gateway
+              - name: public-gateway
                 namespace: kube-system
 ---
 apiVersion: cert-manager.io/v1
@@ -29,5 +29,5 @@ spec:
       - http01:
           gatewayHTTPRoute:
             parentRefs:
-              - name: http-gateway
+              - name: public-gateway
                 namespace: kube-system
