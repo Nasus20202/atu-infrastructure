@@ -7,6 +7,10 @@ spec:
     - name: http-gateway
       namespace: kube-system
       sectionName: ekartoteka-staging-https
+    # TEMPORARY: Envoy Gateway test listener, removed in the cutover PR.
+    - name: test-gateway
+      namespace: kube-system
+      sectionName: ekartoteka-staging-https
   rules:
     - backendRefs:
         - name: ekartoteka
