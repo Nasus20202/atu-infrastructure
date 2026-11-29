@@ -1,0 +1,25 @@
+# Default policy for every route on the gateway. A BackendTrafficPolicy that
+# targets a route replaces this one for that route (no merging), so route
+# policies must repeat this limit. Request timeouts are set on the HTTPRoutes.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: public-gateway
+  namespace: kube-system
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public-gateway
+  rateLimit:
+    local:
+      rules:
+        # Per client IP, per route. Counters live in the single Envoy replica
+        # and reset when it restarts.
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+          limit:
+            requests: 600
+            unit: Minute

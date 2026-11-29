@@ -1,0 +1,18 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: public-gateway
+  namespace: kube-system
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public-gateway
+  connection:
+    # Cap concurrent downstream connections for the whole proxy.
+    connectionLimit:
+      value: 2000
+  timeout:
+    http:
+      # Drop clients that trickle request headers (slowloris).
+      requestHeadersReceivedTimeout: 10s
