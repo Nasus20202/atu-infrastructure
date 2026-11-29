@@ -4,7 +4,7 @@ metadata:
   name: rybbit-route
 spec:
   parentRefs:
-    - name: http-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: rybbit-https
   rules:
@@ -29,7 +29,7 @@ metadata:
   name: rybbit-redirect
 spec:
   parentRefs:
-    - name: http-gateway
+    - name: public-gateway
       namespace: kube-system
       sectionName: rybbit-http
   rules:

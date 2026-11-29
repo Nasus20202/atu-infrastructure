@@ -1,0 +1,37 @@
+# Replaces the gateway-wide BackendTrafficPolicy for this route, so the
+# default limit and timeout are repeated here.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: ekartoteka-route
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ekartoteka-route
+  rateLimit:
+    local:
+      rules:
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+          limit:
+            requests: 600
+            unit: Minute
+        # Login attempts (NextAuth callbacks): slow down password guessing.
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+              methods:
+                - value: POST
+              path:
+                type: PathPrefix
+                value: /api/auth/
+          limit:
+            requests: 20
+            unit: Minute
+  timeout:
+    http:
+      requestTimeout: 0s

@@ -1,11 +1,14 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
-  name: http-gateway
+  name: public-gateway
+  # Kept in kube-system so the existing cert-manager Certificates and TLS
+  # Secrets are reused instead of being re-issued.
+  namespace: kube-system
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
-  gatewayClassName: cilium
+  gatewayClassName: envoy-gateway
   listeners:
     # atu-website
     - name: atu-website-http
