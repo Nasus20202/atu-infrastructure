@@ -29,6 +29,7 @@ data:
   repo.server: argocd-repo-server:8081
   reposerver.log.format: text
   reposerver.log.level: info
+  reposerver.parallelism.limit: "1"
   server.insecure: "true"
   server.log.format: text
   server.log.level: info

@@ -23,7 +23,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
+        checksum/cmd-params: 1d5b7cd7df1f51e69ec27206aa1065c3781eba86447f88943f77afd0c7e7b021
         checksum/cm: 9fdbbbe8ee1aa185181eef87486818693183eb0419692b0d69855f11cac77ec2
       labels:
         app.kubernetes.io/component: repo-server
@@ -388,10 +388,10 @@ spec:
           failureThreshold: 3
         resources:
           limits:
-            memory: 200Mi
+            memory: 512Mi
           requests:
             cpu: 50m
-            memory: 200Mi
+            memory: 256Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -412,10 +412,10 @@ spec:
         name: copyutil
         resources:
           limits:
-            memory: 200Mi
+            memory: 512Mi
           requests:
             cpu: 50m
-            memory: 200Mi
+            memory: 256Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
