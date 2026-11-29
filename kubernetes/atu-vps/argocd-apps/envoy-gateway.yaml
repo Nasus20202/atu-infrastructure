@@ -8,8 +8,12 @@ metadata:
 spec:
   project: infra
   sources:
-    # Envoy Gateway CRDs only. Gateway API CRDs stay managed by the
-    # gateway-api-crd app.
+    # Gateway API CRDs, pinned to the upstream release.
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/envoy-gateway/gateway-api-crds
+    # Envoy Gateway CRDs only. The bundled Gateway API CRDs are older than
+    # the upstream release above, so they are turned off.
     - repoURL: docker.io/envoyproxy
       chart: gateway-crds-helm
       targetRevision: "1.10.0"

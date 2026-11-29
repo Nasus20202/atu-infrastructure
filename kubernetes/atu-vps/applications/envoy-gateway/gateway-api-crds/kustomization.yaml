@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Gateway API CRDs (experimental channel). Kept on the upstream release
+# rather than the older one bundled with Envoy Gateway.
+resources:
+  - https://github.com/kubernetes-sigs/gateway-api//config/crd/experimental?ref=v1.7.0
+# Every Gateway and route depends on these CRDs, so Argo CD must never
+# prune or delete them, even if this source or the whole Application is
+# removed. Server-side apply avoids the size limit on the last-applied
+# annotation.
+commonAnnotations:
+  argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
