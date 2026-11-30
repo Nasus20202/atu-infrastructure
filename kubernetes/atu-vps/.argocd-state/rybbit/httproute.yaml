@@ -12,6 +12,14 @@ spec:
         - path:
             type: PathPrefix
             value: /api
+      filters:
+        # HSTS: browsers use HTTPS only for this host for a day. Short and
+        # without includeSubDomains or preload until HTTPS is confirmed everywhere.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
       backendRefs:
         - name: rybbit-backend
           port: 3001
@@ -19,6 +27,13 @@ spec:
         - path:
             type: PathPrefix
             value: /
+      filters:
+        # HSTS, as on the rule above.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
       backendRefs:
         - name: rybbit-client
           port: 3002

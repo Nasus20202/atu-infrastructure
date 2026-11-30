@@ -8,7 +8,15 @@ spec:
       namespace: envoy-gateway-system
       sectionName: atu-website-https
   rules:
-    - backendRefs:
+    - filters:
+        # HSTS: browsers use HTTPS only for this host for a day. Short and
+        # without includeSubDomains or preload until HTTPS is confirmed everywhere.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
+      backendRefs:
         - name: atu-website
           port: 8080
 ---
@@ -32,6 +40,12 @@ spec:
         - type: RequestRedirect
           requestRedirect:
             hostname: "atu.nieruchomosci.pl"
+        # HSTS, as on the main route above.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

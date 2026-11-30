@@ -8,6 +8,9 @@ spec:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: public-gateway
+  # Serve HTTP/3 (QUIC over UDP 443) on the HTTPS listeners and advertise it
+  # with Alt-Svc. Needs UDP 443 open on the host firewall and the cloud firewall.
+  http3: {}
   connection:
     # Cap concurrent downstream connections for the whole proxy.
     connectionLimit:
