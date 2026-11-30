@@ -38,14 +38,7 @@ operator:
     limits:
       memory: 200Mi
 
+# Standalone cilium-envoy is not used: no CiliumNetworkPolicy or CiliumEnvoyConfig
+# in this repo, and Gateway API is served by Envoy Gateway.
 envoy:
-  resources:
-    requests:
-      cpu: 50m
-      memory: 200Mi
-    limits:
-      memory: 200Mi
-  securityContext:
-    # Not privileged. The chart's default capabilities (NET_ADMIN, SYS_ADMIN)
-    # apply, so they are not set here.
-    privileged: false
+  enabled: false
