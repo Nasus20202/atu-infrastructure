@@ -6,11 +6,6 @@ spec:
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: http-gateway
-      namespace: kube-system
-      sectionName: argocd-https
-    - group: gateway.networking.k8s.io
-      kind: Gateway
       name: public-gateway
       namespace: envoy-gateway-system
       sectionName: argocd-https
@@ -32,11 +27,6 @@ metadata:
   name: argocd-redirect
 spec:
   parentRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: http-gateway
-      namespace: kube-system
-      sectionName: argocd-http
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: public-gateway

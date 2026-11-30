@@ -4,9 +4,6 @@ metadata:
   name: velero-ui-route
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: velero-ui-https
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: velero-ui-https
@@ -25,9 +22,6 @@ metadata:
   name: velero-ui-redirect
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: velero-ui-http
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: velero-ui-http

@@ -41,19 +41,6 @@ data:
   # is scheduled.
   operator-prometheus-serve-addr: ":9963"
   enable-metrics: "true"
-  enable-envoy-config: "true"
-  envoy-config-retry-interval: "15s"
-  enable-gateway-api: "true"
-  enable-gateway-api-secrets-sync: "true"
-  enable-gateway-api-proxy-protocol: "false"
-  enable-gateway-api-app-protocol: "true"
-  enable-gateway-api-alpn: "true"
-  gateway-api-xff-num-trusted-hops: "0"
-  gateway-api-use-remote-address: "true"
-  gateway-api-service-externaltrafficpolicy: "Cluster"
-  gateway-api-secrets-namespace: "cilium-secrets"
-  gateway-api-hostnetwork-enabled: "true"
-  gateway-api-hostnetwork-nodelabelselector: ""
   enable-policy-secrets-sync: "true"
   policy-secrets-only-from-secrets-namespace: "true"
   policy-secrets-namespace: "cilium-secrets"
@@ -103,7 +90,7 @@ data:
 # on TCPRoute/UDPRoute take effect (Maglev honors the LB algorithm annotation only
 # when enabled). Paired with `bpf-lb-sock-hostns-only`, which is forced "true"
 # for the same reason.
-  bpf-lb-algorithm-annotation: "true"
+  bpf-lb-algorithm-annotation: "false"
   bpf-lb-mode-annotation: "false"
 
   bpf-distributed-lru: "false"
@@ -175,11 +162,6 @@ data:
   kube-proxy-replacement-healthz-bind-address: ""
   enable-no-service-endpoints-routable: "true"
   bpf-lb-sock: "false"
-# When Gateway API is enabled this is forced to "true" so per-backend weights
-# on TCPRoute/UDPRoute take effect (socket LB stays in the host namespace,
-# letting the Maglev LB mode apply). Paired with `bpf-lb-mode-annotation`,
-# which is forced "true" for the same reason.
-  bpf-lb-sock-hostns-only: "true"
   enable-health-check-nodeport: "true"
   enable-dynamic-source-lookup-nodeport: "false"
   enable-health-check-loadbalancer-ip: "false"
