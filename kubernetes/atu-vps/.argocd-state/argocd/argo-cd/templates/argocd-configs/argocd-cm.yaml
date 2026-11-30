@@ -140,7 +140,7 @@ data:
       - UpdateRequest
   statusbadge.enabled: "false"
   timeout.hard.reconciliation: 0s
-  timeout.reconciliation: 120s
+  timeout.reconciliation: 300s
   timeout.reconciliation.jitter: 60s
   url: https://argocd.mgmt.atu.nieruchomosci.pl
 

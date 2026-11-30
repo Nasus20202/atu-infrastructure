@@ -24,8 +24,8 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 1d5b7cd7df1f51e69ec27206aa1065c3781eba86447f88943f77afd0c7e7b021
-        checksum/cm: 9fdbbbe8ee1aa185181eef87486818693183eb0419692b0d69855f11cac77ec2
+        checksum/cmd-params: 15f0f1708eb3f0c517c349acae41b3ebe04967847ad382605b58aaf95999f719
+        checksum/cm: 07d9facd08c6ed2627ec2b3aaefb479f0a1f3f30a752266781db4474c92d3f91
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
@@ -378,6 +378,8 @@ spec:
                 optional: true
           - name: KUBECACHEDIR
             value: /tmp/kubecache
+          - name: ARGOCD_CLUSTER_CACHE_LIST_SEMAPHORE
+            value: "5"
         ports:
         - name: metrics
           containerPort: 8082

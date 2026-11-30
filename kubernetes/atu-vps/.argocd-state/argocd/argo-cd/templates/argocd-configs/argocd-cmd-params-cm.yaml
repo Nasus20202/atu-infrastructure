@@ -19,8 +19,11 @@ data:
   applicationsetcontroller.log.level: info
   commitserver.log.format: text
   commitserver.log.level: info
+  controller.kubectl.parallelism.limit: "2"
   controller.log.format: text
   controller.log.level: info
+  controller.operation.processors: "1"
+  controller.status.processors: "2"
   dexserver.log.format: text
   dexserver.log.level: info
   notificationscontroller.log.format: text
