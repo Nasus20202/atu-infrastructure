@@ -24,9 +24,11 @@ spec:
   destination:
     name: in-cluster
     namespace: kube-system
-  # Manual sync only. These CRDs are large (envoyproxies alone is ~680KB);
-  # applying them together with an auto-sync retry loop crashed k0s on
-  # 2026-11-29. Sync by hand and watch the control plane.
+  # prune: false so a removed CRD (and the resources stored in it) is never
+  # deleted automatically.
   syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
     syncOptions:
       - ServerSideApply=true
