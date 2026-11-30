@@ -8,8 +8,8 @@ metadata:
 spec:
   project: infra
   source:
-    # Envoy Gateway CRDs only. Gateway API CRDs stay managed by the
-    # gateway-api-crd app.
+    # Envoy Gateway CRDs plus the Gateway API CRDs bundled with this
+    # release, so both always match what Envoy Gateway is tested against.
     repoURL: docker.io/envoyproxy
     chart: gateway-crds-helm
     targetRevision: "1.10.0"
@@ -18,7 +18,8 @@ spec:
       valuesObject:
         crds:
           gatewayAPI:
-            enabled: false
+            enabled: true
+            channel: experimental
           envoyGateway:
             enabled: true
   destination:
