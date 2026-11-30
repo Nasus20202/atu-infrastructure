@@ -46,13 +46,6 @@ envoy:
     limits:
       memory: 200Mi
   securityContext:
-    # Run with the listed capabilities only, not full privileges.
+    # Not privileged. The chart's default capabilities (NET_ADMIN, SYS_ADMIN)
+    # apply, so they are not set here.
     privileged: false
-    capabilities:
-      keepCapNetBindService: true
-      # Same names as the chart defaults (no CAP_ prefix). SYS_ADMIN covers BPF
-      # on kernel 5.8+, so no separate BPF entry is needed.
-      envoy:
-        - NET_ADMIN
-        - SYS_ADMIN
-        - NET_BIND_SERVICE
