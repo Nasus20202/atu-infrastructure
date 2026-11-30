@@ -12,10 +12,19 @@ spec:
   rateLimit:
     local:
       rules:
+        # A sourceCIDR only matches its own address family, so every limit has
+        # an IPv4 and an IPv6 rule.
         - clientSelectors:
             - sourceCIDR:
                 type: Distinct
                 value: 0.0.0.0/0
+          limit:
+            requests: 600
+            unit: Minute
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: ::/0
           limit:
             requests: 600
             unit: Minute
@@ -24,6 +33,18 @@ spec:
             - sourceCIDR:
                 type: Distinct
                 value: 0.0.0.0/0
+              methods:
+                - value: POST
+              path:
+                type: PathPrefix
+                value: /api/auth/
+          limit:
+            requests: 20
+            unit: Minute
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: ::/0
               methods:
                 - value: POST
               path:
