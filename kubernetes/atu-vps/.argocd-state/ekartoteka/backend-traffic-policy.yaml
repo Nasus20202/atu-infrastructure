@@ -1,5 +1,6 @@
-# Replaces the gateway-wide BackendTrafficPolicy for this route, so the
-# default limit is repeated here.
+# Merged into the gateway-wide BackendTrafficPolicy (envoy-gateway/manifests/
+# backend-traffic-policy.yaml), which supplies the 600/min limit and the retry.
+# Only the route-specific rules live here.
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
@@ -9,26 +10,13 @@ spec:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
       name: ekartoteka-route
+  mergeType: StrategicMerge
   rateLimit:
     local:
       rules:
-        # A sourceCIDR only matches its own address family, so every limit has
-        # an IPv4 and an IPv6 rule.
-        - clientSelectors:
-            - sourceCIDR:
-                type: Distinct
-                value: 0.0.0.0/0
-          limit:
-            requests: 600
-            unit: Minute
-        - clientSelectors:
-            - sourceCIDR:
-                type: Distinct
-                value: ::/0
-          limit:
-            requests: 600
-            unit: Minute
         # Login attempts (NextAuth callbacks): slow down password guessing.
+        # A sourceCIDR only matches its own address family, so IPv4 and IPv6
+        # each need a rule.
         - clientSelectors:
             - sourceCIDR:
                 type: Distinct
