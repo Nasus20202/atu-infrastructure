@@ -1,6 +1,7 @@
-# Default policy for every route on the gateway. A BackendTrafficPolicy that
-# targets a route replaces this one for that route (no merging), so route
-# policies must repeat this limit. Request timeouts are set on the HTTPRoutes.
+# Default policy for every route on the gateway. Route policies set
+# mergeType: StrategicMerge, so they add to this one instead of replacing it:
+# their rate-limit rules are appended to these, other fields override per field.
+# Request timeouts are set on the HTTPRoutes.
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
@@ -11,6 +12,16 @@ spec:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: public-gateway
+  # Retry once on another pod only when the request never reached the app
+  # (e.g. a pod shutting down during a rolling update), so even POSTs are safe.
+  # No 5xx/reset triggers: those could run a request twice.
+  retry:
+    numRetries: 1
+    retryOn:
+      triggers:
+        - connect-failure
+        - refused-stream
+        - reset-before-request
   rateLimit:
     local:
       rules:
