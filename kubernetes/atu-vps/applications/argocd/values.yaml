@@ -10,6 +10,11 @@ server:
       memory: 150Mi
 
 controller:
+  env:
+    # Parallel LIST calls while (re)building the cluster cache (default 50).
+    # The cache rebuild after a restart was the largest apiserver memory spike.
+    - name: ARGOCD_CLUSTER_CACHE_LIST_SEMAPHORE
+      value: "5"
   resources:
     requests:
       cpu: 100m
@@ -60,8 +65,20 @@ configs:
     # Render one manifest at a time. Parallel helm renders of large charts
     # got the repo-server OOM-killed and starved the control plane.
     reposerver.parallelism.limit: 1
+    # Single small node: throttle the application controller so a multi-app
+    # sync can't flood the apiserver (k0s crashed on 2026-11-30 00:35 UTC
+    # while 6 apps synced at once).
+    # One sync operation at a time, few parallel status refreshes.
+    controller.operation.processors: 1
+    controller.status.processors: 2
+    # Parallel kubectl apply/delete calls per sync (default 20).
+    controller.kubectl.parallelism.limit: 2
   cm:
     accounts.nasus: login
+    # Reconcile every 5 minutes (chart default 120s), spread out with jitter,
+    # so periodic refreshes of all apps don't land at the same moment.
+    timeout.reconciliation: 300s
+    timeout.reconciliation.jitter: 60s
     # Gateway is Healthy once it reports the Programmed condition.
     # Programmed=False is ignored as well, because it's usually caused by the
     # "Address not ready yet" condition (no load balancer address available).
