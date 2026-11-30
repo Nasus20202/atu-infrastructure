@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: gateway-api-crd
   namespace: argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: infra
   source:
