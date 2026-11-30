@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: envoy-gateway-crds
+  namespace: argocd
+  # No resources finalizer: deleting this app must never delete the CRDs
+  # (and every Envoy Gateway resource stored in them).
+spec:
+  project: infra
+  source:
+    # Envoy Gateway CRDs only. Gateway API CRDs stay managed by the
+    # gateway-api-crd app.
+    repoURL: docker.io/envoyproxy
+    chart: gateway-crds-helm
+    targetRevision: "1.10.0"
+    helm:
+      releaseName: envoy-gateway-crds
+      valuesObject:
+        crds:
+          gatewayAPI:
+            enabled: false
+          envoyGateway:
+            enabled: true
+  destination:
+    name: in-cluster
+    namespace: kube-system
+  # Manual sync only. These CRDs are large (envoyproxies alone is ~680KB);
+  # applying them together with an auto-sync retry loop crashed k0s on
+  # 2026-11-29. Sync by hand and watch the control plane.
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
