@@ -9,6 +9,11 @@ spec:
       name: http-gateway
       namespace: kube-system
       sectionName: argocd-https
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public-gateway
+      namespace: envoy-gateway-system
+      sectionName: argocd-https
   rules:
     - backendRefs:
         - group: ""
@@ -31,6 +36,11 @@ spec:
       kind: Gateway
       name: http-gateway
       namespace: kube-system
+      sectionName: argocd-http
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public-gateway
+      namespace: envoy-gateway-system
       sectionName: argocd-http
   rules:
     - filters:
