@@ -3,6 +3,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   labels:
@@ -1436,6 +1437,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: gatewayclasses.gateway.networking.k8s.io
@@ -1949,6 +1951,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: gateways.gateway.networking.k8s.io
@@ -6161,6 +6164,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: grpcroutes.gateway.networking.k8s.io
@@ -8506,6 +8510,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: httproutes.gateway.networking.k8s.io
@@ -17200,6 +17205,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: listenersets.gateway.networking.k8s.io
@@ -18346,6 +18352,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: referencegrants.gateway.networking.k8s.io
@@ -18698,6 +18705,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: tcproutes.gateway.networking.k8s.io
@@ -20169,6 +20177,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: tlsroutes.gateway.networking.k8s.io
@@ -22596,6 +22605,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: udproutes.gateway.networking.k8s.io
@@ -24067,6 +24077,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: xbackends.gateway.networking.x-k8s.io
@@ -24932,6 +24943,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   labels:
@@ -25568,6 +25580,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   name: xmeshes.gateway.networking.x-k8s.io
@@ -25811,6 +25824,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: experimental
   labels:
@@ -26639,6 +26653,7 @@ apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
   annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: standard
   name: safe-upgrades.gateway.networking.k8s.io
@@ -26682,6 +26697,7 @@ apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
   annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
     gateway.networking.k8s.io/bundle-version: v1.7.0
     gateway.networking.k8s.io/channel: standard
   name: safe-upgrades.gateway.networking.k8s.io
