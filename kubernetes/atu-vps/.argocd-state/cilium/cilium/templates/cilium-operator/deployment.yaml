@@ -32,7 +32,7 @@ spec:
     metadata:
       annotations:
         # ensure pods roll when configmap updates
-        cilium.io/cilium-configmap-checksum: "3864638959b02ba1571be5f6ca15dd9047871bfd0e948cbb0d20c8d33d46642f"
+        cilium.io/cilium-configmap-checksum: "1bd42e06c30d2ace013222b78d4b4ef2dcc6317c454df8b6a210e787c20186ac"
         prometheus.io/port: "9963"
         prometheus.io/scrape: "true"
       labels:

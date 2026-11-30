@@ -35,6 +35,9 @@ data:
   # default, always and never.
   # https://docs.cilium.io/en/latest/security/policy/intro/#policy-enforcement-modes
   enable-policy: "default"
+  # Port to expose Envoy metrics (e.g. "9964"). Envoy metrics listener will be disabled if this
+  # field is not set.
+  proxy-prometheus-port: "9964"
   # If you want metrics enabled in cilium-operator, set the port for
   # which the Cilium Operator will have their metrics exposed.
   # NOTE that this will open the port on the nodes where Cilium operator pod
@@ -253,11 +256,11 @@ data:
   http-stream-idle-timeout: "300"
   envoy-node-locality-enabled: "false"
 
-  external-envoy-proxy: "true"
+  external-envoy-proxy: "false"
   envoy-base-id: "0"
   envoy-access-log-enabled: "true"
   envoy-access-log-buffer-size: "4096"
-  envoy-keep-cap-netbindservice: "true"
+  envoy-keep-cap-netbindservice: "false"
   max-connected-clusters: "255"
   clustermesh-cache-ttl: "0s"
   clustermesh-enable-endpoint-sync: "false"
