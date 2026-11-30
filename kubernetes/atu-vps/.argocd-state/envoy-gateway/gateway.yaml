@@ -1,0 +1,161 @@
+# Envoy Gateway ingress. Same listeners as the Cilium http-gateway, but on
+# test ports 8080/8443 until the swap PR moves them to 80/443.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: public-gateway
+  # The TLS Secrets stay in kube-system, where cert-manager manages them for
+  # http-gateway, until the swap adds the cert-manager annotation here.
+  # Read access is granted by referencegrant.yaml.
+  namespace: envoy-gateway-system
+spec:
+  gatewayClassName: envoy-gateway
+  listeners:
+    # atu-website
+    - name: atu-website-http
+      port: 8080
+      protocol: HTTP
+      hostname: "atu.nieruchomosci.pl"
+      allowedRoutes: &allowedRoutesAllNamespaces
+        namespaces:
+          from: All
+    - name: atu-website-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls
+            namespace: kube-system
+    - name: atu-website-http-www
+      port: 8080
+      protocol: HTTP
+      hostname: "www.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: atu-website-https-www
+      port: 8443
+      protocol: HTTPS
+      hostname: "www.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls-www
+            namespace: kube-system
+    - name: atu-website-http-alt
+      port: 8080
+      protocol: HTTP
+      hostname: "zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: atu-website-https-alt
+      port: 8443
+      protocol: HTTPS
+      hostname: "zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls-alt
+            namespace: kube-system
+    - name: atu-website-http-alt-www
+      port: 8080
+      protocol: HTTP
+      hostname: "www.zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: atu-website-https-alt-www
+      port: 8443
+      protocol: HTTPS
+      hostname: "www.zwm24.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: atu-website-tls-www-alt
+            namespace: kube-system
+
+    # argocd
+    - name: argocd-http
+      port: 8080
+      protocol: HTTP
+      hostname: "argocd.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: argocd-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "argocd.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: argocd-tls
+            namespace: kube-system
+
+    # rybbit
+    - name: rybbit-http
+      port: 8080
+      protocol: HTTP
+      hostname: "rybbit.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: rybbit-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "rybbit.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: rybbit-tls
+            namespace: kube-system
+
+    # velero-ui
+    - name: velero-ui-http
+      port: 8080
+      protocol: HTTP
+      hostname: "velero.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: velero-ui-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "velero.mgmt.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: velero-ui-tls
+            namespace: kube-system
+
+    # ekartoteka
+    - name: ekartoteka-http
+      port: 8080
+      protocol: HTTP
+      hostname: "ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: ekartoteka-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: ekartoteka-tls
+            namespace: kube-system
+
+    # ekartoteka-staging
+    - name: ekartoteka-staging-http
+      port: 8080
+      protocol: HTTP
+      hostname: "staging.ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+    - name: ekartoteka-staging-https
+      port: 8443
+      protocol: HTTPS
+      hostname: "staging.ekartoteka.atu.nieruchomosci.pl"
+      allowedRoutes: *allowedRoutesAllNamespaces
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: ekartoteka-staging-tls
+            namespace: kube-system
