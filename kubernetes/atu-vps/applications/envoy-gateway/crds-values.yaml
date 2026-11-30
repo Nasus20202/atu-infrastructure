@@ -1,0 +1,8 @@
+# gateway-crds-helm. The chart renders nothing by default, so turn on the
+# Gateway API (chart default channel, the version bundled with this Envoy
+# Gateway release) and Envoy Gateway CRDs.
+crds:
+  gatewayAPI:
+    enabled: true
+  envoyGateway:
+    enabled: true

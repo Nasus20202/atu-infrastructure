@@ -1,5 +1,5 @@
-# Gateway API and Envoy Gateway CRDs come from the other sources of the
-# envoy-gateway app (gateway-api-crds kustomize and gateway-crds-helm).
+# gateway-helm (controller). CRDs come from gateway-crds-helm, configured in
+# crds-values.yaml.
 crds:
   enabled: false
 
