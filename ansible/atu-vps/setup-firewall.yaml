@@ -25,6 +25,13 @@
         port: 443
         proto: tcp
 
+    # HTTP/3 (QUIC) runs on UDP 443 next to the TCP HTTPS listener.
+    - name: Allow HTTP/3 (QUIC) connections
+      community.general.ufw:
+        rule: allow
+        port: 443
+        proto: udp
+
     - name: Allow Kubernetes API connections
       community.general.ufw:
         rule: allow
