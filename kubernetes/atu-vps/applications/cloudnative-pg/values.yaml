@@ -1,9 +1,9 @@
 resources:
   requests:
     cpu: 10m
-    memory: 40Mi
+    memory: 128Mi
   limits:
-    memory: 80Mi
+    memory: 256Mi
 
 additionalEnv:
   - name: INHERITED_ANNOTATIONS
