@@ -46,7 +46,8 @@ envoy:
     limits:
       memory: 200Mi
   securityContext:
-    privileged: true
+    # Run with the listed capabilities only, not full privileges.
+    privileged: false
     capabilities:
       keepCapNetBindService: true
       envoy:
