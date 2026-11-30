@@ -49,16 +49,18 @@ spec:
       # Emit only the stats below (Envoy stats matcher inclusion list). The
       # proxy otherwise exports ~2.8k series (mostly histograms), far above
       # the Grafana Cloud free-tier headroom. This keeps it under ~100.
+      # Regexes use [.] instead of \. : Envoy Gateway escapes backslashes
+      # when it renders the bootstrap, so \. would never match.
       matches:
         # Requests and connections per listener (http.<listener>.*).
         - type: RegularExpression
-          value: '^http\..*\.downstream_(rq_[1-5]xx|rq_total|cx_active)$'
+          value: '^http[.].*[.]downstream_(rq_[1-5]xx|rq_total|cx_active)$'
         # Requests, timeouts, connections and health per backend
         # (cluster.<route>.*).
         - type: RegularExpression
-          value: '^cluster\..*\.(upstream_rq_[1-5]xx|upstream_rq_timeout|upstream_cx_active|membership_healthy)$'
+          value: '^cluster[.].*[.](upstream_rq_[1-5]xx|upstream_rq_timeout|upstream_cx_active|membership_healthy)$'
         # Local (per-IP) rate limiting: enabled, ok, rate_limited.
         - type: RegularExpression
-          value: '.*local_rate_limit\..*'
+          value: '.*local_rate_limit[.].*'
         - type: RegularExpression
-          value: '^server\.(live|memory_allocated|total_connections)$'
+          value: '^server[.](live|memory_allocated|total_connections)$'
