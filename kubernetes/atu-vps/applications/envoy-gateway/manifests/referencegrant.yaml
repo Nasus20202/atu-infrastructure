@@ -1,0 +1,16 @@
+# Lets public-gateway (envoy-gateway-system) use the TLS Secrets that
+# cert-manager manages in kube-system for http-gateway. Remove once the
+# swap issues certificates directly into envoy-gateway-system.
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: envoy-gateway-tls-secrets
+  namespace: kube-system
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: envoy-gateway-system
+  to:
+    - group: ""
+      kind: Secret
