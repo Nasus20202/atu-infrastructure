@@ -41,3 +41,31 @@ spec:
           limit:
             requests: 20
             unit: Minute
+        # Account forms (Server Actions POST to the page itself): register,
+        # forgot/reset password, verify email. Turnstile guards most of these in
+        # the app; this caps bursts before they reach Node.js. Envoy matches the
+        # regex against the whole path, query string included.
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: 0.0.0.0/0
+              methods:
+                - value: POST
+              path:
+                type: RegularExpression
+                value: /(register|forgot-password|reset-password|verify-email)([/?].*)?
+          limit:
+            requests: 10
+            unit: Minute
+        - clientSelectors:
+            - sourceCIDR:
+                type: Distinct
+                value: ::/0
+              methods:
+                - value: POST
+              path:
+                type: RegularExpression
+                value: /(register|forgot-password|reset-password|verify-email)([/?].*)?
+          limit:
+            requests: 10
+            unit: Minute
