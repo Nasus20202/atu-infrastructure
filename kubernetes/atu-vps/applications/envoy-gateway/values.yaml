@@ -1,5 +1,5 @@
-# Gateway API and Envoy Gateway CRDs are installed separately
-# (gateway-api-crd app and the gateway-crds-helm source).
+# Gateway API and Envoy Gateway CRDs come from the other sources of the
+# envoy-gateway app (gateway-api-crds kustomize and gateway-crds-helm).
 crds:
   enabled: false
 
