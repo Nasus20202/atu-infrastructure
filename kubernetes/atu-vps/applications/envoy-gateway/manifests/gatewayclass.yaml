@@ -21,6 +21,15 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 1
+        pod:
+          # Scraped by the Grafana k8s-monitoring annotation autodiscovery.
+          # usedonly skips stats that were never updated, which keeps the
+          # series count low on the Grafana Cloud free tier.
+          annotations:
+            k8s.grafana.com/scrape: "true"
+            k8s.grafana.com/metrics.portName: metrics
+            k8s.grafana.com/metrics.path: /stats/prometheus
+            k8s.grafana.com/metrics.param_usedonly: "true"
         container:
           resources:
             requests:

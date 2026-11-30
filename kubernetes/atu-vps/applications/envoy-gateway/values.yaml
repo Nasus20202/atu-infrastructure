@@ -4,6 +4,12 @@ crds:
   enabled: false
 
 deployment:
+  pod:
+    # Controller metrics, scraped by the Grafana k8s-monitoring annotation
+    # autodiscovery.
+    annotations:
+      k8s.grafana.com/scrape: "true"
+      k8s.grafana.com/metrics.portName: metrics
   envoyGateway:
     resources:
       requests:
