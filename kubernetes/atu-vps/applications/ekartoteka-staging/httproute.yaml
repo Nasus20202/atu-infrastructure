@@ -16,12 +16,27 @@ spec:
         - path:
             type: PathPrefix
             value: /api/admin/import
+      filters:
+        # HSTS: browsers use HTTPS only for this host for a day. Short and
+        # without includeSubDomains or preload until HTTPS is confirmed everywhere.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
       timeouts:
         request: 360s
       backendRefs:
         - name: ekartoteka
           port: 3000
-    - backendRefs:
+    - filters:
+        # HSTS, as on the rule above.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
+      backendRefs:
         - name: ekartoteka
           port: 3000
 ---

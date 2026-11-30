@@ -10,7 +10,15 @@ spec:
       namespace: envoy-gateway-system
       sectionName: argocd-https
   rules:
-    - backendRefs:
+    - filters:
+        # HSTS: browsers use HTTPS only for this host for a day. Short and
+        # without includeSubDomains or preload until HTTPS is confirmed everywhere.
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: max-age=86400
+      backendRefs:
         - group: ""
           kind: Service
           name: argocd-server
