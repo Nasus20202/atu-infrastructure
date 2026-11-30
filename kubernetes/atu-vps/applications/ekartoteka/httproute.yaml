@@ -4,9 +4,6 @@ metadata:
   name: ekartoteka-route
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: ekartoteka-https
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: ekartoteka-https
@@ -34,9 +31,6 @@ metadata:
   name: ekartoteka-redirect
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: ekartoteka-http
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: ekartoteka-http

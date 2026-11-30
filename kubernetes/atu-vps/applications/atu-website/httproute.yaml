@@ -4,9 +4,6 @@ metadata:
   name: atu-website-route
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-https
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: atu-website-https
@@ -21,15 +18,6 @@ metadata:
   name: atu-website-redirect-domain
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-www
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-alt
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-https-alt-www
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: atu-website-https-www
@@ -51,18 +39,6 @@ metadata:
   name: atu-website-redirect-https
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-http
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-www
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-alt
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: atu-website-http-alt-www
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: atu-website-http

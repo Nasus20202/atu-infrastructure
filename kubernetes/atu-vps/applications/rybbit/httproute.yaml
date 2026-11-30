@@ -4,9 +4,6 @@ metadata:
   name: rybbit-route
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: rybbit-https
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: rybbit-https
@@ -32,9 +29,6 @@ metadata:
   name: rybbit-redirect
 spec:
   parentRefs:
-    - name: http-gateway
-      namespace: kube-system
-      sectionName: rybbit-http
     - name: public-gateway
       namespace: envoy-gateway-system
       sectionName: rybbit-http
