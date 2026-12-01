@@ -30,3 +30,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: ekartoteka-backup
+        # PG19 started a new timeline lineage (major upgrade 2026-11-28). The
+        # default "ekartoteka-postgres" folder still holds PG18 WAL/history
+        # files that replicas would wrongly restore, so archive PG19 apart.
+        serverName: ekartoteka-postgres-pg19
