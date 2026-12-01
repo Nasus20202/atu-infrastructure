@@ -1,0 +1,27 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: ekartoteka-backup
+  annotations:
+    # The CRD is installed by the plugin-barman-cloud application.
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  retentionPolicy: 7d
+  configuration:
+    destinationPath: "s3://atu-vps-cloudnative-pg-backup/ekartoteka"
+    s3Credentials:
+      accessKeyId:
+        name: ekartoteka-aws-backup-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: ekartoteka-aws-backup-credentials
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
