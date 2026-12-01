@@ -59,6 +59,15 @@ spec:
           - name: prune-unused-images
             values:
               imageMaximumGCAge: 24h
+              # Single controller+worker node: keep CPU and memory for the
+              # k0s control plane (apiserver, etcd, konnectivity) and the OS,
+              # so pods can't starve the API server.
+              kubeReserved:
+                cpu: 750m
+                memory: 1Gi
+              systemReserved:
+                cpu: 250m
+                memory: 256Mi
   options:
     wait:
       enabled: true
