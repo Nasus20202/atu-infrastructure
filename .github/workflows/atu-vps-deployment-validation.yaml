@@ -23,7 +23,7 @@ jobs:
   validate-manifests:
     name: Validate manifests
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       # The app token pushes the state commit to the protected branch (the app is
       # on the ruleset bypass list) and posts the PR comment. It is not available
