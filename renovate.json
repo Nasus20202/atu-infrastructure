@@ -62,6 +62,16 @@
       ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "k0sproject/k0sctl"
+    },
+    {
+      "description": "Update ansible-core pinned in the Ansible workflow",
+      "customType": "regex",
+      "managerFilePatterns": ["/atu-vps-ansible\\.yaml$/"],
+      "matchStrings": [
+        "ANSIBLE_CORE_VERSION:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "pypi",
+      "depNameTemplate": "ansible-core"
     }
   ]
 }
