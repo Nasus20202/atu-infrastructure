@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: atu-website
-          image: ghcr.io/nasus20202/atu-website:2.1337.0@sha256:b4ee9dd7d887420d6160c75f4bcbac269fd9e9e0f575ab9413288a8b4b157cc5
+          image: ghcr.io/nasus20202/atu-website:2.1342.0@sha256:4e77318235cac053e40f97ef51a05d606aa886a761622abe3256ab4924e575bb
           ports:
             - name: http
               containerPort: 8080
