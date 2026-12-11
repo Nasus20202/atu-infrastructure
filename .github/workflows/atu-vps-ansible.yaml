@@ -38,7 +38,7 @@ permissions:
   contents: read
 
 env:
-  ANSIBLE_CORE_VERSION: "2.22.0"
+  ANSIBLE_CORE_VERSION: "2.22.1"
   # Idempotent playbooks applied on every change. update.yaml and reboot.yaml are
   # disruptive and only run via workflow_dispatch.
   DEFAULT_PLAYBOOKS: setup-firewall.yaml configure-inotify.yaml configure-journalctl.yaml configure-memory.yaml
