@@ -1,0 +1,98 @@
+- name: Protect the k0s control plane from memory pressure
+  hosts: all
+  become: true
+
+  # Single controller+worker node: kubeReserved only caps the kubepods cgroup,
+  # it does not protect the k0s control plane (apiserver, etcd, kubelet,
+  # containerd in k0scontroller.service) from page-cache reclaim. Under pod
+  # memory pressure etcd's mmapped DB and the control plane binaries get
+  # evicted, etcd stalls, k0s loses its leader lease and exits.
+  #
+  # - memory.low on system.slice + k0scontroller.service makes the kernel
+  #   reclaim from kubepods first (and OOM-kill pods, not the apiserver).
+  # - Swap lets idle control-plane anon memory go to disk instead of thrashing
+  #   file pages. Pods do not swap (kubelet memorySwap defaults to NoSwap) and
+  #   kubelet runs with failSwapOn: false, so this is safe for kubelet.
+  #
+  # Applied with daemon-reload only: k0s is NOT restarted.
+
+  vars:
+    swap_file: /swapfile
+    swap_size_mb: 4096
+    k0s_memory_low: 3G
+    system_slice_memory_low: 3584M
+
+  tasks:
+    - name: Check whether swap file exists
+      ansible.builtin.stat:
+        path: "{{ swap_file }}"
+      register: swap_stat
+
+    - name: Allocate swap file
+      ansible.builtin.command: "fallocate -l {{ swap_size_mb }}M {{ swap_file }}"
+      when: not swap_stat.stat.exists
+
+    - name: Set swap file permissions
+      ansible.builtin.file:
+        path: "{{ swap_file }}"
+        mode: "0600"
+        owner: root
+        group: root
+      when: swap_stat.stat.exists or not ansible_check_mode
+
+    - name: Format swap file
+      ansible.builtin.command: "mkswap {{ swap_file }}"
+      when: not swap_stat.stat.exists
+
+    - name: Persist swap in fstab
+      ansible.posix.mount:
+        src: "{{ swap_file }}"
+        path: none
+        fstype: swap
+        opts: sw
+        state: present
+
+    - name: Enable swap
+      ansible.builtin.command: "swapon {{ swap_file }}"
+      register: swapon
+      changed_when: swapon.rc == 0
+      failed_when: swapon.rc != 0 and 'busy' not in swapon.stderr
+
+    - name: Set swappiness (default 60, pinned explicitly)
+      ansible.posix.sysctl:
+        name: vm.swappiness
+        value: "60"
+        sysctl_file: /etc/sysctl.d/99-memory.conf
+        sysctl_set: true
+
+    - name: Create drop-in directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/systemd/system/system.slice.d
+        - /etc/systemd/system/k0scontroller.service.d
+
+    - name: Protect system.slice memory
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/system.slice.d/50-memory-low.conf
+        mode: "0644"
+        content: |
+          [Slice]
+          MemoryLow={{ system_slice_memory_low }}
+      notify: Reload systemd
+
+    - name: Protect k0scontroller memory
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/k0scontroller.service.d/50-memory-low.conf
+        mode: "0644"
+        content: |
+          [Service]
+          MemoryLow={{ k0s_memory_low }}
+      notify: Reload systemd
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
