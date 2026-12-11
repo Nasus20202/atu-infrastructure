@@ -1,0 +1,137 @@
+name: atu-vps - Ansible
+run-name: |
+  atu-vps - Ansible ${{ github.event_name == 'pull_request' && 'dry run' || 'apply' }} `${{ github.event.pull_request.title || github.event.head_commit.message || inputs.playbooks || github.ref_name }}`
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ansible/atu-vps/**
+      - .github/workflows/atu-vps-ansible.yaml
+  push:
+    branches:
+      - main
+    paths:
+      - ansible/atu-vps/**
+      - .github/workflows/atu-vps-ansible.yaml
+  workflow_dispatch:
+    inputs:
+      playbooks:
+        description: Playbooks to run (space separated). update.yaml and reboot.yaml only run from here.
+        type: string
+        default: setup-firewall.yaml configure-inotify.yaml configure-journalctl.yaml configure-memory.yaml
+      check:
+        description: Dry run (--check --diff) only
+        type: boolean
+        default: true
+
+# This repo is public: --diff output in the dry run is world-readable.
+# Any task that handles a secret must set `no_log: true` and `diff: false`.
+
+# Never change the node from two workflows at once.
+concurrency:
+  group: atu-vps-node
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  ANSIBLE_CORE_VERSION: "2.22.0"
+  # Idempotent playbooks applied on every change. update.yaml and reboot.yaml are
+  # disruptive and only run via workflow_dispatch.
+  DEFAULT_PLAYBOOKS: setup-firewall.yaml configure-inotify.yaml configure-journalctl.yaml configure-memory.yaml
+
+jobs:
+  # Apply on the throwaway runner VM first (real Ubuntu with systemd, ufw, swap,
+  # sysctl), then re-run and require changed=0. Catches broken or non-idempotent
+  # tasks before anything touches the VPS.
+  test:
+    name: Test on runner
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        # Explicit bash enables pipefail, so a failing run before tee fails the step.
+        shell: bash
+        working-directory: ansible/atu-vps
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ansible
+        run: |
+          pipx install "ansible-core==${ANSIBLE_CORE_VERSION}"
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Apply and check idempotency
+        env:
+          PLAYBOOKS: ${{ inputs.playbooks || env.DEFAULT_PLAYBOOKS }}
+          ANSIBLE_FORCE_COLOR: "1"
+        run: |
+          # update.yaml (slow apt upgrade) and reboot.yaml (would kill the job)
+          # are not tested here.
+          read -ra all <<< "$PLAYBOOKS"
+          playbooks=()
+          for p in "${all[@]}"; do
+            case "$p" in update.yaml|reboot.yaml) echo "skipping $p" ;; *) playbooks+=("$p") ;; esac
+          done
+          if [ ${#playbooks[@]} -eq 0 ]; then echo "nothing to test"; exit 0; fi
+          args=(-i localhost, -c local)
+
+          echo "::group::First run"
+          ansible-playbook "${args[@]}" "${playbooks[@]}"
+          echo "::endgroup::"
+
+          echo "::group::Second run (must not change anything)"
+          ansible-playbook "${args[@]}" "${playbooks[@]}" | tee second-run.log
+          echo "::endgroup::"
+          if grep -E 'changed=[1-9]' second-run.log; then
+            echo "::error::Playbooks are not idempotent: second run reported changes"
+            exit 1
+          fi
+
+  ansible:
+    name: Ansible ${{ (github.event_name == 'pull_request' || inputs.check) && 'dry run' || 'apply' }}
+    needs: test
+    runs-on: ubuntu-26.04
+    # Secrets are not available to fork PRs.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    defaults:
+      run:
+        working-directory: ansible/atu-vps
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ansible
+        run: |
+          pipx install "ansible-core==${ANSIBLE_CORE_VERSION}"
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Configure SSH
+        working-directory: .
+        env:
+          SSH_KEY: ${{ secrets.ATU_VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh/keys
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/keys/atu.pem
+          chmod 600 ~/.ssh/keys/atu.pem
+          # Pinned host keys: fail instead of trusting a changed key.
+          cp ansible/atu-vps/known_hosts ~/.ssh/known_hosts
+
+      - name: Run playbooks
+        env:
+          PLAYBOOKS: ${{ inputs.playbooks || env.DEFAULT_PLAYBOOKS }}
+          CHECK: ${{ (github.event_name == 'pull_request' || inputs.check) && 'true' || 'false' }}
+          ANSIBLE_FORCE_COLOR: "1"
+        run: |
+          args=(-i inventory.ini --private-key ~/.ssh/keys/atu.pem)
+          if [ "$CHECK" = "true" ]; then args+=(--check --diff); fi
+          # shellcheck disable=SC2086
+          ansible-playbook "${args[@]}" $PLAYBOOKS
+
+      - name: Clean up SSH keys
+        if: always()
+        working-directory: .
+        run: rm -rf ~/.ssh/keys

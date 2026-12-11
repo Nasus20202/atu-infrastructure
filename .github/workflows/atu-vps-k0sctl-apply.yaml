@@ -7,6 +7,11 @@ on:
     paths:
       - kubernetes/atu-vps/install/k0sctl.yaml
 
+# Never change the node from two workflows at once.
+concurrency:
+  group: atu-vps-node
+  cancel-in-progress: false
+
 env:
   K0SCTL_VERSION: v0.35.0
 
