@@ -6,10 +6,10 @@ metadata:
   creationTimestamp: null
   name: envoy-gateway-gateway-helm-envoy-gateway-role
   labels:
-    helm.sh/chart: gateway-helm-1.10.0
+    helm.sh/chart: gateway-helm-1.10.1
     app.kubernetes.io/name: gateway-helm
     app.kubernetes.io/instance: envoy-gateway
-    app.kubernetes.io/version: "v1.10.0"
+    app.kubernetes.io/version: "v1.10.1"
     app.kubernetes.io/managed-by: Helm
 rules:
 - apiGroups:
@@ -147,10 +147,10 @@ kind: ClusterRoleBinding
 metadata:
   name: envoy-gateway-gateway-helm-envoy-gateway-rolebinding
   labels:
-    helm.sh/chart: gateway-helm-1.10.0
+    helm.sh/chart: gateway-helm-1.10.1
     app.kubernetes.io/name: gateway-helm
     app.kubernetes.io/instance: envoy-gateway
-    app.kubernetes.io/version: "v1.10.0"
+    app.kubernetes.io/version: "v1.10.1"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
