@@ -144,7 +144,7 @@ spec:
             memory: 500Mi
           requests:
             cpu: 100m
-            memory: 500Mi
+            memory: 256Mi
         ports:
         - name: health
           containerPort: 9879
