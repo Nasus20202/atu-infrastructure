@@ -41,8 +41,56 @@ env:
   DEFAULT_PLAYBOOKS: setup-firewall.yaml configure-inotify.yaml configure-journalctl.yaml configure-memory.yaml
 
 jobs:
+  # Apply on the throwaway runner VM first (real Ubuntu with systemd, ufw, swap,
+  # sysctl), then re-run and require changed=0. Catches broken or non-idempotent
+  # tasks before anything touches the VPS.
+  test:
+    name: Test on runner
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        # Explicit bash enables pipefail, so a failing run before tee fails the step.
+        shell: bash
+        working-directory: ansible/atu-vps
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ansible
+        run: |
+          pipx install "ansible-core==${ANSIBLE_CORE_VERSION}"
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Apply and check idempotency
+        env:
+          PLAYBOOKS: ${{ inputs.playbooks || env.DEFAULT_PLAYBOOKS }}
+          ANSIBLE_FORCE_COLOR: "1"
+        run: |
+          # update.yaml (slow apt upgrade) and reboot.yaml (would kill the job)
+          # are not tested here.
+          read -ra all <<< "$PLAYBOOKS"
+          playbooks=()
+          for p in "${all[@]}"; do
+            case "$p" in update.yaml|reboot.yaml) echo "skipping $p" ;; *) playbooks+=("$p") ;; esac
+          done
+          if [ ${#playbooks[@]} -eq 0 ]; then echo "nothing to test"; exit 0; fi
+          args=(-i localhost, -c local)
+
+          echo "::group::First run"
+          ansible-playbook "${args[@]}" "${playbooks[@]}"
+          echo "::endgroup::"
+
+          echo "::group::Second run (must not change anything)"
+          ansible-playbook "${args[@]}" "${playbooks[@]}" | tee second-run.log
+          echo "::endgroup::"
+          if grep -E 'changed=[1-9]' second-run.log; then
+            echo "::error::Playbooks are not idempotent: second run reported changes"
+            exit 1
+          fi
+
   ansible:
     name: Ansible ${{ (github.event_name == 'pull_request' || inputs.check) && 'dry run' || 'apply' }}
+    needs: test
     runs-on: ubuntu-26.04
     # Secrets are not available to fork PRs.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
