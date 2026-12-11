@@ -26,6 +26,9 @@ on:
         type: boolean
         default: true
 
+# This repo is public: --diff output in the dry run is world-readable.
+# Any task that handles a secret must set `no_log: true` and `diff: false`.
+
 # Never change the node from two workflows at once.
 concurrency:
   group: atu-vps-node
@@ -108,9 +111,11 @@ jobs:
 
       - name: Configure SSH
         working-directory: .
+        env:
+          SSH_KEY: ${{ secrets.ATU_VPS_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh/keys
-          echo "${{ secrets.ATU_VPS_SSH_KEY }}" > ~/.ssh/keys/atu.pem
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/keys/atu.pem
           chmod 600 ~/.ssh/keys/atu.pem
           # Pinned host keys: fail instead of trusting a changed key.
           cp ansible/atu-vps/known_hosts ~/.ssh/known_hosts
