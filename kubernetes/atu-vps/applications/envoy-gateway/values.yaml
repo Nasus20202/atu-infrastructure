@@ -8,7 +8,6 @@ deployment:
     resources:
       requests:
         cpu: 50m
-        # 7d max RSS ~55Mi.
         memory: 64Mi
       limits:
         memory: 512Mi

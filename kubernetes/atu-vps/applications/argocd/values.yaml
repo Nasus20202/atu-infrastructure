@@ -26,7 +26,7 @@ repoServer:
   resources:
     requests:
       cpu: 50m
-      # 7d max RSS ~80Mi; limit covers helm render spikes.
+      # limit covers helm render spikes
       memory: 128Mi
     limits:
       memory: 512Mi

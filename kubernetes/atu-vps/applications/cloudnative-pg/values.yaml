@@ -1,7 +1,6 @@
 resources:
   requests:
     cpu: 10m
-    # 7d max RSS ~40Mi.
     memory: 64Mi
   limits:
     memory: 256Mi
