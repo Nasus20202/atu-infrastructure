@@ -18,7 +18,7 @@ spec:
           - $values/kubernetes/atu-vps/applications/envoy-gateway/crds-values.yaml
     - repoURL: docker.io/envoyproxy
       chart: gateway-helm
-      targetRevision: "1.10.0"
+      targetRevision: "1.10.1"
       helm:
         releaseName: envoy-gateway
         valueFiles:
