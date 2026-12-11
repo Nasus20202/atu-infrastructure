@@ -36,7 +36,12 @@ spec:
     mounts:
       dockercontainers: true
       varlog: true
-    resources: {}
+    resources:
+      limits:
+        memory: 384Mi
+      requests:
+        cpu: 50m
+        memory: 128Mi
     securityContext:
       allowPrivilegeEscalation: false
       capabilities:
@@ -93,7 +98,12 @@ spec:
           fieldPath: metadata.name
     - name: GCLOUD_FM_COLLECTOR_ID
       value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
-    resources: {}
+    resources:
+      limits:
+        memory: 512Mi
+      requests:
+        cpu: 25m
+        memory: 192Mi
     securityContext:
       allowPrivilegeEscalation: false
       capabilities:
@@ -158,7 +168,12 @@ spec:
       port: 4318
       protocol: TCP
       targetPort: 4318
-    resources: {}
+    resources:
+      limits:
+        memory: 384Mi
+      requests:
+        cpu: 25m
+        memory: 128Mi
     securityContext:
       allowPrivilegeEscalation: false
       capabilities:
@@ -217,7 +232,12 @@ spec:
       - mountPath: /etc/release-info
         name: release-info
         readOnly: true
-    resources: {}
+    resources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 20m
+        memory: 96Mi
     securityContext:
       allowPrivilegeEscalation: false
       capabilities:
