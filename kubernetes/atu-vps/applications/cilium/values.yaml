@@ -23,7 +23,8 @@ ipam:
 resources:
   requests:
     cpu: 100m
-    memory: 500Mi
+    # 7d max RSS ~180Mi; limit left at 500Mi.
+    memory: 256Mi
   limits:
     memory: 500Mi
 
@@ -34,7 +35,8 @@ operator:
   resources:
     requests:
       cpu: 50m
-      memory: 200Mi
+      # 7d max RSS ~45Mi.
+      memory: 64Mi
     limits:
       memory: 200Mi
 

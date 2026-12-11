@@ -40,7 +40,8 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 500Mi
+              # 7d max RSS ~140Mi; limit leaves room for query spikes.
+              memory: 256Mi
             limits:
               memory: 750Mi
       volumes:
