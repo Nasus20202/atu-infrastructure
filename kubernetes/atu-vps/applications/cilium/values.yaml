@@ -23,7 +23,7 @@ ipam:
 resources:
   requests:
     cpu: 100m
-    memory: 500Mi
+    memory: 256Mi
   limits:
     memory: 500Mi
 
@@ -34,7 +34,7 @@ operator:
   resources:
     requests:
       cpu: 50m
-      memory: 200Mi
+      memory: 64Mi
     limits:
       memory: 200Mi
 
