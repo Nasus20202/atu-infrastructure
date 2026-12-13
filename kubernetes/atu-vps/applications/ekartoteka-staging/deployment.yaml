@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: ekartoteka
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.11.3@sha256:33ee5059414c87c5819de779b2fa8c8e9f162a1ace6a40386d1e9d85547ea8d3
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.12.0@sha256:4d2e1bf14561ce065a233152bd7ae4bcedc651f7057fea8ee69b72036ccc319b
           ports:
             - name: http
               containerPort: 3000
@@ -37,11 +37,9 @@ spec:
             - name: POSTGRES_DB
               value: ekartoteka
             - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-r:5432/$(POSTGRES_DB)?schema=public
-            - name: NODE_OPTIONS
-              value: "--max-old-space-size=384"
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
           envFrom:
             - configMapRef:
                 name: ekartoteka-config
@@ -72,4 +70,19 @@ spec:
               cpu: 50m
               memory: 128Mi
             limits:
+              cpu: 500m
               memory: 512Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
