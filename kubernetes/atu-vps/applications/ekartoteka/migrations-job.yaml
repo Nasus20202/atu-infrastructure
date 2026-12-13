@@ -16,7 +16,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrations
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.12.2@sha256:d667bde174e996f1a3206ad9ad6d4bb16dd6499dc7ec1c280b96cc61a3d97233
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.12.3@sha256:3c5c75c7a417423cdce9a779714fb338426d407e67dc2bbaa467c04cbd34daa7
           command: ["/app/bin/ekartoteka", "migrate"]
           resources:
             requests:
