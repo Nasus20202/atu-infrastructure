@@ -35,7 +35,7 @@ spec:
                 secretKeyRef:
                   name: pg-ekartoteka
                   key: username
-            - name: POSTGRES_PASSWORD
+            - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
                   name: pg-ekartoteka
@@ -43,9 +43,9 @@ spec:
             - name: POSTGRES_DB
               value: ekartoteka
             - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
+              value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
+              value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
       volumes:
         - name: tmp
           emptyDir: {}
