@@ -36,6 +36,9 @@ spec:
                   key: password
             - name: POSTGRES_DB
               value: ekartoteka
+            # Collect garbage harder before the memory limit is reached
+            - name: GOMEMLIMIT
+              value: 200MiB
             - name: DATABASE_URL
               value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
@@ -65,13 +68,14 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 30
+          # The Go server idles at about 30Mi; imports and PDFs peak higher
           resources:
             requests:
-              cpu: 50m
-              memory: 128Mi
+              cpu: 20m
+              memory: 64Mi
             limits:
               cpu: 500m
-              memory: 512Mi
+              memory: 256Mi
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532
