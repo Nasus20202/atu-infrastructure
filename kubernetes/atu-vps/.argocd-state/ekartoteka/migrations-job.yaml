@@ -4,9 +4,10 @@ metadata:
   name: ekartoteka-migrations
   annotations:
     argocd.argoproj.io/hook: PreSync
-    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
   backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
   template:
     metadata:
       labels:
@@ -15,8 +16,19 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrations
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.11.3@sha256:33ee5059414c87c5819de779b2fa8c8e9f162a1ace6a40386d1e9d85547ea8d3
-          command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
+          image: ghcr.io/nasus20202/atu-ekartoteka:0.12.1@sha256:c50af129cd835215bf4a1c76209ed26a792c79b80c7bf3969c0d4e517d093275
+          command: ["/app/bin/ekartoteka", "migrate"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           env:
             - name: POSTGRES_USER
               valueFrom:
@@ -31,6 +43,9 @@ spec:
             - name: POSTGRES_DB
               value: ekartoteka
             - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-r:5432/$(POSTGRES_DB)?schema=public
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
+      volumes:
+        - name: tmp
+          emptyDir: {}
