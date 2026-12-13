@@ -38,7 +38,7 @@ spec:
               value: ekartoteka
             # Collect garbage harder before the memory limit is reached
             - name: GOMEMLIMIT
-              value: 200MiB
+              value: 320MiB
             - name: DATABASE_URL
               value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
@@ -68,14 +68,15 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 30
-          # The Go server idles at about 30Mi; imports and PDFs peak higher
+          # Idle about 30Mi; importing settlement PDFs peaks at 145Mi for a
+          # real batch and 192Mi for a 4x batch (measured on the real exports)
           resources:
             requests:
               cpu: 20m
-              memory: 64Mi
+              memory: 96Mi
             limits:
               cpu: 500m
-              memory: 256Mi
+              memory: 384Mi
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532
