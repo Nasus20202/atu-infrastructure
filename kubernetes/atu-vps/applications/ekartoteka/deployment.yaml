@@ -37,11 +37,9 @@ spec:
             - name: POSTGRES_DB
               value: ekartoteka
             - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)?schema=public
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
             - name: DATABASE_REPLICA_URLS
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-r:5432/$(POSTGRES_DB)?schema=public
-            - name: NODE_OPTIONS
-              value: "--max-old-space-size=384"
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
           envFrom:
             - configMapRef:
                 name: ekartoteka-config
@@ -72,4 +70,19 @@ spec:
               cpu: 50m
               memory: 128Mi
             limits:
+              cpu: 500m
               memory: 512Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
