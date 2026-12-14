@@ -1,0 +1,64 @@
+---
+# Source: atu-ekartoteka/templates/httproute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ekartoteka-route
+  labels:
+    app.kubernetes.io/name: ekartoteka
+    app.kubernetes.io/version: "0.12.6"
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: atu-ekartoteka-0.12.6
+spec:
+  parentRefs:
+    - name: public-gateway
+      namespace: envoy-gateway-system
+      sectionName: ekartoteka-staging-https
+  rules:
+    - backendRefs:
+      - name: ekartoteka
+        port: 3000
+      filters:
+      - responseHeaderModifier:
+          set:
+          - name: Strict-Transport-Security
+            value: max-age=86400
+        type: ResponseHeaderModifier
+      matches:
+      - path:
+          type: PathPrefix
+          value: /api/admin/import
+      timeouts:
+        request: 360s
+    - backendRefs:
+      - name: ekartoteka
+        port: 3000
+      filters:
+      - responseHeaderModifier:
+          set:
+          - name: Strict-Transport-Security
+            value: max-age=86400
+        type: ResponseHeaderModifier
+
+---
+# Source: atu-ekartoteka/templates/httproute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ekartoteka-redirect
+  labels:
+    app.kubernetes.io/name: ekartoteka
+    app.kubernetes.io/version: "0.12.6"
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: atu-ekartoteka-0.12.6
+spec:
+  parentRefs:
+    - name: public-gateway
+      namespace: envoy-gateway-system
+      sectionName: ekartoteka-staging-http
+  rules:
+    - filters:
+      - requestRedirect:
+          scheme: https
+        type: RequestRedirect
+

@@ -1,0 +1,66 @@
+---
+# Source: atu-ekartoteka/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ekartoteka
+  labels:
+    app.kubernetes.io/name: ekartoteka
+    app.kubernetes.io/version: "0.12.6"
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: atu-ekartoteka-0.12.6
+spec:
+  podSelector:
+    matchLabels:
+      app: ekartoteka
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+      ports:
+      - port: 3000
+        protocol: TCP
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+        - ipBlock:
+            cidr: ::/0
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 5432
+    - ports:
+      - port: 4317
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: grafana
+    - ports:
+      - port: 465
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+      - ipBlock:
+          cidr: ::/0
+
