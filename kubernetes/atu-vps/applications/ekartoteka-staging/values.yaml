@@ -5,8 +5,9 @@ fullnameOverride: ekartoteka
 containerName: ekartoteka
 
 image:
-  tag: "0.12.7"
-  digest: "sha256:599d451450c17fc774b5a45167b412be9390216bc537340b9d0f51bc81810016"
+  # Renovate updates the version and digest together.
+  repository: ghcr.io/nasus20202/atu-ekartoteka
+  tag: "0.12.7@sha256:599d451450c17fc774b5a45167b412be9390216bc537340b9d0f51bc81810016"
 
 replicaCount: 2
 

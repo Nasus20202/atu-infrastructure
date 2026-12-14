@@ -7,30 +7,7 @@
   },
   "packageRules": [
     {
-      "matchDepNames": ["k0sproject/k0s"],
-      "automerge": false,
-      "groupName": null,
-      "separateMajorMinor": true,
-      "separateMultipleMajor": true,
-      "separateMultipleMinor": true,
-      "separateMinorPatch": true
-    },
-    {
-      "description": "Own images and charts are built by this owner's CI, so no release delay",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/nasus20202/**"],
-      "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "Ekartoteka chart and image versions are plain semver",
-      "matchPackageNames": [
-        "ghcr.io/nasus20202/atu-ekartoteka",
-        "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
-      ],
-      "versioning": "semver"
-    },
-    {
-      "description": "Staging: the chart version (argocd-apps) and the image tag and digest (values) move together, one PR per version",
+      "description": "Staging: the chart version (argocd-apps) and the image tag with its digest (values) move together, one PR per version. Our own images and charts are built by our CI, so no release delay.",
       "matchFileNames": [
         "kubernetes/atu-vps/applications/ekartoteka-staging/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka-staging.yaml"
@@ -38,10 +15,12 @@
       "groupName": "ekartoteka-staging release",
       "additionalBranchPrefix": "",
       "branchTopic": "ekartoteka-staging-{{{newVersion}}}",
-      "commitMessageSuffix": " (ekartoteka-staging)"
+      "commitMessageSuffix": " (ekartoteka-staging)",
+      "versioning": "semver",
+      "minimumReleaseAge": "0 days"
     },
     {
-      "description": "Production: the chart version (argocd-apps) and the image tag and digest (values) move together, one PR per version, never automerged",
+      "description": "Production: the chart version (argocd-apps) and the image tag with its digest (values) move together, one PR per version, never automerged.",
       "matchFileNames": [
         "kubernetes/atu-vps/applications/ekartoteka/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka.yaml"
@@ -50,21 +29,21 @@
       "additionalBranchPrefix": "",
       "branchTopic": "ekartoteka-{{{newVersion}}}",
       "commitMessageSuffix": " (ekartoteka)",
+      "versioning": "semver",
+      "minimumReleaseAge": "0 days",
       "automerge": false
+    },
+    {
+      "matchDepNames": ["k0sproject/k0s"],
+      "automerge": false,
+      "groupName": null,
+      "separateMajorMinor": true,
+      "separateMultipleMajor": true,
+      "separateMultipleMinor": true,
+      "separateMinorPatch": true
     }
   ],
   "customManagers": [
-    {
-      "description": "Ekartoteka image tag and digest in the chart values. The digest is updated with the tag, which the built-in helm-values manager does not do.",
-      "customType": "regex",
-      "managerFilePatterns": ["/applications/ekartoteka(-staging)?/values\\.yaml$/"],
-      "matchStrings": [
-        "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
-      ],
-      "datasourceTemplate": "docker",
-      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka",
-      "versioningTemplate": "semver"
-    },
     {
       "description": "Update k0s Kubernetes engine",
       "customType": "regex",
