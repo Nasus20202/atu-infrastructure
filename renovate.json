@@ -38,12 +38,18 @@
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "Keep prod ekartoteka migration Job and app image in one PR per version. The shared preset's additionalBranchPrefix is per file, so it is cleared here and the branch name is built from branchTopic to avoid splitting the group.",
-      "matchPackageNames": ["ghcr.io/nasus20202/atu-ekartoteka"],
-      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
-      "groupName": "ekartoteka image",
+      "description": "Bump the production ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (helm-values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
+      "matchPackageNames": [
+        "ghcr.io/nasus20202/atu-ekartoteka",
+        "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
+      ],
+      "matchFileNames": [
+        "kubernetes/atu-vps/helm-values/ekartoteka.yaml",
+        "kubernetes/atu-vps/argocd-apps/ekartoteka.yaml"
+      ],
+      "groupName": "ekartoteka release",
       "additionalBranchPrefix": "",
-      "branchTopic": "ekartoteka-image-{{{newVersion}}}",
+      "branchTopic": "ekartoteka-{{{newVersion}}}",
       "commitMessageSuffix": " (ekartoteka)"
     }
   ],
@@ -57,6 +63,28 @@
       ],
       "datasourceTemplate": "docker",
       "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka",
+      "versioningTemplate": "semver"
+    },
+    {
+      "description": "Production ekartoteka app image tag and digest in the chart values",
+      "customType": "regex",
+      "managerFilePatterns": ["/kubernetes/atu-vps/helm-values/ekartoteka\\.yaml$/"],
+      "matchStrings": [
+        "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka",
+      "versioningTemplate": "semver"
+    },
+    {
+      "description": "Production ekartoteka chart version in the Argo CD application (OCI Helm chart, tagged like the image)",
+      "customType": "regex",
+      "managerFilePatterns": ["/kubernetes/atu-vps/argocd-apps/ekartoteka\\.yaml$/"],
+      "matchStrings": [
+        "repoURL: ghcr\\.io/nasus20202/atu-ekartoteka/helm\\s+chart: atu-ekartoteka\\s+targetRevision: (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka",
       "versioningTemplate": "semver"
     },
     {
