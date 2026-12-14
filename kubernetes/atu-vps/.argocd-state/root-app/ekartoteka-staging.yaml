@@ -9,7 +9,8 @@ spec:
   project: atu
   sources:
     # The app chart, with its values from the infra repository
-    - repoURL: oci://ghcr.io/nasus20202/atu-ekartoteka/helm
+    # OCI Helm repository and chart name, as in the Argo CD OCI examples
+    - repoURL: ghcr.io/nasus20202/atu-ekartoteka/helm
       chart: atu-ekartoteka
       targetRevision: 0.12.6
       helm:
