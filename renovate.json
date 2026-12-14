@@ -2,6 +2,9 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>Nasus20202/argocd-renovate"],
   "minimumReleaseAge": "1 day",
+  "argocd": {
+    "managerFilePatterns": ["/argocd-apps/ekartoteka(-staging)?\\.yaml$/"]
+  },
   "packageRules": [
     {
       "matchDepNames": ["k0sproject/k0s"],
@@ -13,15 +16,21 @@
       "separateMinorPatch": true
     },
     {
-      "matchFileNames": ["kubernetes/atu-vps/applications/ekartoteka/**"],
-      "automerge": false
+      "description": "Own images and charts are built by this owner's CI, so no release delay",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/nasus20202/**"],
+      "minimumReleaseAge": "0 days"
     },
     {
-      "description": "Bump the staging ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (applications values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
+      "description": "Ekartoteka chart and image versions are plain semver",
       "matchPackageNames": [
         "ghcr.io/nasus20202/atu-ekartoteka",
         "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
       ],
+      "versioning": "semver"
+    },
+    {
+      "description": "Staging: the chart version (argocd-apps) and the image tag and digest (values) move together, one PR per version",
       "matchFileNames": [
         "kubernetes/atu-vps/applications/ekartoteka-staging/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka-staging.yaml"
@@ -32,17 +41,7 @@
       "commitMessageSuffix": " (ekartoteka-staging)"
     },
     {
-      "description": "Own images are built by this owner's CI, so no release delay",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/nasus20202/**"],
-      "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "Bump the production ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (applications values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
-      "matchPackageNames": [
-        "ghcr.io/nasus20202/atu-ekartoteka",
-        "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
-      ],
+      "description": "Production: the chart version (argocd-apps) and the image tag and digest (values) move together, one PR per version, never automerged",
       "matchFileNames": [
         "kubernetes/atu-vps/applications/ekartoteka/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka.yaml"
@@ -50,52 +49,20 @@
       "groupName": "ekartoteka release",
       "additionalBranchPrefix": "",
       "branchTopic": "ekartoteka-{{{newVersion}}}",
-      "commitMessageSuffix": " (ekartoteka)"
+      "commitMessageSuffix": " (ekartoteka)",
+      "automerge": false
     }
   ],
   "customManagers": [
     {
-      "description": "Staging ekartoteka app image tag and digest in the chart values",
+      "description": "Ekartoteka image tag and digest in the chart values. The digest is updated with the tag, which the built-in helm-values manager does not do.",
       "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/applications/ekartoteka-staging/values\\.yaml$/"],
+      "managerFilePatterns": ["/applications/ekartoteka(-staging)?/values\\.yaml$/"],
       "matchStrings": [
         "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
       ],
       "datasourceTemplate": "docker",
       "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka",
-      "versioningTemplate": "semver"
-    },
-    {
-      "description": "Production ekartoteka app image tag and digest in the chart values",
-      "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/applications/ekartoteka/values\\.yaml$/"],
-      "matchStrings": [
-        "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
-      ],
-      "datasourceTemplate": "docker",
-      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka",
-      "versioningTemplate": "semver"
-    },
-    {
-      "description": "Production ekartoteka chart version in the Argo CD application (OCI Helm chart, tagged like the image)",
-      "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/argocd-apps/ekartoteka\\.yaml$/"],
-      "matchStrings": [
-        "repoURL: ghcr\\.io/nasus20202/atu-ekartoteka/helm\\s+chart: atu-ekartoteka\\s+targetRevision: (?<currentValue>\\S+)"
-      ],
-      "datasourceTemplate": "docker",
-      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka",
-      "versioningTemplate": "semver"
-    },
-    {
-      "description": "Staging ekartoteka chart version in the Argo CD application (OCI Helm chart, tagged like the image)",
-      "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/argocd-apps/ekartoteka-staging\\.yaml$/"],
-      "matchStrings": [
-        "repoURL: ghcr\\.io/nasus20202/atu-ekartoteka/helm\\s+chart: atu-ekartoteka\\s+targetRevision: (?<currentValue>\\S+)"
-      ],
-      "datasourceTemplate": "docker",
-      "depNameTemplate": "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka",
       "versioningTemplate": "semver"
     },
     {
