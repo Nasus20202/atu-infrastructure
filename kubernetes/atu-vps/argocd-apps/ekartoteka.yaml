@@ -7,12 +7,26 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: atu
-  source:
-    repoURL: https://github.com/Nasus20202/atu-infrastructure.git
-    targetRevision: main
-    path: kubernetes/atu-vps/applications/ekartoteka
-    directory:
-      recurse: true
+  sources:
+    # The app chart, with its values from the infra repository
+    # OCI Helm repository and chart name, as in the Argo CD OCI examples
+    - repoURL: ghcr.io/nasus20202/atu-ekartoteka/helm
+      chart: atu-ekartoteka
+      targetRevision: 0.12.7
+      helm:
+        releaseName: ekartoteka
+        valueFiles:
+          - $values/kubernetes/atu-vps/helm-values/ekartoteka.yaml
+    # Values source, not rendered
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
+      targetRevision: main
+      ref: values
+    # Environment resources: routes policy, database, backups, secrets
+    - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
+      targetRevision: main
+      path: kubernetes/atu-vps/applications/ekartoteka
+      directory:
+        recurse: true
   destination:
     name: in-cluster
     namespace: ekartoteka
