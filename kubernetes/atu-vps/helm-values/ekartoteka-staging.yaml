@@ -10,6 +10,13 @@ image:
 
 replicaCount: 2
 
+# The ServiceAccount is created by the chart as a normal resource, but the
+# migrations PreSync hook needs it before the sync applies anything, so the
+# hook fails and the sync never gets past it. The pods mount no API token
+# (automountServiceAccountToken is false), so the default account is enough.
+serviceAccount:
+  create: false
+
 strategy:
   type: RollingUpdate
   rollingUpdate:
