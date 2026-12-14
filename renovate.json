@@ -17,13 +17,13 @@
       "automerge": false
     },
     {
-      "description": "Bump the staging ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (helm-values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
+      "description": "Bump the staging ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (applications values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
       "matchPackageNames": [
         "ghcr.io/nasus20202/atu-ekartoteka",
         "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
       ],
       "matchFileNames": [
-        "kubernetes/atu-vps/helm-values/ekartoteka-staging.yaml",
+        "kubernetes/atu-vps/applications/ekartoteka-staging/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka-staging.yaml"
       ],
       "groupName": "ekartoteka-staging release",
@@ -38,13 +38,13 @@
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "Bump the production ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (helm-values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
+      "description": "Bump the production ekartoteka chart and app image together, in one PR per version. The chart version (argocd-apps) and the image tag and digest (applications values) are in different files, so they share one group and one branch topic. The shared preset's additionalBranchPrefix is per file, so it is cleared here.",
       "matchPackageNames": [
         "ghcr.io/nasus20202/atu-ekartoteka",
         "ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka"
       ],
       "matchFileNames": [
-        "kubernetes/atu-vps/helm-values/ekartoteka.yaml",
+        "kubernetes/atu-vps/applications/ekartoteka/values.yaml",
         "kubernetes/atu-vps/argocd-apps/ekartoteka.yaml"
       ],
       "groupName": "ekartoteka release",
@@ -57,7 +57,7 @@
     {
       "description": "Staging ekartoteka app image tag and digest in the chart values",
       "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/helm-values/ekartoteka-staging\\.yaml$/"],
+      "managerFilePatterns": ["/kubernetes/atu-vps/applications/ekartoteka-staging/values\\.yaml$/"],
       "matchStrings": [
         "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
       ],
@@ -68,7 +68,7 @@
     {
       "description": "Production ekartoteka app image tag and digest in the chart values",
       "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/atu-vps/helm-values/ekartoteka\\.yaml$/"],
+      "managerFilePatterns": ["/kubernetes/atu-vps/applications/ekartoteka/values\\.yaml$/"],
       "matchStrings": [
         "image:\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"\\s*digest:\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\""
       ],

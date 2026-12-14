@@ -16,7 +16,7 @@ spec:
       helm:
         releaseName: ekartoteka
         valueFiles:
-          - $values/kubernetes/atu-vps/helm-values/ekartoteka.yaml
+          - $values/kubernetes/atu-vps/applications/ekartoteka/values.yaml
     # Values source, not rendered
     - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
       targetRevision: main
@@ -27,6 +27,8 @@ spec:
       path: kubernetes/atu-vps/applications/ekartoteka
       directory:
         recurse: true
+        # Helm values for the chart, not a manifest
+        exclude: values.yaml
   destination:
     name: in-cluster
     namespace: ekartoteka
