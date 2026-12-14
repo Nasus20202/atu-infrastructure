@@ -16,6 +16,9 @@ spec:
     metadata:
       labels:
         app: ekartoteka
+      annotations:
+        # envFrom ConfigMap changes do not roll pods; bump this when configmap.yaml changes.
+        checksum/configmap: "42c9f5adca428d01c2a4faa305dcf13dbc148ef66a943ba4f5931fdc368614dd"
     spec:
       containers:
         - name: ekartoteka
