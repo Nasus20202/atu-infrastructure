@@ -12,7 +12,7 @@ spec:
     # OCI Helm repository and chart name, as in the Argo CD OCI examples
     - repoURL: ghcr.io/nasus20202/atu-ekartoteka/helm
       chart: atu-ekartoteka
-      targetRevision: 0.12.7
+      targetRevision: 0.12.8
       helm:
         releaseName: ekartoteka
         valueFiles:
