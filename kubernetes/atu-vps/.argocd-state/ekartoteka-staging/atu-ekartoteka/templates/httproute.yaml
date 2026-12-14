@@ -6,9 +6,9 @@ metadata:
   name: ekartoteka-route
   labels:
     app.kubernetes.io/name: ekartoteka
-    app.kubernetes.io/version: "0.12.6"
+    app.kubernetes.io/version: "0.12.7"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: atu-ekartoteka-0.12.6
+    helm.sh/chart: atu-ekartoteka-0.12.7
 spec:
   parentRefs:
     - name: public-gateway
@@ -48,9 +48,9 @@ metadata:
   name: ekartoteka-redirect
   labels:
     app.kubernetes.io/name: ekartoteka
-    app.kubernetes.io/version: "0.12.6"
+    app.kubernetes.io/version: "0.12.7"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: atu-ekartoteka-0.12.6
+    helm.sh/chart: atu-ekartoteka-0.12.7
 spec:
   parentRefs:
     - name: public-gateway
