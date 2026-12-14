@@ -21,14 +21,12 @@ spec:
     - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
       targetRevision: main
       ref: values
-    # Environment resources: routes policy, database, backups, secrets
+    # Environment resources: database, backups, secrets, traffic policy
     - repoURL: https://github.com/Nasus20202/atu-infrastructure.git
       targetRevision: main
-      path: kubernetes/atu-vps/applications/ekartoteka
+      path: kubernetes/atu-vps/applications/ekartoteka/manifests
       directory:
         recurse: true
-        # Helm values for the chart, not a manifest
-        exclude: values.yaml
   destination:
     name: in-cluster
     namespace: ekartoteka
