@@ -5,6 +5,9 @@ metadata:
 data:
   # Envoy Gateway runs in the pod network; its X-Forwarded-For names the client
   TRUSTED_PROXIES: "10.244.0.0/16"
+  # Above the gateway upstream idle timeout (Envoy Gateway default 1h), so the
+  # gateway closes idle connections first and never reuses one the app dropped
+  HTTP_IDLE_TIMEOUT: "2h"
   AUTH_URL: "https://ekartoteka.atu.nieruchomosci.pl"
   APP_URL: "https://ekartoteka.atu.nieruchomosci.pl"
   APP_ENV: "production"
