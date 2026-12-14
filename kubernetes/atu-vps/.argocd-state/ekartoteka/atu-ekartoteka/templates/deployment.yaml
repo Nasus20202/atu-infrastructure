@@ -1,29 +1,47 @@
+---
+# Source: atu-ekartoteka/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ekartoteka
+  labels:
+    app.kubernetes.io/name: ekartoteka
+    app.kubernetes.io/version: "0.12.7"
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: atu-ekartoteka-0.12.7
 spec:
   replicas: 2
   selector:
     matchLabels:
       app: ekartoteka
   strategy:
-    type: RollingUpdate
     rollingUpdate:
-      maxUnavailable: 1
       maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
   template:
     metadata:
       labels:
         app: ekartoteka
+      annotations:
+        # envFrom does not roll pods on ConfigMap change; the hash does.
+        checksum/config: 9d5a4c6d3c36d63d3536ef62ad3c5e45d0aa8db0853009802a96dac713d9651b
     spec:
+      serviceAccountName: ekartoteka
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
       containers:
         - name: ekartoteka
-          image: ghcr.io/nasus20202/atu-ekartoteka:0.12.5@sha256:a4f12837994fbb44aa4fa06b8c0b566752cfe94d085ca5fb028c1e4abf74ae34
+          image: "ghcr.io/nasus20202/atu-ekartoteka:0.12.7@sha256:599d451450c17fc774b5a45167b412be9390216bc537340b9d0f51bc81810016"
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 3000
-          env: &env
+          env:
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
@@ -35,14 +53,13 @@ spec:
                   name: pg-ekartoteka
                   key: password
             - name: POSTGRES_DB
-              value: ekartoteka
-            # Collect garbage harder before the memory limit is reached
+              value: "ekartoteka"
+            - name: DATABASE_URL
+              value: "postgresql://$(POSTGRES_USER)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)"
+            - name: DATABASE_REPLICA_URLS
+              value: "postgresql://$(POSTGRES_USER)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)"
             - name: GOMEMLIMIT
               value: 320MiB
-            - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-rw:5432/$(POSTGRES_DB)
-            - name: DATABASE_REPLICA_URLS
-              value: postgresql://$(POSTGRES_USER)@ekartoteka-postgres-ro:5432/$(POSTGRES_DB)
           envFrom:
             - configMapRef:
                 name: ekartoteka-config
@@ -55,39 +72,36 @@ spec:
             - secretRef:
                 name: ekartoteka-google-oauth-secret
           readinessProbe:
+            failureThreshold: 3
             httpGet:
               path: /api/health/readiness
               port: http
             initialDelaySeconds: 10
             periodSeconds: 10
-            failureThreshold: 3
           livenessProbe:
+            failureThreshold: 30
             httpGet:
               path: /api/health/liveness
               port: http
             initialDelaySeconds: 10
             periodSeconds: 10
-            failureThreshold: 30
-          # Idle about 30Mi; importing settlement PDFs peaks at 145Mi for a
-          # real batch and 192Mi for a 4x batch (measured on the real exports)
           resources:
-            requests:
-              cpu: 20m
-              memory: 96Mi
             limits:
               cpu: 500m
               memory: 384Mi
+            requests:
+              cpu: 20m
+              memory: 96Mi
           securityContext:
-            runAsNonRoot: true
-            runAsUser: 65532
-            runAsGroup: 65532
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
             capabilities:
-              drop: ["ALL"]
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
           volumeMounts:
             - name: tmp
               mountPath: /tmp
       volumes:
         - name: tmp
           emptyDir: {}
+
