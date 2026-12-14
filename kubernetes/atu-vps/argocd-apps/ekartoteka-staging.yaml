@@ -9,8 +9,9 @@ spec:
   project: atu
   sources:
     # The app chart, with its values from the infra repository
-    - repoURL: oci://ghcr.io/nasus20202/atu-ekartoteka/helm
-      chart: atu-ekartoteka
+    # Full chart path: helm push stores the chart at <repo>/<chart name>
+    - repoURL: oci://ghcr.io/nasus20202/atu-ekartoteka/helm/atu-ekartoteka
+      path: .
       targetRevision: 0.12.6
       helm:
         releaseName: ekartoteka
