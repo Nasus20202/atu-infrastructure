@@ -7,7 +7,7 @@ containerName: ekartoteka
 image:
   # Renovate updates the version and digest together.
   repository: ghcr.io/nasus20202/atu-ekartoteka
-  tag: "0.12.9@sha256:d901004f6ba29c20839381852fc6f17b191bad26a2b686fb93e82d7dc9ce9834"
+  tag: "0.12.10@sha256:0ef13dcd91c0382364f92fb7655595d7796ed65b85a8ecf6fcaf8b0248721629"
 
 replicaCount: 2
 
