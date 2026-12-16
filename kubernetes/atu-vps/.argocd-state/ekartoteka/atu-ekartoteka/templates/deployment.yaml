@@ -6,9 +6,9 @@ metadata:
   name: ekartoteka
   labels:
     app.kubernetes.io/name: ekartoteka
-    app.kubernetes.io/version: "0.12.9"
+    app.kubernetes.io/version: "0.12.10"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: atu-ekartoteka-0.12.9
+    helm.sh/chart: atu-ekartoteka-0.12.10
 spec:
   replicas: 2
   selector:
@@ -25,7 +25,7 @@ spec:
         app: ekartoteka
       annotations:
         # envFrom does not roll pods on ConfigMap change; the hash does.
-        checksum/config: d05ff61620fddd4c8580c93ecee9fd2c29efda5f551c58f4c5d9ca780c64a2ed
+        checksum/config: b678e80c17292d3eee60d62e9193bf6f5a47f4e7bf221f92ee6026d6e55a5aa0
     spec:
       serviceAccountName: ekartoteka
       automountServiceAccountToken: false
@@ -36,7 +36,7 @@ spec:
         runAsUser: 65532
       containers:
         - name: ekartoteka
-          image: "ghcr.io/nasus20202/atu-ekartoteka:0.12.9@sha256:d901004f6ba29c20839381852fc6f17b191bad26a2b686fb93e82d7dc9ce9834"
+          image: "ghcr.io/nasus20202/atu-ekartoteka:0.12.10@sha256:0ef13dcd91c0382364f92fb7655595d7796ed65b85a8ecf6fcaf8b0248721629"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
