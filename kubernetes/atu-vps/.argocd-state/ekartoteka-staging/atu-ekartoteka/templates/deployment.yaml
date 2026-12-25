@@ -34,6 +34,8 @@ spec:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: ekartoteka
           image: "ghcr.io/nasus20202/atu-ekartoteka:0.13.0@sha256:a6e7c0c46d50e213c46e15973d02a964b81e69eb887397e224abe02e5a80f3b3"
