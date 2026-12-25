@@ -17,6 +17,13 @@ strategy:
     maxUnavailable: 1
     maxSurge: 1
 
+# Runtime default seccomp profile for the pod; the runAs* settings come from
+# the chart default through the values deep merge. Set here so it applies
+# with the currently deployed chart version, before the next chart bump.
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
 # Go soft memory limit, about 83% of the 384Mi container limit. The garbage
 # collector works harder before the limit, so a spike does not get the pod OOM-killed.
 env:
