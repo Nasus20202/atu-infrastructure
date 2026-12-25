@@ -17,11 +17,15 @@ strategy:
     maxUnavailable: 1
     maxSurge: 1
 
-# Run as the image's non-root user, as before the chart move.
+# Run as the image's non-root user, as before the chart move. The seccomp
+# profile is set here rather than left to the chart default so it applies
+# with the currently deployed chart version, before the next chart bump.
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 65532
   runAsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
 
 # Go soft memory limit, about 83% of the 384Mi container limit. The garbage
 # collector works harder before the limit, so a spike does not get the pod OOM-killed.
