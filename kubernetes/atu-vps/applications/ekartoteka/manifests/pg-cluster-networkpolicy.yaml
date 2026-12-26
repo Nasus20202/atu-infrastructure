@@ -9,11 +9,14 @@ spec:
   policyTypes:
     - Ingress
   ingress:
-    # PostgreSQL from ekartoteka app pods
+    # PostgreSQL from ekartoteka app and migration pods
     - from:
         - podSelector:
             matchLabels:
               app: ekartoteka
+        - podSelector:
+            matchLabels:
+              app: ekartoteka-migrations
       ports:
         - protocol: TCP
           port: 5432
