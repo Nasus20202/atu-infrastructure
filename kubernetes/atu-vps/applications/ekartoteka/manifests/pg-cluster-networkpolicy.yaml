@@ -9,6 +9,25 @@ spec:
   policyTypes:
     - Ingress
   ingress:
+    # PostgreSQL and instance manager from apps and other cluster pods
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 8000
+    # Operator → instance manager
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudnative-pg
+      ports:
+        - protocol: TCP
+          port: 8000
+        - protocol: TCP
+          port: 5432
+    # Metrics scraping from Grafana Alloy
     - from:
         - namespaceSelector:
             matchLabels:
