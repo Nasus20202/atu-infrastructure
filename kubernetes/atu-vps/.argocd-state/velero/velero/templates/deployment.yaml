@@ -30,6 +30,8 @@ spec:
         app.kubernetes.io/version: 1.18.2
         helm.sh/chart: velero-12.2.6
       annotations:
+        k8s.grafana.com/metrics.portName: http-monitoring
+        k8s.grafana.com/scrape: "true"
         prometheus.io/path: /metrics
         prometheus.io/port: "8085"
         prometheus.io/scrape: "true"

@@ -31,6 +31,8 @@ spec:
         app.kubernetes.io/version: v1.22.0
         helm.sh/chart: cert-manager-v1.22.0
       annotations:
+        k8s.grafana.com/metrics.portName: http-metrics
+        k8s.grafana.com/scrape: "true"
         prometheus.io/path: "/metrics"
         prometheus.io/scrape: 'true'
         prometheus.io/port: '9402'

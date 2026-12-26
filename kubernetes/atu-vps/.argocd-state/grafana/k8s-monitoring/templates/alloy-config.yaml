@@ -829,7 +829,7 @@ data:
         max_cache_size = 100000
         rule {
           source_labels = ["__name__"]
-          regex = "cnpg_pg_settings_setting"
+          regex = "cnpg_pg_settings_setting|http_server_request_body_size_bytes_bucket|http_server_response_body_size_bytes_bucket|go_memory_gc_pause_duration_seconds_bucket|go_schedule_duration_seconds_bucket|alloy_component_evaluation_seconds_bucket|alloy_component_dependencies_wait_seconds_bucket"
           action = "drop"
         }
         rule {
