@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: ekartoteka-postgres-metrics
+  name: ekartoteka-postgres
 spec:
   podSelector:
     matchLabels:
@@ -9,6 +9,35 @@ spec:
   policyTypes:
     - Ingress
   ingress:
+    # PostgreSQL from ekartoteka app pods
+    - from:
+        - podSelector:
+            matchLabels:
+              app: ekartoteka
+      ports:
+        - protocol: TCP
+          port: 5432
+    # PostgreSQL and instance manager from other CNPG cluster pods (replication)
+    - from:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: ekartoteka-postgres
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 8000
+    # Operator → instance manager
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudnative-pg
+      ports:
+        - protocol: TCP
+          port: 8000
+        - protocol: TCP
+          port: 5432
+    # Metrics scraping from Grafana Alloy
     - from:
         - namespaceSelector:
             matchLabels:
