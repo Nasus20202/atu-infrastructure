@@ -9,9 +9,19 @@ spec:
   policyTypes:
     - Ingress
   ingress:
-    # PostgreSQL and instance manager from apps and other cluster pods
+    # PostgreSQL from ekartoteka app pods
     - from:
-        - podSelector: {}
+        - podSelector:
+            matchLabels:
+              app: ekartoteka
+      ports:
+        - protocol: TCP
+          port: 5432
+    # PostgreSQL and instance manager from other CNPG cluster pods (replication)
+    - from:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: ekartoteka-postgres
       ports:
         - protocol: TCP
           port: 5432
