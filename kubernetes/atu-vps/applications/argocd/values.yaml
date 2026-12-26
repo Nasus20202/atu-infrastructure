@@ -10,6 +10,9 @@ server:
       memory: 150Mi
 
 controller:
+  podAnnotations:
+    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/metrics.portName: metrics
   env:
     # Parallel LIST calls while (re)building the cluster cache (default 50).
     # The cache rebuild after a restart was the largest apiserver memory spike.
