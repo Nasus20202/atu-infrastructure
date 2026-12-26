@@ -6,9 +6,9 @@ metadata:
   name: ekartoteka-config
   labels:
     app.kubernetes.io/name: ekartoteka
-    app.kubernetes.io/version: "0.13.0"
+    app.kubernetes.io/version: "0.13.1"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: atu-ekartoteka-0.13.0
+    helm.sh/chart: atu-ekartoteka-0.13.1
 data:
   APP_ENV: "production"
   APP_URL: "https://staging.ekartoteka.atu.nieruchomosci.pl"
