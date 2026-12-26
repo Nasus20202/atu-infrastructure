@@ -3,6 +3,10 @@ crds:
 
 featureGates: "ExperimentalGatewayAPISupport=true"
 
+podAnnotations:
+  k8s.grafana.com/scrape: "true"
+  k8s.grafana.com/metrics.portName: http-metrics
+
 config:
   apiVersion: controller.config.cert-manager.io/v1alpha1
   kind: ControllerConfiguration
