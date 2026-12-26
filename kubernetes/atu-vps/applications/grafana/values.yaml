@@ -80,6 +80,15 @@ annotationAutodiscovery:
   metricsTuning:
     excludeMetrics:
       - cnpg_pg_settings_setting # CloudNativePG Postgres settings, too much cardinality
+      # Unused HTTP body size histograms — 1,728 series (864 each)
+      - http_server_request_body_size_bytes_bucket
+      - http_server_response_body_size_bytes_bucket
+      # Unused Go runtime histograms — 1,296 series (648 each)
+      - go_memory_gc_pause_duration_seconds_bucket
+      - go_schedule_duration_seconds_bucket
+      # Unused Alloy self-monitoring histograms — 572 series (286 each)
+      - alloy_component_evaluation_seconds_bucket
+      - alloy_component_dependencies_wait_seconds_bucket
 applicationObservability:
   enabled: true
   collector: receiver
